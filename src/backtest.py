@@ -37,6 +37,33 @@ def execution_prices(ohlc: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({"open": ohlc["open"] * factor, "close": ohlc["adj_close"]})
 
 
+def rebalance(cash: float, q: float, price: float, w_tgt: float, cost_rate: float, band: float = 0.0):
+    """Exécute un poids cible au prix ``price`` ; renvoie (liquidités, quantité, exécution ou None).
+
+    Le montant échangé est choisi pour que le poids APRÈS coûts soit exactement ``w_tgt``.
+    Une entrée (0 → >0) ou une sortie complète est toujours exécutée ; un simple ajustement
+    seulement s'il dépasse ``band``. Fonction partagée par le backtest (D06) et le paper trading (D08).
+    """
+    v_open = cash + q * price
+    w_cur = q * price / v_open if v_open > 0 else 0.0
+    w_tgt = float(np.clip(w_tgt, 0.0, 1.0))
+    enter_or_exit = (w_tgt > 0) != (q > 0)
+    if not (enter_or_exit or abs(w_tgt - w_cur) > band + 1e-12):
+        return cash, q, None
+    gap = w_tgt * v_open - q * price
+    delta = gap / (1 + w_tgt * cost_rate) if gap > 0 else gap / (1 - w_tgt * cost_rate)
+    if w_tgt == 0:
+        delta = -q * price                                # sortie complète
+    if abs(delta) <= 1e-9:
+        return cash, q, None
+    cost = cost_rate * abs(delta)
+    cash -= delta + cost
+    q += delta / price
+    v_after = cash + q * price
+    return cash, q, {"delta": delta, "cost": cost, "w_before": w_cur,
+                     "w_after": q * price / v_after if v_after > 0 else 0.0}
+
+
 def simulate(targets: pd.DataFrame, prices: pd.DataFrame, capital: float = 100_000.0,
              costs: Costs = Costs(), rf_annual: float = 0.0, band: float = 0.0,
              periods_per_year: int = 252) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -58,26 +85,15 @@ def simulate(targets: pd.DataFrame, prices: pd.DataFrame, capital: float = 100_0
     for d, w_tgt in w_all.items():
         cash *= 1 + rf_d
         po, pc = float(prices.at[d, "open"]), float(prices.at[d, "close"])
-        v_open = cash + q * po
-        w_cur = q * po / v_open if v_open > 0 else 0.0
-        w_tgt = float(np.clip(w_tgt, 0.0, 1.0))
-        enter_or_exit = (w_tgt > 0) != (q > 0)
-        if enter_or_exit or abs(w_tgt - w_cur) > band + 1e-12:
-            gap = w_tgt * v_open - q * po
-            delta = gap / (1 + w_tgt * c) if gap > 0 else gap / (1 - w_tgt * c)
-            if w_tgt == 0:
-                delta = -q * po                           # sortie complète
-            if abs(delta) > 1e-9:
-                cost = c * abs(delta)
-                cash -= delta + cost
-                q += delta / po
-                fees_cum += cost
-                v_after = cash + q * po
-                trades.append({"date": d, "sens": "achat" if delta > 0 else "vente",
-                               "prix_ouverture": po, "quantite": delta / po, "montant_usd": delta,
-                               "frais_usd": costs.fee * abs(delta), "glissement_usd": costs.slippage * abs(delta),
-                               "poids_avant": w_cur, "poids_apres": q * po / v_after if v_after > 0 else 0.0,
-                               "raison": reasons.at[d]})
+        cash, q, fill = rebalance(cash, q, po, w_tgt, c, band)
+        if fill is not None:
+            fees_cum += fill["cost"]
+            delta = fill["delta"]
+            trades.append({"date": d, "sens": "achat" if delta > 0 else "vente",
+                           "prix_ouverture": po, "quantite": delta / po, "montant_usd": delta,
+                           "frais_usd": costs.fee * abs(delta), "glissement_usd": costs.slippage * abs(delta),
+                           "poids_avant": fill["w_before"], "poids_apres": fill["w_after"],
+                           "raison": reasons.at[d]})
         if cash < -1e-6:
             raise RuntimeError(f"Liquidités négatives le {d.date()} : emprunt interdit.")
         value = cash + q * pc

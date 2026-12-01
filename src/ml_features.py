@@ -25,8 +25,13 @@ import pandas as pd
 from src.data import log_returns, wide
 
 
-def build_features(df: pd.DataFrame, ml_cfg: dict, target: str = "XLV", bench: str = "SPY") -> pd.DataFrame:
-    """Table des variables, indexée par date de séance (séances communes XLV/SPY)."""
+def build_features(df: pd.DataFrame, ml_cfg: dict, target: str = "XLV", bench: str = "SPY",
+                   lag: int = 1) -> pd.DataFrame:
+    """Table des variables, indexée par date de séance (séances communes XLV/SPY).
+
+    ``lag=1`` (défaut) : la ligne t contient l'information connue à la clôture de t-1 (cible r_t).
+    ``lag=0`` : la ligne t contient l'information connue à la clôture de t (prévision de la séance suivante).
+    """
     f = ml_cfg["features"]
     prices = wide(df, "adj_close").dropna()
     volume = wide(df, "volume").astype("float64").reindex(prices.index)
@@ -50,7 +55,7 @@ def build_features(df: pd.DataFrame, ml_cfg: dict, target: str = "XLV", bench: s
     w = int(f["volume_window"])
     cols[f"volume_rel{w}"] = np.log(volume[target] / volume[target].rolling(w).mean())
 
-    X = pd.DataFrame(cols, index=prices.index).shift(1)     # information connue à la clôture de t-1
+    X = pd.DataFrame(cols, index=prices.index).shift(int(lag))   # lag=1 : information connue à la clôture de t-1
     X.index.name = "date"
     return X
 

@@ -346,11 +346,28 @@ def paper_trading(info: L.SnapshotInfo) -> None:
         s[1].metric("Liquidités", _usd(last["liquidites_usd"]))
         s[2].metric("Parts détenues", f"{last['parts']:.2f}")
     else:
-        st.write(f"Aucune séance de paper trading enregistrée : portefeuille initial de {_usd(cfg['portfolio']['capital_usd'])} "
-                 "en liquidités. Le journal sera produit par le livrable D08 dans `reports/d08_paper_journal.csv`.")
-    st.subheader("Journal (signal daté, ordre fictif, état, raison)")
+        st.write(f"Aucune séance officielle encore jouée : portefeuille initial de {_usd(cfg['portfolio']['capital_usd'])} "
+                 "en liquidités. Chaque soir de bourse : `python -m src.data collect` puis `python -m src.paper`.")
+    nxt = L.paper_next_order()
+    if nxt:
+        st.subheader(f"Prochain ordre : ouverture du {nxt['seance']}")
+        o = st.columns(4)
+        o[0].metric("Poids cible", f"{100 * nxt['poids_cible']:.1f} %")
+        o[1].metric("r̂ prévu", f"{100 * nxt['r_hat']:+.3f} %", f"θ = {100 * sel['principal']['theta']:.2f} %", delta_color="off")
+        o[2].metric("σ prévue / VaR99", f"{nxt['sigma']:.2f} % / {nxt['var99']:.2f} %")
+        o[3].metric("Exposition max", f"{100 * nxt['cap']:.0f} %")
+        st.write(f"**Motif** : {nxt['raison']} — décidé après la clôture du {nxt['decide_le']}.")
+    st.subheader("Journal officiel (signal daté, ordre fictif, état, raison)")
     st.dataframe(j, width="stretch", hide_index=True)
     _download(j, "journal_paper_trading.csv", "Exporter le journal")
+    rp = L.paper_replay()
+    if len(rp):
+        with st.expander(f"Rejeu des {len(rp)} séances antérieures au gel (non comptées)"):
+            st.dataframe(rp, width="stretch", hide_index=True)
+            _download(rp, "rejeu_paper_trading.csv", "Exporter le rejeu")
+    fig = L.FIGURES / "d08_paper_capital.png"
+    if fig.exists():
+        st.image(str(fig))
     if len(sessions):
         with st.expander("Séances réelles disponibles après la période de test"):
             x = L.market_view(market(str(info.path)), "XLV", sessions[0], None)
