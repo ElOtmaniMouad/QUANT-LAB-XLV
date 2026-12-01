@@ -9,3 +9,5 @@ pytest>=7.4
 statsmodels>=0.14
 scipy>=1.10
 arch>=6.2
+streamlit>=1.46
+plotly>=5.20
