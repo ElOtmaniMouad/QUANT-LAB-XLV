@@ -1,0 +1,56 @@
+# Paramètres gelés du livrable D06 — Stratégie et backtest (binôme B05 · XLV)
+# Les périodes (validation / test) viennent de configs/data.yaml ; les sous-périodes T1–T4 de configs/models.yaml.
+# Toute modification de ce fichier doit être commitée et datée.
+
+# Même snapshot que D02–D05 : les prix d'exécution (ouverture) et de valorisation (clôture) en viennent.
+snapshot: XLV_SPY_1d_20261116.csv
+
+# Entrées produites par les livrables précédents (aucun modèle n'est ré-estimé ici)
+inputs:
+  predictions: reports/d05_predictions.csv     # r̂_t prévu à la clôture t-1 (rendement log, en décimal)
+  risk: reports/d04_risk_forecasts.csv         # σ, VaR, ES prévus à la clôture t-1 (modèle retenu : GARCH(1,1)-t)
+  exposure_column: retenu_exposition_max       # fraction max telle que VaR99 de la position ≤ 2 % du capital (D04)
+
+# Règles du cahier (section 5)
+portfolio:
+  capital_usd: 100000      # capital initial fictif
+  min_weight: 0.0          # aucune vente à découvert
+  max_weight: 1.0          # aucun emprunt (levier interdit)
+
+execution:
+  signal: close            # décision après la clôture t, sur des informations connues à t
+  fill: next_open          # ordre exécuté à l'ouverture de t+1 (prix ajusté des dividendes)
+  rebalance_band: 0.10     # un ajustement de taille n'est exécuté que si |poids cible − poids actuel| > 10 points
+                           # (évite de payer des frais pour de petits ajustements quotidiens)
+
+costs:
+  fee_per_side: 0.0005       # frais explicites 0,05 % du montant échangé
+  slippage_per_side: 0.0005  # glissement hypothétique 0,05 %
+  stress_multiplier: 2.0     # scénario de sensibilité : coûts doublés (0,20 % par côté)
+
+# Hypothèse de taux sans risque : les liquidités rapportent ce taux et le Sharpe est calculé en excès de ce taux.
+# 4 % par an ≈ rendement moyen des bons du Trésor US à 3 mois sur 2025-2026 (hypothèse, non téléchargée).
+risk_free_annual: 0.04
+trading_days_per_year: 252
+
+# Règle de décision (identique pour tous les modèles de prévision) :
+#   - à plat  : acheter si r̂_{t+1} > θ  (l'avantage attendu doit dépasser le seuil)
+#   - investi : vendre tout si r̂_{t+1} < −θ ; sinon rester investi
+#   - taille quand investi = exposition max de D04 (VaR99 de la position ≤ 2 % du capital), bornée à [0, 1]
+# θ est choisi par modèle sur la VALIDATION (Sharpe net maximal), puis gelé.
+rule:
+  models: [hist_mean, ARIMA, SARIMAX, Ridge, RandomForest, GradientBoosting, MLP]
+  theta_grid: [0.0, 0.0002, 0.0005, 0.0010]   # 0 ; 0,02 % ; 0,05 % ; 0,10 % de rendement attendu par séance
+  selection: sharpe_net                       # critère de choix sur la validation
+
+# Références obligatoires et témoin de risque
+references:
+  - cash             # 100 % liquidités (rémunérées au taux sans risque)
+  - buy_and_hold     # achat de 100 % à la première ouverture, puis aucune transaction
+  - risk_only        # toujours investi, taille pilotée par la VaR99 de D04 (sans prévision de rendement)
+
+# Significativité économique (angle B05) : écart de rendement quotidien net vs buy-and-hold
+bootstrap:
+  block_length: 10   # bootstrap circulaire par blocs (préserve l'autocorrélation de la volatilité)
+  n_resamples: 2000
+  seed: 20261201
