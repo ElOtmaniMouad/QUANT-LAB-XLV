@@ -1,0 +1,11 @@
+strategie,ecart_annuel_%,ecart_sharpe,p_bootstrap,p_Holm
+Liquidités,-15.079832,,0.166500,
+Risque seul (VaR99),-2.294606,0.060559,0.309000,
+hist_mean + risque,-2.294606,0.060559,0.309000,1.000000
+ARIMA + risque,-17.109793,-1.051258,0.009000,0.063000
+SARIMAX + risque,-14.297743,-0.817131,0.012000,0.072000
+Ridge + risque,-4.275559,0.025902,0.427000,1.000000
+RandomForest + risque,-6.057819,0.100853,0.458500,1.000000
+GradientBoosting + risque,-10.466053,-0.260203,0.286000,1.000000
+MLP + risque,-7.115311,-0.195584,0.205500,1.000000
+GradientBoosting sans filtre de risque,-8.971329,-0.319573,0.376000,

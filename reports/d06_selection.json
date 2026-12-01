@@ -1,0 +1,23 @@
+{
+  "frozen_at_utc": "2026-12-01T22:44:54Z",
+  "snapshot": "XLV_SPY_1d_20261116.csv",
+  "snapshot_sha256": "d80d6249f3dcebd09c6921b8cd0a8f45babbc02b48f1d6fd3a55666b108f69d3",
+  "selected_on": "Sharpe net maximal sur la validation 2023-2024 (coûts 0,10 % par côté) ; aucune donnée du test n'a été utilisée avant cette écriture",
+  "rule": "à plat : achat si r̂ > θ ; investi : vente totale si r̂ < −θ ; taille = exposition max D04 (VaR99 ≤ 2 % du capital)",
+  "execution": "décision à la clôture t, exécution à l'ouverture t+1",
+  "theta": {
+    "hist_mean": 0.0002,
+    "ARIMA": 0.001,
+    "SARIMAX": 0.001,
+    "Ridge": 0.001,
+    "RandomForest": 0.0005,
+    "GradientBoosting": 0.001,
+    "MLP": 0.001
+  },
+  "principal": {
+    "model": "GradientBoosting",
+    "strategy": "GradientBoosting + risque",
+    "theta": 0.001,
+    "sharpe_validation": 0.5047048208227658
+  }
+}

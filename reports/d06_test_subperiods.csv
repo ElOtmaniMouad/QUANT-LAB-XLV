@@ -1,0 +1,45 @@
+strategie,sous_periode,seances,rendement_%,ecart_vs_buy_and_hold_%
+Liquidités,T1,122,1.916922,3.665229
+Liquidités,T2,128,2.012139,-13.849678
+Liquidités,T3,123,1.932785,-1.435983
+Liquidités,T4,86,1.347482,-15.618054
+Buy-and-hold,T1,122,-1.748306,0.000000
+Buy-and-hold,T2,128,15.861817,0.000000
+Buy-and-hold,T3,123,3.368768,0.000000
+Buy-and-hold,T4,86,16.965537,0.000000
+Risque seul (VaR99),T1,122,-1.711210,0.037097
+Risque seul (VaR99),T2,128,13.968688,-1.893129
+Risque seul (VaR99),T3,123,4.060683,0.691914
+Risque seul (VaR99),T4,86,14.363423,-2.602114
+hist_mean + risque,T1,122,-1.711210,0.037097
+hist_mean + risque,T2,128,13.968688,-1.893129
+hist_mean + risque,T3,123,4.060683,0.691914
+hist_mean + risque,T4,86,14.363423,-2.602114
+ARIMA + risque,T1,122,-5.466232,-3.717926
+ARIMA + risque,T2,128,5.914838,-9.946979
+ARIMA + risque,T3,123,-4.339336,-7.708104
+ARIMA + risque,T4,86,6.671347,-10.294190
+SARIMAX + risque,T1,122,-5.573897,-3.825591
+SARIMAX + risque,T2,128,5.914838,-9.946979
+SARIMAX + risque,T3,123,0.391548,-2.977220
+SARIMAX + risque,T4,86,7.075306,-9.890231
+Ridge + risque,T1,122,-1.586501,0.161805
+Ridge + risque,T2,128,13.820785,-2.041031
+Ridge + risque,T3,123,5.779245,2.410477
+Ridge + risque,T4,86,8.941923,-8.023614
+RandomForest + risque,T1,122,8.431119,10.179425
+RandomForest + risque,T2,128,7.968459,-7.893358
+RandomForest + risque,T3,123,-0.332348,-3.701116
+RandomForest + risque,T4,86,7.657424,-9.308113
+GradientBoosting + risque,T1,122,4.217610,5.965916
+GradientBoosting + risque,T2,128,2.573163,-13.288654
+GradientBoosting + risque,T3,123,2.124332,-1.244436
+GradientBoosting + risque,T4,86,6.472989,-10.492548
+MLP + risque,T1,122,-0.448827,1.299479
+MLP + risque,T2,128,8.150668,-7.711149
+MLP + risque,T3,123,5.596720,2.227952
+MLP + risque,T4,86,7.885287,-9.080249
+GradientBoosting sans filtre de risque,T1,122,6.145447,7.893754
+GradientBoosting sans filtre de risque,T2,128,3.009818,-12.851999
+GradientBoosting sans filtre de risque,T3,123,2.075961,-1.292807
+GradientBoosting sans filtre de risque,T4,86,6.409212,-10.556325
