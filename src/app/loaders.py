@@ -277,10 +277,22 @@ PAPER_COLUMNS = ["date_seance", "signal", "ordre", "quantite", "prix", "frais_us
 
 
 def paper_journal() -> pd.DataFrame:
-    """Journal du paper trading (livrable D08). Vide tant que D08 n'a pas produit de séance."""
+    """Journal officiel du paper trading (livrable D08). Vide tant que D08 n'a pas produit de séance."""
     if not PAPER_JOURNAL.exists():
         return pd.DataFrame(columns=PAPER_COLUMNS)
     return pd.read_csv(PAPER_JOURNAL)
+
+
+def paper_next_order() -> Optional[dict]:
+    """Ordre décidé à la dernière clôture pour la séance suivante (``reports/d08_prochain_ordre.json``)."""
+    path = REPORTS / "d08_prochain_ordre.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def paper_replay() -> pd.DataFrame:
+    """Rejeu des séances « paper » antérieures au gel (non comptées)."""
+    path = REPORTS / "d08_rejeu_journal.csv"
+    return pd.read_csv(path) if path.exists() else pd.DataFrame(columns=PAPER_COLUMNS)
 
 
 def paper_sessions_available(df: pd.DataFrame) -> pd.DatetimeIndex:

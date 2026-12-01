@@ -1,0 +1,21 @@
+# Paramètres du livrable D08 — Paper trading (binôme B05 · XLV)
+# La stratégie n'est PAS redéfinie ici : modèle, seuil θ, règle, coûts et taille viennent de
+# reports/d06_selection.json et configs/strategy.yaml (gelés). Toute adaptation serait une nouvelle version.
+
+# Données : le snapshot le plus récent de data/snapshots/ (mis à jour par `python -m src.data collect`).
+# Chaque exécution enregistre le snapshot utilisé et son empreinte SHA-256 dans le journal.
+snapshot: latest
+
+# Séances officielles : celles postérieures à la date de gel de la stratégie (d06_selection.json).
+# Les séances de la période « paper » de configs/data.yaml antérieures au gel sont seulement REJOUÉES
+# (journal séparé, non comptées dans les cinq séances exigées).
+official_start: after_freeze
+min_sessions: 5
+
+# Exécution réaliste : prix bruts (non ajustés) d'ouverture et de clôture, dividendes versés en
+# liquidités à la date de détachement ; mêmes frais, glissement, taux sans risque et bande que D06.
+prices: raw
+pay_dividends: true
+
+# Ré-estimation des modèles, comme en D04/D05 : tous les 21 séances, sur les seules données antérieures.
+refit_every: 21

@@ -29,16 +29,18 @@ def _check(pred: pd.Series, cap: pd.Series) -> pd.Series:
     return cap.astype(float)
 
 
-def direction_rule(pred: pd.Series, cap: pd.Series, theta: float, use_risk: bool = True) -> pd.DataFrame:
+def direction_rule(pred: pd.Series, cap: pd.Series, theta: float, use_risk: bool = True,
+                   start_invested: bool = False) -> pd.DataFrame:
     """Poids cible par date d'exécution, avec la raison de chaque décision.
 
     ``pred`` : r̂ prévu pour la séance (rendement log, en décimal), connu à la clôture précédente.
     ``cap``  : exposition max de D04 pour la même séance. Si ``use_risk`` est faux, la taille est 100 %.
+    ``start_invested`` : état avant la première séance (reprise d'un journal de paper trading).
     """
     cap = _check(pred, cap)
     if theta < 0:
         raise ValueError("Le seuil θ doit être positif ou nul.")
-    invested = False
+    invested = bool(start_invested)
     target, reason = np.zeros(len(pred)), []
     for i, (r_hat, c) in enumerate(zip(pred.to_numpy(float), cap.to_numpy())):
         size = c if use_risk else 1.0
