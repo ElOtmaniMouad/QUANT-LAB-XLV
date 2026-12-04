@@ -26,7 +26,7 @@ from pandas.tseries.holiday import (
 from pandas.tseries.offsets import CustomBusinessDay
 
 from src.data import (
-    COLUMNS, PRICE_COLUMNS, ROOT, DataConfig, assign_split, get_ticker, latest_snapshot,
+    COLUMNS, PRICE_COLUMNS, ROOT, DataConfig, assign_split, get_ticker, frozen_snapshot,
     load_config, load_snapshot, log_returns, read_manifest, wide,
 )
 
@@ -462,10 +462,10 @@ def write_report(df: pd.DataFrame, checks: pd.DataFrame, config: DataConfig,
 def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Audit qualité des données — livrable D02")
     parser.add_argument("--config", default=None)
-    parser.add_argument("--snapshot", default=None, help="CSV à auditer (défaut : le plus récent)")
+    parser.add_argument("--snapshot", default=None, help="CSV à auditer (défaut : le snapshot figé de configs/data.yaml)")
     args = parser.parse_args(argv)
     config = load_config(args.config) if args.config else load_config()
-    snapshot = Path(args.snapshot) if args.snapshot else latest_snapshot(config.snapshot_dir)
+    snapshot = Path(args.snapshot) if args.snapshot else frozen_snapshot(config)
     df = load_snapshot(snapshot)
 
     checks = run_quality_checks(df, config)

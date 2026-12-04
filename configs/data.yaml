@@ -7,6 +7,10 @@ interval: 1d          # fréquence journalière
 start: "2017-01-03"   # un an de marge avant 2018 pour amorcer les variables retardées/roulantes
 end: null             # null = jusqu'à la dernière séance clôturée au moment de la collecte
 snapshot_dir: data/snapshots
+# Snapshot figé de l'audit D02 et du protocole D02–D06 (ajouté en D09, 04/12/2026). Sans cette ligne,
+# l'audit prenait le snapshot le plus récent : une nouvelle collecte (D08) changeait les résultats gelés.
+# Un autre snapshot s'audite explicitement : python -m src.quality --snapshot <chemin>
+snapshot: XLV_SPY_1d_20261116.csv
 
 # Périodes figées AVANT tout entraînement (proposition commune du cahier, section 3)
 splits:

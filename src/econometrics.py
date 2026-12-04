@@ -32,7 +32,7 @@ import statsmodels
 import statsmodels.api as sm
 from statsmodels.tsa.stattools import acf, adfuller, kpss, pacf
 
-from src.data import ROOT, latest_snapshot, load_config, load_snapshot, read_manifest
+from src.data import ROOT, load_config, load_snapshot, read_manifest, write_frozen_selection
 from src.evaluation import evaluate, evaluate_by_period
 from src.features import build_dataset, load_model_config, modelling_sample
 from src.models import baseline as B
@@ -138,7 +138,7 @@ def run(verbose: bool = True) -> dict:
     t0 = time.time()
     log = print if verbose else (lambda *a, **k: None)
     data_cfg, cfg = load_config(), load_model_config()
-    snap = latest_snapshot(data_cfg.snapshot_dir)
+    snap = data_cfg.snapshot_dir / cfg["snapshot"]            # snapshot figé (configs/models.yaml)
     manifest = read_manifest(snap)
     ds = modelling_sample(build_dataset(load_snapshot(snap), data_cfg, cfg))
     sp = data_cfg.splits
@@ -260,8 +260,7 @@ def run(verbose: bool = True) -> dict:
         "seasonality_relevant": bool(seasonal_relevant),
         "refit_every": every,
     }
-    (REPORTS / "d03_selection.json").write_text(json.dumps(selection, indent=2, ensure_ascii=False) + "\n",
-                                                encoding="utf-8")
+    write_frozen_selection(REPORTS / "d03_selection.json", selection)
     log("Sélection gelée -> reports/d03_selection.json")
 
     # ---------------- 4. Évaluation finale (test) ----------------
