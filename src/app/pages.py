@@ -78,9 +78,9 @@ def market_data(info: L.SnapshotInfo, demo: bool) -> None:
                 delta_color="off")
     k[2].metric("Performance de la période", _pct(x["cumul_%"].iloc[-1], 1))
     k[3].metric("Volatilité annualisée", f"{x['rendement_%'].std() * 252 ** 0.5:.1f} %")
-    st.plotly_chart(C.price_volume(x, main, bounds), width="stretch")
+    st.plotly_chart(C.price_volume(x, main, bounds))
     if len(views) > 1:
-        st.plotly_chart(C.cumulative(views), width="stretch")
+        st.plotly_chart(C.cumulative(views))
     _download(x, f"{main}_{start}_{end}.csv", "Exporter les données affichées")
 
     st.subheader("Provenance")
@@ -133,7 +133,7 @@ def model_lab(info: L.SnapshotInfo) -> None:
         met = L.model_metrics(split).rename(index=MODEL_LABELS)
         c1, c2 = st.columns([1.1, 1])
         with c1:
-            st.plotly_chart(C.ratio_bars(met, f"Erreur relative à la marche aléatoire ({split})"), width="stretch")
+            st.plotly_chart(C.ratio_bars(met, f"Erreur relative à la marche aléatoire ({split})"))
         with c2:
             cols = [c for c in ["RMSE_%", "MAE_%", "DA", "ratio_RMSE_zero", "DM_p", "p_Holm"] if c in met]
             st.dataframe(met[cols].style.format("{:.4f}"), width="stretch")
@@ -144,11 +144,10 @@ def model_lab(info: L.SnapshotInfo) -> None:
         avail = [c for c in MODEL_LABELS if c in p.columns and c != "zero"]
         chosen = st.multiselect("Modèles à tracer", avail, default=["ARIMA", "Ridge"], format_func=MODEL_LABELS.get)
         if chosen:
-            st.plotly_chart(C.forecast_vs_actual(p, chosen, "Prévisions datées (faites la veille) et rendements réalisés"),
-                            width="stretch")
-            st.plotly_chart(C.cumulative_errors(p, chosen), width="stretch")
+            st.plotly_chart(C.forecast_vs_actual(p, chosen, "Prévisions datées (faites la veille) et rendements réalisés"))
+            st.plotly_chart(C.cumulative_errors(p, chosen))
             res_model = st.selectbox("Résidus du modèle", chosen, format_func=MODEL_LABELS.get)
-            st.plotly_chart(C.residuals(p, res_model), width="stretch")
+            st.plotly_chart(C.residuals(p, res_model))
         _download(p, f"predictions_{split}.csv", "Exporter les prévisions datées")
         with st.expander("Hyperparamètres évalués sur la validation (D05)"):
             st.dataframe(csv("d05_validation_grille.csv"), width="stretch", hide_index=True)
@@ -176,9 +175,8 @@ def model_lab(info: L.SnapshotInfo) -> None:
             k[2].metric("Ratio vs marche aléatoire", f"{s['ratio']:.4f}", delta=f"{100 * (s['ratio'] - 1):+.2f} %",
                         delta_color="inverse")
             k[3].metric("Bon sens", f"{s['bon_sens_%']:.1f} %")
-            st.plotly_chart(C.forecast_vs_actual(out, ["prevision"], f"{out.attrs['label']} : prévisions sur la validation"),
-                            width="stretch")
-            st.plotly_chart(C.residuals(out, "prevision"), width="stretch")
+            st.plotly_chart(C.forecast_vs_actual(out, ["prevision"], f"{out.attrs['label']} : prévisions sur la validation"))
+            st.plotly_chart(C.residuals(out, "prevision"))
             if info.name != L.reference_snapshot():
                 st.warning(f"Entraînement fait sur {info.name}, pas sur le snapshot gelé {L.reference_snapshot()}.")
 
@@ -195,11 +193,11 @@ def risk_management() -> None:
     sel = st.multiselect("Modèles de volatilité", list(RISK_MODELS), default=["garch_t", "ewma", "const"],
                          format_func=RISK_MODELS.get)
     if sel:
-        st.plotly_chart(C.volatility(rs, {f"{m}_sigma": RISK_MODELS[m] for m in sel}), width="stretch")
+        st.plotly_chart(C.volatility(rs, {f"{m}_sigma": RISK_MODELS[m] for m in sel}))
     c1, c2 = st.columns(2)
     m = c1.selectbox("Modèle pour la VaR", list(RISK_MODELS), format_func=RISK_MODELS.get)
     lvl = c2.radio("Niveau", ["95", "99"], index=1, horizontal=True)
-    st.plotly_chart(C.var_backtest(rs, m, lvl, RISK_MODELS[m]), width="stretch")
+    st.plotly_chart(C.var_backtest(rs, m, lvl, RISK_MODELS[m]))
     if split == "test":
         st.subheader("Backtests de la VaR sur le test")
         st.dataframe(csv("d04_test_var.csv"), width="stretch", hide_index=True)
@@ -209,7 +207,7 @@ def risk_management() -> None:
                                               "demi_vie_seances", "vol_incond_annuelle_%", "AIC", "admissible"]],
                  width="stretch", hide_index=True)
     st.subheader("Contraintes de position et exposition")
-    st.plotly_chart(C.exposure(rs, "retenu_exposition_max"), width="stretch")
+    st.plotly_chart(C.exposure(rs, "retenu_exposition_max"))
     st.markdown("**Calculateur** : perte potentielle d'une position à une date donnée (modèle retenu GARCH(1,1)-t).")
     c = st.columns(3)
     day = c[0].selectbox("Séance", rs.index[::-1], format_func=lambda d: d.strftime("%Y-%m-%d"))
@@ -257,7 +255,7 @@ def trading_strategy(info: L.SnapshotInfo) -> None:
     k[2].metric("Quantité cible (parts)", f"{last['quantite_cible']:.2f}")
     k[3].metric("r̂ prévu", "—" if pd.isna(last["signal"]) else f"{100 * last['signal']:+.3f} %")
     st.write(f"**Motif** : {last['reason']}")
-    st.plotly_chart(C.signal_chart(sig, theta), width="stretch")
+    st.plotly_chart(C.signal_chart(sig, theta))
     show = sig.rename(columns={"signal": "r_prevu", "cap": "exposition_max", "target": "poids_cible", "reason": "motif"})
     st.dataframe(show[["decision", "r_prevu", "exposition_max", "poids_cible", "prix_ouverture", "quantite_cible", "motif"]]
                  .sort_index(ascending=False), width="stretch", height=320)
@@ -285,8 +283,8 @@ def backtesting(info: L.SnapshotInfo) -> None:
         chosen = st.multiselect("Stratégies", list(cap.columns), default=default)
         if chosen:
             curves = {c: cap[c] for c in chosen}
-            st.plotly_chart(C.equity(curves, highlight=sel), width="stretch")
-            st.plotly_chart(C.drawdown(curves), width="stretch")
+            st.plotly_chart(C.equity(curves, highlight=sel))
+            st.plotly_chart(C.drawdown(curves))
         st.subheader("Statistiques nettes (test 2025-2026)")
         st.dataframe(met.style.format("{:.2f}"), width="stretch")
         c1, c2 = st.columns(2)
@@ -318,7 +316,7 @@ def backtesting(info: L.SnapshotInfo) -> None:
         res = L.explore_backtest(market(str(info.path)), model, theta, use_risk, split, cost_mult, band)
         stats = pd.DataFrame({k: v["stats"] for k, v in res.items()}).T
         st.dataframe(stats.style.format("{:.2f}"), width="stretch")
-        st.plotly_chart(C.equity({k: v["daily"]["valeur"] for k, v in res.items()}, highlight="Variante"), width="stretch")
+        st.plotly_chart(C.equity({k: v["daily"]["valeur"] for k, v in res.items()}, highlight="Variante"))
         with st.expander(f"Opérations de la variante ({len(res['Variante']['trades'])})"):
             st.dataframe(res["Variante"]["trades"], width="stretch", hide_index=True)
 
