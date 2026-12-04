@@ -1,0 +1,7 @@
+{
+  "name": "quant-lab-xlv-soutenance",
+  "private": true,
+  "description": "Présentation de soutenance D10, générée à partir de reports/d10_chiffres_cles.json",
+  "scripts": { "build": "node build_deck.js" },
+  "dependencies": { "pptxgenjs": "3.12.0" }
+}
