@@ -7,3 +7,5 @@ venv/
 .DS_Store
 # Les snapshots (data/snapshots/) et les rapports (reports/) sont versionnés : ce sont des preuves du livrable D02.
 node_modules/
+# Configuration locale de Claude Code (lancement de l'application en aperçu)
+.claude/
