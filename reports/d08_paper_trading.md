@@ -65,8 +65,8 @@ Les séances de la période « paper » (après la fin du test, le 30/10/2026) m
 |---|---|
 | configs/strategy.yaml | 54ba9b902c8982b7… |
 | reports/d06_selection.json | 6ee332ff80fc7ece… |
-| reports/d05_selection.json | 85d8af33292c10aa… |
-| reports/d04_selection.json | 9f36962e38723672… |
+| reports/d05_selection.json | 9a8f50a268de9f0e… |
+| reports/d04_selection.json | e71bd646149963f5… |
 | configs/paper.yaml | 47e62b5eab24d0b5… |
 
 ## 6. Routine quotidienne

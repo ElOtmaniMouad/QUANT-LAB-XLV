@@ -2,6 +2,10 @@
 # Les périodes (train / validation / test) viennent de configs/data.yaml et ne sont PAS redéfinies ici.
 # Toute modification de ce fichier doit être commitée et datée.
 
+# Snapshot figé : le même que D02, D04, D05 et D06 (ajouté en D09, 04/12/2026). Avant D09, D03 prenait le
+# snapshot le plus récent de data/snapshots/ : une nouvelle collecte changeait ses résultats gelés.
+snapshot: XLV_SPY_1d_20261116.csv
+
 target:
   ticker: XLV            # actif prévu
   field: adj_close       # prix ajusté splits + dividendes (rendement total)

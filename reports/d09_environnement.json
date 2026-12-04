@@ -1,0 +1,24 @@
+{
+  "genere_utc": "2026-12-04T16:40:49Z",
+  "python": "3.9.6",
+  "implementation": "CPython",
+  "systeme": "Darwin 27.2.0 (arm64)",
+  "commit": "01cd5dd65facf5ddedb53aca08a4dc2c700a7e6a",
+  "branche": "d08-paper-trading",
+  "modifications_locales": true,
+  "paquets": {
+    "pandas": "2.3.3",
+    "numpy": "2.0.2",
+    "yfinance": "1.2.0",
+    "matplotlib": "3.9.4",
+    "scikit-learn": "1.6.1",
+    "torch": "2.8.0",
+    "PyYAML": "6.0.3",
+    "pytest": "8.4.2",
+    "statsmodels": "0.14.6",
+    "scipy": "1.13.1",
+    "arch": "7.2.0",
+    "streamlit": "1.50.0",
+    "plotly": "7.1.0"
+  }
+}

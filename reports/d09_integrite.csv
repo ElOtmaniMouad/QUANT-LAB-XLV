@@ -1,0 +1,12 @@
+controle,statut,detail
+snapshot XLV_SPY_1d_20261116.csv,OK,SHA-256 d80d6249f3dcebd0…
+snapshot XLV_SPY_1d_20261120.csv,OK,SHA-256 fafbdeb67699b6be…
+snapshot XLV_SPY_1d_20261201.csv,OK,SHA-256 0f7153bf2c646522…
+snapshot fixé dans chaque configuration,OK,"data.yaml=XLV_SPY_1d_20261116.csv, models.yaml=XLV_SPY_1d_20261116.csv, risk.yaml=XLV_SPY_1d_20261116.csv, ml.yaml=XLV_SPY_1d_20261116.csv, strategy.yaml=XLV_SPY_1d_20261116.csv"
+D02 : audit réalisé sur le snapshot figé,OK,rapport d02_data_audit.md contient l'empreinte du snapshot figé
+D03 : sélection produite sur le snapshot figé,OK,XLV_SPY_1d_20261116.csv (gel 2026-11-18T14:50:10Z)
+D04 : sélection produite sur le snapshot figé,OK,XLV_SPY_1d_20261116.csv (gel 2026-11-22T23:36:43Z)
+D05 : sélection produite sur le snapshot figé,OK,XLV_SPY_1d_20261116.csv (gel 2026-11-25T15:18:28Z)
+D06 : sélection produite sur le snapshot figé,OK,XLV_SPY_1d_20261116.csv (gel 2026-12-01T22:44:54Z)
+D08 : empreintes de la stratégie gelée,OK,fichiers identiques à ceux enregistrés au début du paper trading
+reports/ identique au dernier commit,AVERTISSEMENT,"2 fichier(s) modifié(s) localement, ex. reports/d08_etat_portefeuille.json"

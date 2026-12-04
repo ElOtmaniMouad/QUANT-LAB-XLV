@@ -38,7 +38,7 @@ from scipy import stats
 from statsmodels.stats.diagnostic import acorr_ljungbox, het_arch
 
 from src import risk as R
-from src.data import ROOT, get_ticker, load_config, load_snapshot, read_manifest
+from src.data import ROOT, get_ticker, load_config, load_snapshot, read_manifest, write_frozen_selection
 from src.econometrics import _md
 from src.features import build_dataset, load_model_config
 from src.models import garch as G
@@ -280,8 +280,7 @@ def run(verbose: bool = True) -> dict:
         "required_model": "GARCH(1,1)-N (toujours rapporté, exigé par le cahier)",
         "baselines": cfg["baselines"], "var_levels": levels, "refit_every": every,
     }
-    (REPORTS / "d04_selection.json").write_text(json.dumps(selection, indent=2, ensure_ascii=False) + "\n",
-                                                encoding="utf-8")
+    write_frozen_selection(REPORTS / "d04_selection.json", selection)
     log("Sélection gelée -> reports/d04_selection.json")
 
     # ---------------- 5. Test final (une passe) ----------------

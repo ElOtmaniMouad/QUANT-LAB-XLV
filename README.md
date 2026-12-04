@@ -445,7 +445,7 @@ Le projet sera réalisé progressivement selon les tâches et les dates prévisi
 - D06 : stratégie de trading et résultats du Backtesting.
 - D07 : application Streamlit fonctionnelle.
 - D08 : preuves des séances de Paper Trading.
-- D09 : environnement reproductible et tests.
+- D09 : environnement reproductible et tests. Voir [`README_D09.md`](README_D09.md) et le rapport généré [`reports/d09_reproductibilite.md`](reports/d09_reproductibilite.md).
 - D10 : rapport final et présentation du projet.
 
 ## 11. Répartition des tâches
@@ -494,7 +494,7 @@ Au moins cinq nouvelles séances de marché devront être documentées.
 
 ## 13. Technologies utilisées
 
-- Python 3.11+
+- Python 3.9 ou plus récent (environnement de référence : Python 3.9.6, versions exactes dans `requirements-lock.txt`)
 - Streamlit
 - Pandas et NumPy
 - Matplotlib et Plotly
@@ -555,6 +555,12 @@ Les clés API et les informations confidentielles ne devront jamais être publi�
 
 ```bash
 pip install -r requirements.txt
+```
+
+Pour retrouver exactement l'environnement qui a produit `reports/` (livrable D09) :
+
+```bash
+pip install -r requirements-lock.txt
 ```
 
 ### Lancement de l'application

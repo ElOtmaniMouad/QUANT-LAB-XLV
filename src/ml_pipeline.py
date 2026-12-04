@@ -24,7 +24,7 @@ import yaml
 from scipy import stats
 
 from src import evaluation as E
-from src.data import ROOT, load_config, load_snapshot, read_manifest
+from src.data import ROOT, load_config, load_snapshot, read_manifest, write_frozen_selection
 from src.econometrics import _between, _md
 from src.features import build_dataset, load_model_config, modelling_sample
 from src.ml_features import build_features, make_xy
@@ -197,7 +197,7 @@ def run(verbose: bool = True, config_path: Path | str = DEFAULT_ML_CONFIG) -> di
                          "bord_de_grille": [a for a in _edge_axes(spec, cfg["models"][fam])]}
                    for fam, spec in selected.items()},
     }
-    (REPORTS / "d05_selection.json").write_text(json.dumps(frozen, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_frozen_selection(REPORTS / "d05_selection.json", frozen)
     log("Sélection gelée -> reports/d05_selection.json")
 
     # ---------------- 4. Test final ----------------

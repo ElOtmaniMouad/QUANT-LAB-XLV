@@ -61,6 +61,7 @@ class DataConfig:
     snapshot_dir: Path
     splits: dict
     quality: dict
+    snapshot: Optional[str] = None     # snapshot figé du protocole (D09)
 
     @property
     def tickers(self) -> list[str]:
@@ -81,7 +82,38 @@ def load_config(path: Path | str = DEFAULT_CONFIG) -> DataConfig:
         snapshot_dir=snap if snap.is_absolute() else ROOT / snap,
         splits=raw["splits"],
         quality=raw.get("quality", {}),
+        snapshot=raw.get("snapshot"),
     )
+
+
+def frozen_snapshot(config: Optional[DataConfig] = None) -> Path:
+    """Chemin du snapshot figé du protocole (``snapshot`` de configs/data.yaml)."""
+    config = config or load_config()
+    if not config.snapshot:
+        raise ValueError("configs/data.yaml ne fixe pas de snapshot : les résultats ne seraient pas reproductibles.")
+    return config.snapshot_dir / config.snapshot
+
+
+def write_frozen_selection(path: Path | str, selection: dict, trailing_newline: bool = True) -> Path:
+    """Écrit une sélection gelée (``reports/d0X_selection.json``) de façon idempotente.
+
+    Si le fichier existe et ne diffère que par ``frozen_at_utc``, la date de gel d'origine est gardée :
+    relancer un pipeline qui reproduit la même sélection ne « regèle » donc rien et le fichier reste
+    identique octet pour octet (les empreintes SHA-256 du paper trading D08 restent valables).
+    """
+    path = Path(path)
+    if path.exists() and "frozen_at_utc" in selection:
+        try:
+            old = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            old = None
+        strip = lambda d: {k: v for k, v in d.items() if k != "frozen_at_utc"}  # noqa: E731
+        if isinstance(old, dict) and "frozen_at_utc" in old and \
+                strip(old) == json.loads(json.dumps(strip(selection), ensure_ascii=False)):
+            selection = {**selection, "frozen_at_utc": old["frozen_at_utc"]}
+    path.write_text(json.dumps(selection, indent=2, ensure_ascii=False) + ("\n" if trailing_newline else ""),
+                    encoding="utf-8")
+    return path
 
 
 # --------------------------------------------------------------------------- #

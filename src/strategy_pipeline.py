@@ -28,7 +28,7 @@ import yaml
 
 from src import backtest as BT
 from src import strategy as S
-from src.data import ROOT, get_ticker, load_config, load_snapshot, read_manifest
+from src.data import ROOT, get_ticker, load_config, load_snapshot, read_manifest, write_frozen_selection
 from src.econometrics import _between, _md
 from src.features import load_model_config
 
@@ -157,7 +157,7 @@ def run(verbose: bool = True, config_path: Path | str = DEFAULT_STRATEGY_CONFIG)
                       "sharpe_validation": float(best.loc[principal, "sharpe"])},
     }
     REPORTS.mkdir(parents=True, exist_ok=True)
-    (REPORTS / "d06_selection.json").write_text(json.dumps(selection, indent=2, ensure_ascii=False), encoding="utf-8")
+    write_frozen_selection(REPORTS / "d06_selection.json", selection, trailing_newline=False)
     grid.to_csv(REPORTS / "d06_validation_grille.csv", index=False, float_format="%.6f")
 
     # 4. Test : une seule passe ------------------------------------------------------------------------
