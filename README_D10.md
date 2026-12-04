@@ -39,7 +39,8 @@ Ouvrir la présentation avec **PowerPoint**. Keynote n'importe pas les graphique
 ## Avant la soutenance (liste de contrôle)
 
 1. **Paper trading** : au moins 5 séances officielles. Chaque soir de bourse, après la clôture de New York :
-   `python -m src.data collect` puis `python -m src.paper`. Au 4 décembre 2026, le journal compte **2 séances**
+   bouton **« Lancer la routine du soir »** de l'espace « 06 — Paper Trading » de l'application (mode « Snapshot le plus
+   récent »), ou `python -m src.routine` ; la routine collecte, joue la séance, puis régénère le rapport et la présentation. Au 4 décembre 2026, le journal compte **2 séances**
    (2 et 3 décembre, aucun ordre : la règle reste en liquidités) ; la 5e sera celle du mardi 8 décembre (routine du 4, du 7 et du 8 au soir).
 2. `python -m src.final_report`, puis `cd soutenance && npm run build` : chiffres à jour.
 3. `python -m pytest` et `python -m src.reproducibility` : tout vert, verdict « reproductible ».

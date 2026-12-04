@@ -21,7 +21,7 @@ SPACES = {
     "03 — Risk Management": lambda info, demo: P.risk_management(),
     "04 — Trading Strategy": lambda info, demo: P.trading_strategy(info),
     "05 — Backtesting": lambda info, demo: P.backtesting(info),
-    "06 — Paper Trading": lambda info, demo: P.paper_trading(info),
+    "06 — Paper Trading": lambda info, demo: P.paper_trading(info, demo),
 }
 
 with st.sidebar:
