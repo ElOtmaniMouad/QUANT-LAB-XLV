@@ -1,0 +1,708 @@
+{
+  "genere_utc": "2026-12-04T17:02:40Z",
+  "question": "Les modèles complexes apportent-ils quelque chose face à des références simples sur un secteur relativement défensif ?",
+  "d02": {
+    "snapshot": "XLV_SPY_1d_20261116.csv",
+    "sha256": "d80d6249f3dcebd09c6921b8cd0a8f45babbc02b48f1d6fd3a55666b108f69d3",
+    "acquis_utc": "2026-11-16T01:41:44Z",
+    "seances_par_ticker": 2481,
+    "premiere": "2017-01-03",
+    "derniere": "2026-11-13",
+    "controles": 36,
+    "controles_ok": 33,
+    "controles_info": 3,
+    "controles_echec": 0,
+    "splits": {
+      "warmup": {
+        "start": "2017-01-03",
+        "end": "2017-12-31"
+      },
+      "train": {
+        "start": "2018-01-01",
+        "end": "2022-12-31"
+      },
+      "validation": {
+        "start": "2023-01-01",
+        "end": "2024-12-31"
+      },
+      "test": {
+        "start": "2025-01-01",
+        "end": "2026-10-30"
+      },
+      "paper": {
+        "start": "2026-10-31",
+        "end": null
+      }
+    }
+  },
+  "prevision": {
+    "modeles": [
+      {
+        "modele": "zero",
+        "libelle": "Marche aléatoire (r̂ = 0)",
+        "famille": "Référence",
+        "rmse_pct": 1.077604,
+        "ratio_rw": 1.0,
+        "ratio_rw_validation": 1.0,
+        "da_pct": 50.9804,
+        "dm_p": null,
+        "p_holm": null,
+        "pt_p": null,
+        "pt_holm": null,
+        "sous_periodes": {
+          "T1": 1.0,
+          "T2": 1.0,
+          "T3": 1.0,
+          "T4": 1.0
+        },
+        "victoires_sous_periodes": null
+      },
+      {
+        "modele": "hist_mean",
+        "libelle": "Moyenne historique",
+        "famille": "Référence",
+        "rmse_pct": 1.076002,
+        "ratio_rw": 0.998514,
+        "ratio_rw_validation": 1.00125,
+        "da_pct": 50.9804,
+        "dm_p": 0.339934,
+        "p_holm": 1.0,
+        "pt_p": null,
+        "pt_holm": null,
+        "sous_periodes": {
+          "T1": 1.00088,
+          "T2": 0.996362,
+          "T3": 0.999939,
+          "T4": 0.995192
+        },
+        "victoires_sous_periodes": 3
+      },
+      {
+        "modele": "ma60",
+        "libelle": "Moyenne mobile 60 j",
+        "famille": "Référence",
+        "rmse_pct": 1.084022,
+        "ratio_rw": 1.005956,
+        "ratio_rw_validation": 1.008372,
+        "da_pct": 49.8911,
+        "dm_p": 0.270658,
+        "p_holm": 1.0,
+        "pt_p": 0.870204,
+        "pt_holm": 1.0,
+        "sous_periodes": {
+          "T1": 1.014943,
+          "T2": 0.999149,
+          "T3": 1.01019,
+          "T4": 0.993147
+        },
+        "victoires_sous_periodes": 2
+      },
+      {
+        "modele": "ARIMA",
+        "libelle": "ARIMA(3,0,2)",
+        "famille": "Économétrie",
+        "rmse_pct": 1.093024,
+        "ratio_rw": 1.01431,
+        "ratio_rw_validation": 1.0292,
+        "da_pct": 51.4161,
+        "dm_p": 0.176107,
+        "p_holm": 1.0,
+        "pt_p": 0.580892,
+        "pt_holm": 1.0,
+        "sous_periodes": {
+          "T1": 1.022815,
+          "T2": 1.00607,
+          "T3": 1.014907,
+          "T4": 1.0079
+        },
+        "victoires_sous_periodes": 0
+      },
+      {
+        "modele": "SARIMAX",
+        "libelle": "SARIMAX (+ SPY t-1)",
+        "famille": "Économétrie",
+        "rmse_pct": 1.09312,
+        "ratio_rw": 1.014398,
+        "ratio_rw_validation": 1.030091,
+        "da_pct": 50.7625,
+        "dm_p": 0.173005,
+        "p_holm": 1.0,
+        "pt_p": 0.79208,
+        "pt_holm": 1.0,
+        "sous_periodes": {
+          "T1": 1.023409,
+          "T2": 1.006236,
+          "T3": 1.01224,
+          "T4": 1.010171
+        },
+        "victoires_sous_periodes": 0
+      },
+      {
+        "modele": "Ridge",
+        "libelle": "Ridge",
+        "famille": "ML",
+        "rmse_pct": 1.074799,
+        "ratio_rw": 0.997397,
+        "ratio_rw_validation": 1.003748,
+        "da_pct": 55.773399999999995,
+        "dm_p": 0.481652,
+        "p_holm": 1.0,
+        "pt_p": 0.009039,
+        "pt_holm": 0.063271,
+        "sous_periodes": {
+          "T1": 0.993175,
+          "T2": 0.997496,
+          "T3": 1.002057,
+          "T4": 0.998992
+        },
+        "victoires_sous_periodes": 3
+      },
+      {
+        "modele": "RandomForest",
+        "libelle": "Forêt aléatoire",
+        "famille": "ML",
+        "rmse_pct": 1.079061,
+        "ratio_rw": 1.001352,
+        "ratio_rw_validation": 1.006199,
+        "da_pct": 51.85189999999999,
+        "dm_p": 0.895218,
+        "p_holm": 1.0,
+        "pt_p": 0.499449,
+        "pt_holm": 1.0,
+        "sous_periodes": {
+          "T1": 0.999634,
+          "T2": 1.006536,
+          "T3": 1.003252,
+          "T4": 0.996745
+        },
+        "victoires_sous_periodes": 2
+      },
+      {
+        "modele": "GradientBoosting",
+        "libelle": "Gradient boosting",
+        "famille": "ML",
+        "rmse_pct": 1.07725,
+        "ratio_rw": 0.999671,
+        "ratio_rw_validation": 1.004855,
+        "da_pct": 52.2876,
+        "dm_p": 0.975641,
+        "p_holm": 1.0,
+        "pt_p": 0.351115,
+        "pt_holm": 1.0,
+        "sous_periodes": {
+          "T1": 0.992738,
+          "T2": 1.008134,
+          "T3": 1.004711,
+          "T4": 0.996733
+        },
+        "victoires_sous_periodes": 2
+      },
+      {
+        "modele": "MLP",
+        "libelle": "MLP (PyTorch)",
+        "famille": "DL",
+        "rmse_pct": 1.080415,
+        "ratio_rw": 1.002609,
+        "ratio_rw_validation": 1.02373,
+        "da_pct": 52.723299999999995,
+        "dm_p": 0.680089,
+        "p_holm": 1.0,
+        "pt_p": 0.275202,
+        "pt_holm": 1.0,
+        "sous_periodes": {
+          "T1": 0.997041,
+          "T2": 1.011035,
+          "T3": 1.004662,
+          "T4": 1.000837
+        },
+        "victoires_sous_periodes": 1
+      }
+    ],
+    "meilleur_ml": "Ridge",
+    "selection_d03": {
+      "name": "ARIMA(3,0,2)",
+      "family": "ARIMA",
+      "label": "ARIMA(3,0,2)",
+      "order": [
+        3,
+        0,
+        2
+      ],
+      "seasonal_order": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "trend": "c",
+      "exog": false
+    },
+    "parametres": {
+      "Ridge": 21,
+      "RandomForest": 1492,
+      "GradientBoosting": 256,
+      "MLP": 177,
+      "ARIMA": 7,
+      "SARIMAX": 8
+    },
+    "hyperparametres_d05": {
+      "Ridge": {
+        "family": "Ridge",
+        "label": "Ridge(alpha=10000)",
+        "params": {
+          "alpha": 10000
+        },
+        "varied": [
+          "alpha"
+        ],
+        "RMSE_val_pct": 0.7097720127149193,
+        "bord_de_grille": [
+          "alpha"
+        ]
+      },
+      "RandomForest": {
+        "family": "RandomForest",
+        "label": "RandomForest(max_depth=3, min_samples_leaf=20)",
+        "params": {
+          "max_depth": 3,
+          "max_features": 0.5,
+          "min_samples_leaf": 20,
+          "n_estimators": 200
+        },
+        "varied": [
+          "max_depth",
+          "min_samples_leaf"
+        ],
+        "RMSE_val_pct": 0.7115051430113405,
+        "bord_de_grille": []
+      },
+      "GradientBoosting": {
+        "family": "GradientBoosting",
+        "label": "GradientBoosting(n_estimators=50, max_depth=2)",
+        "params": {
+          "learning_rate": 0.03,
+          "max_depth": 2,
+          "min_samples_leaf": 20,
+          "n_estimators": 50,
+          "subsample": 0.7
+        },
+        "varied": [
+          "n_estimators",
+          "max_depth"
+        ],
+        "RMSE_val_pct": 0.7105547394938209,
+        "bord_de_grille": []
+      },
+      "MLP": {
+        "family": "MLP",
+        "label": "MLP(hidden=8, weight_decay=0.01)",
+        "params": {
+          "batch_size": 64,
+          "dropout": 0.2,
+          "epochs": 60,
+          "hidden": 8,
+          "lr": 0.003,
+          "n_seeds": 3,
+          "weight_decay": 0.01
+        },
+        "varied": [
+          "hidden",
+          "weight_decay"
+        ],
+        "RMSE_val_pct": 0.7239015228983743,
+        "bord_de_grille": []
+      }
+    },
+    "n_test": 459,
+    "n_validation": 502,
+    "sarima_ratio_rw": 1.01559
+  },
+  "d04": {
+    "modele_retenu": "GARCH(1,1)-t",
+    "var": [
+      {
+        "modele": "GARCH(1,1)-N",
+        "niveau": 0.95,
+        "exceptions": 18,
+        "attendues": 22.95,
+        "kupiec_p": 0.271348,
+        "zone": "vert"
+      },
+      {
+        "modele": "GARCH(1,1)-t",
+        "niveau": 0.95,
+        "exceptions": 21,
+        "attendues": 22.95,
+        "kupiec_p": 0.671979,
+        "zone": "vert"
+      },
+      {
+        "modele": "GJR-GARCH(1,1)-t",
+        "niveau": 0.95,
+        "exceptions": 25,
+        "attendues": 22.95,
+        "kupiec_p": 0.664966,
+        "zone": "vert"
+      },
+      {
+        "modele": "EWMA (λ=0,94)",
+        "niveau": 0.95,
+        "exceptions": 15,
+        "attendues": 22.95,
+        "kupiec_p": 0.069871,
+        "zone": "vert"
+      },
+      {
+        "modele": "Normale constante",
+        "niveau": 0.95,
+        "exceptions": 17,
+        "attendues": 22.95,
+        "kupiec_p": 0.182485,
+        "zone": "vert"
+      },
+      {
+        "modele": "Simulation historique 250 j",
+        "niveau": 0.95,
+        "exceptions": 23,
+        "attendues": 22.95,
+        "kupiec_p": 0.991459,
+        "zone": "vert"
+      },
+      {
+        "modele": "GARCH(1,1)-N",
+        "niveau": 0.99,
+        "exceptions": 6,
+        "attendues": 4.59,
+        "kupiec_p": 0.527641,
+        "zone": "vert"
+      },
+      {
+        "modele": "GARCH(1,1)-t",
+        "niveau": 0.99,
+        "exceptions": 3,
+        "attendues": 4.59,
+        "kupiec_p": 0.42591,
+        "zone": "vert"
+      },
+      {
+        "modele": "GJR-GARCH(1,1)-t",
+        "niveau": 0.99,
+        "exceptions": 3,
+        "attendues": 4.59,
+        "kupiec_p": 0.42591,
+        "zone": "vert"
+      },
+      {
+        "modele": "EWMA (λ=0,94)",
+        "niveau": 0.99,
+        "exceptions": 4,
+        "attendues": 4.59,
+        "kupiec_p": 0.777188,
+        "zone": "vert"
+      },
+      {
+        "modele": "Normale constante",
+        "niveau": 0.99,
+        "exceptions": 7,
+        "attendues": 4.59,
+        "kupiec_p": 0.293997,
+        "zone": "vert"
+      },
+      {
+        "modele": "Simulation historique 250 j",
+        "niveau": 0.99,
+        "exceptions": 10,
+        "attendues": 4.59,
+        "kupiec_p": 0.028151,
+        "zone": "jaune"
+      }
+    ],
+    "qlike": {
+      "GARCH(1,1)-N": 1.14506,
+      "GARCH(1,1)-t": 1.145167,
+      "GJR-GARCH(1,1)-t": 1.155502,
+      "EWMA (λ=0,94)": 1.173672,
+      "Normale constante": 1.151189,
+      "Simulation historique 250 j": 1.27048
+    },
+    "qlike_dm_p_vs_ewma": {
+      "GARCH(1,1)-N": 0.237252,
+      "GARCH(1,1)-t": 0.234622,
+      "GJR-GARCH(1,1)-t": 0.630061,
+      "EWMA (λ=0,94)": null,
+      "Normale constante": 0.644075,
+      "Simulation historique 250 j": 0.115963
+    },
+    "budget_var99_pct_capital": 2.0
+  },
+  "d06": {
+    "principale": "GradientBoosting + risque",
+    "theta_pct": 0.1,
+    "sharpe_validation": 0.5047048208227658,
+    "strategies": [
+      {
+        "strategie": "Buy-and-hold",
+        "rendement_pct": 37.634604,
+        "rendement_annuel_pct": 19.169246,
+        "volatilite_pct": 17.103113,
+        "sharpe": 0.881701,
+        "drawdown_pct": -13.63695,
+        "transactions": 1,
+        "couts_usd": 99.915649,
+        "exposition_pct": 100.0,
+        "valeur_finale_usd": 137634.60401,
+        "sharpe_couts_doubles": 0.878404,
+        "p_bootstrap": null,
+        "p_holm": null,
+        "sous_periodes_pct": {
+          "T1": -1.748306,
+          "T2": 15.861817,
+          "T3": 3.368768,
+          "T4": 16.965537
+        },
+        "sous_periodes_battues": null
+      },
+      {
+        "strategie": "Risque seul (VaR99)",
+        "rendement_pct": 33.310192,
+        "rendement_annuel_pct": 17.098796,
+        "volatilite_pct": 13.56868,
+        "sharpe": 0.94226,
+        "drawdown_pct": -11.99618,
+        "transactions": 66,
+        "couts_usd": 1118.631786,
+        "exposition_pct": 81.233697,
+        "valeur_finale_usd": 133310.191603,
+        "sharpe_couts_doubles": 0.900193,
+        "p_bootstrap": 0.309,
+        "p_holm": null,
+        "sous_periodes_pct": {
+          "T1": -1.71121,
+          "T2": 13.968688,
+          "T3": 4.060683,
+          "T4": 14.363423
+        },
+        "sous_periodes_battues": 2
+      },
+      {
+        "strategie": "GradientBoosting + risque",
+        "rendement_pct": 16.236769,
+        "rendement_annuel_pct": 8.611267,
+        "volatilite_pct": 7.42364,
+        "sharpe": 0.621498,
+        "drawdown_pct": -4.42781,
+        "transactions": 30,
+        "couts_usd": 1068.888017,
+        "exposition_pct": 23.664725,
+        "valeur_finale_usd": 116236.769125,
+        "sharpe_couts_doubles": 0.545039,
+        "p_bootstrap": 0.286,
+        "p_holm": 1.0,
+        "sous_periodes_pct": {
+          "T1": 4.21761,
+          "T2": 2.573163,
+          "T3": 2.124332,
+          "T4": 6.472989
+        },
+        "sous_periodes_battues": 1
+      },
+      {
+        "strategie": "Ridge + risque",
+        "rendement_pct": 29.083802,
+        "rendement_annuel_pct": 15.045799,
+        "volatilite_pct": 11.904181,
+        "sharpe": 0.907603,
+        "drawdown_pct": -11.99618,
+        "transactions": 51,
+        "couts_usd": 1081.330216,
+        "exposition_pct": 59.813649,
+        "valeur_finale_usd": 129083.801545,
+        "sharpe_couts_doubles": 0.861279,
+        "p_bootstrap": 0.427,
+        "p_holm": 1.0,
+        "sous_periodes_pct": {
+          "T1": -1.586501,
+          "T2": 13.820785,
+          "T3": 5.779245,
+          "T4": 8.941923
+        },
+        "sous_periodes_battues": 2
+      },
+      {
+        "strategie": "RandomForest + risque",
+        "rendement_pct": 25.617184,
+        "rendement_annuel_pct": 13.339129,
+        "volatilite_pct": 9.182204,
+        "sharpe": 0.982554,
+        "drawdown_pct": -8.770925,
+        "transactions": 54,
+        "couts_usd": 2715.263901,
+        "exposition_pct": 39.224109,
+        "valeur_finale_usd": 125617.18366,
+        "sharpe_couts_doubles": 0.835234,
+        "p_bootstrap": 0.4585,
+        "p_holm": 1.0,
+        "sous_periodes_pct": {
+          "T1": 8.431119,
+          "T2": 7.968459,
+          "T3": -0.332348,
+          "T4": 7.657424
+        },
+        "sous_periodes_battues": 1
+      },
+      {
+        "strategie": "MLP + risque",
+        "rendement_pct": 22.655842,
+        "rendement_annuel_pct": 11.864318,
+        "volatilite_pct": 11.608109,
+        "sharpe": 0.686117,
+        "drawdown_pct": -10.775091,
+        "transactions": 61,
+        "couts_usd": 2788.779271,
+        "exposition_pct": 55.101577,
+        "valeur_finale_usd": 122655.841502,
+        "sharpe_couts_doubles": 0.56143,
+        "p_bootstrap": 0.2055,
+        "p_holm": 1.0,
+        "sous_periodes_pct": {
+          "T1": -0.448827,
+          "T2": 8.150668,
+          "T3": 5.59672,
+          "T4": 7.885287
+        },
+        "sous_periodes_battues": 2
+      },
+      {
+        "strategie": "ARIMA + risque",
+        "rendement_pct": 2.170365,
+        "rendement_annuel_pct": 1.185802,
+        "volatilite_pct": 11.972173,
+        "sharpe": -0.169557,
+        "drawdown_pct": -13.147771,
+        "transactions": 231,
+        "couts_usd": 16676.872399,
+        "exposition_pct": 58.52922,
+        "valeur_finale_usd": 102170.364677,
+        "sharpe_couts_doubles": -0.945322,
+        "p_bootstrap": 0.009,
+        "p_holm": 0.063,
+        "sous_periodes_pct": {
+          "T1": -5.466232,
+          "T2": 5.914838,
+          "T3": -4.339336,
+          "T4": 6.671347
+        },
+        "sous_periodes_battues": 0
+      },
+      {
+        "strategie": "SARIMAX + risque",
+        "rendement_pct": 7.506654,
+        "rendement_annuel_pct": 4.053962,
+        "volatilite_pct": 12.112211,
+        "sharpe": 0.06457,
+        "drawdown_pct": -13.246688,
+        "transactions": 229,
+        "couts_usd": 16624.586874,
+        "exposition_pct": 58.68447,
+        "valeur_finale_usd": 107506.653553,
+        "sharpe_couts_doubles": -0.699172,
+        "p_bootstrap": 0.012,
+        "p_holm": 0.072,
+        "sous_periodes_pct": {
+          "T1": -5.573897,
+          "T2": 5.914838,
+          "T3": 0.391548,
+          "T4": 7.075306
+        },
+        "sous_periodes_battues": 0
+      },
+      {
+        "strategie": "Liquidités",
+        "rendement_pct": 7.405126,
+        "rendement_annuel_pct": 4.0,
+        "volatilite_pct": 0.0,
+        "sharpe": null,
+        "drawdown_pct": 0.0,
+        "transactions": 0,
+        "couts_usd": 0.0,
+        "exposition_pct": 0.0,
+        "valeur_finale_usd": 107405.126479,
+        "sharpe_couts_doubles": null,
+        "p_bootstrap": 0.1665,
+        "p_holm": null,
+        "sous_periodes_pct": {
+          "T1": 1.916922,
+          "T2": 2.012139,
+          "T3": 1.932785,
+          "T4": 1.347482
+        },
+        "sous_periodes_battues": 1
+      }
+    ],
+    "frais_par_cote_pct": 0.1,
+    "taux_sans_risque_pct": 4.0,
+    "capital_usd": 100000.0,
+    "significatives_holm": [],
+    "sharpe_superieur_bh": [
+      "hist_mean + risque",
+      "Ridge + risque",
+      "RandomForest + risque"
+    ],
+    "n_strategies_modeles": 7
+  },
+  "d08": {
+    "seances": 2,
+    "minimum": 5,
+    "gel": "2026-12-01",
+    "premiere_seance": "2026-12-02",
+    "snapshot": "XLV_SPY_1d_20261204.csv",
+    "valeur_usd": 100031.132395,
+    "ordres": 0,
+    "derniere_seance": "2026-12-03",
+    "prochain_ordre": {
+      "seance": "2026-12-04",
+      "poids_cible": 0.0,
+      "raison": "reste à plat : r̂ = +0.042 % ≤ θ"
+    },
+    "rejeu": {
+      "seances": 21,
+      "debut": "2026-11-02",
+      "fin": "2026-12-01",
+      "rendement_pct": 0.3273739780000007,
+      "buy_and_hold_pct": -2.209441951000002,
+      "achats": 0
+    }
+  },
+  "d09": {
+    "controles": 11,
+    "echecs": 0,
+    "fichiers_compares": 70,
+    "identiques": 64,
+    "equivalents": 6,
+    "ecarts": 0,
+    "environnement": {
+      "genere_utc": "2026-12-04T16:40:49Z",
+      "python": "3.9.6",
+      "implementation": "CPython",
+      "systeme": "Darwin 27.2.0 (arm64)",
+      "commit": "01cd5dd65facf5ddedb53aca08a4dc2c700a7e6a",
+      "branche": "d08-paper-trading",
+      "modifications_locales": true,
+      "paquets": {
+        "pandas": "2.3.3",
+        "numpy": "2.0.2",
+        "yfinance": "1.2.0",
+        "matplotlib": "3.9.4",
+        "scikit-learn": "1.6.1",
+        "torch": "2.8.0",
+        "PyYAML": "6.0.3",
+        "pytest": "8.4.2",
+        "statsmodels": "0.14.6",
+        "scipy": "1.13.1",
+        "arch": "7.2.0",
+        "streamlit": "1.50.0",
+        "plotly": "7.1.0"
+      }
+    }
+  }
+}

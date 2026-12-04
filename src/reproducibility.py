@@ -18,7 +18,7 @@ Règles de comparaison :
   * écart / absent    : résultat non reproduit — échec.
 
 Lancement :  ``python -m src.reproducibility``          (intégrité + ré-exécution complète)
-             ``python -m src.reproducibility --quick``  (intégrité seulement)
+             ``python -m src.reproducibility --quick``  (intégrité seulement, n'écrit aucun fichier)
 Sorties    :  reports/d09_verification.csv, reports/d09_integrite.csv, reports/d09_environnement.json,
               reports/d09_reproductibilite.md
 """
@@ -441,24 +441,27 @@ def run(quick: bool = False, steps: Optional[list[str]] = None, keep: bool = Fal
     log = print if verbose else (lambda *a, **k: None)
     REPORTS.mkdir(exist_ok=True)
     env = environment()
-    (REPORTS / "d09_environnement.json").write_text(json.dumps(env, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     checks = integrity_checks()
-    checks.to_csv(REPORTS / "d09_integrite.csv", index=False)
     log(checks.to_string(index=False, max_colwidth=80))
     verif = None
-    if not quick:
-        steps = steps or [k for k, _, _ in STEPS]
-        tmp = Path(tempfile.mkdtemp(prefix="quantlab_d09_"))
-        try:
-            log(f"\nCopie du projet dans {tmp}")
-            verif = run_steps(make_sandbox(tmp / "projet"), steps, log)
-        finally:
-            if keep:
-                log(f"Copie conservée : {tmp}")
-            else:
-                shutil.rmtree(tmp, ignore_errors=True)
-        verif.to_csv(REPORTS / "d09_verification.csv", index=False)
-        log("\n" + verif.groupby(["livrable", "statut"]).size().to_string())
+    if quick:                     # lecture seule : le rapport officiel de la vérification complète est conservé
+        ok = not (checks["statut"] == "ECHEC").any()
+        log(f"\nVerdict (intégrité seulement) : {'OK' if ok else 'ÉCHEC'} — aucun fichier écrit")
+        return {"ok": ok, "checks": checks, "verification": None, "environment": env}
+    (REPORTS / "d09_environnement.json").write_text(json.dumps(env, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    checks.to_csv(REPORTS / "d09_integrite.csv", index=False)
+    steps = steps or [k for k, _, _ in STEPS]
+    tmp = Path(tempfile.mkdtemp(prefix="quantlab_d09_"))
+    try:
+        log(f"\nCopie du projet dans {tmp}")
+        verif = run_steps(make_sandbox(tmp / "projet"), steps, log)
+    finally:
+        if keep:
+            log(f"Copie conservée : {tmp}")
+        else:
+            shutil.rmtree(tmp, ignore_errors=True)
+    verif.to_csv(REPORTS / "d09_verification.csv", index=False)
+    log("\n" + verif.groupby(["livrable", "statut"]).size().to_string())
     report = write_report(checks, verif, env, REPORTS / "d09_reproductibilite.md")
     ok = not (checks["statut"] == "ECHEC").any() and (verif is None or verif["statut"].isin(OK_STATUSES).all())
     log(f"\nRapport : {report.relative_to(ROOT)}\nVerdict : {'reproductible' if ok else 'ÉCARTS DÉTECTÉS'}")

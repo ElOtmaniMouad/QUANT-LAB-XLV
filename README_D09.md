@@ -27,7 +27,7 @@ python -m src.reproducibility             # ~4 min : relance D02 → D08 dans un
 ```
 
 ```bash
-python -m src.reproducibility --quick     # quelques secondes : contrôles d'intégrité seulement
+python -m src.reproducibility --quick     # quelques secondes : contrôles d'intégrité seulement, aucun fichier écrit
 ```
 
 Aucune commande n'a besoin d'internet : toutes partent du snapshot figé `data/snapshots/XLV_SPY_1d_20261116.csv`

@@ -446,7 +446,7 @@ Le projet sera réalisé progressivement selon les tâches et les dates prévisi
 - D07 : application Streamlit fonctionnelle.
 - D08 : preuves des séances de Paper Trading.
 - D09 : environnement reproductible et tests. Voir [`README_D09.md`](README_D09.md) et le rapport généré [`reports/d09_reproductibilite.md`](reports/d09_reproductibilite.md).
-- D10 : rapport final et présentation du projet.
+- D10 : rapport final et présentation du projet. Voir [`README_D10.md`](README_D10.md), le rapport généré [`reports/d10_rapport_final.md`](reports/d10_rapport_final.md) et la présentation `soutenance/QUANT-LAB-XLV_soutenance_D10.pptx`.
 
 ## 11. Répartition des tâches
 
