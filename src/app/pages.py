@@ -326,7 +326,7 @@ def backtesting(info: L.SnapshotInfo) -> None:
 # --------------------------------------------------------------------------- #
 # 06 — Paper Trading
 # --------------------------------------------------------------------------- #
-def paper_trading(info: L.SnapshotInfo) -> None:
+def paper_trading(info: L.SnapshotInfo, demo: bool = True) -> None:
     st.header("06 — Paper Trading")
     st.caption("Simulation sur de nouvelles séances réelles postérieures au gel de la stratégie ; argent fictif uniquement, "
                "aucun compte de courtage.")
@@ -357,6 +357,7 @@ def paper_trading(info: L.SnapshotInfo) -> None:
         o[2].metric("σ prévue / VaR99", f"{nxt['sigma']:.2f} % / {nxt['var99']:.2f} %")
         o[3].metric("Exposition max", f"{100 * nxt['cap']:.0f} %")
         st.write(f"**Motif** : {nxt['raison']} — décidé après la clôture du {nxt['decide_le']}.")
+    _evening_routine(demo)
     st.subheader("Journal officiel (signal daté, ordre fictif, état, raison)")
     st.dataframe(j, width="stretch", hide_index=True)
     _download(j, "journal_paper_trading.csv", "Exporter le journal")
@@ -372,3 +373,41 @@ def paper_trading(info: L.SnapshotInfo) -> None:
         with st.expander("Séances réelles disponibles après la période de test"):
             x = L.market_view(market(str(info.path)), "XLV", sessions[0], None)
             st.dataframe(x[["open", "close", "adj_close", "volume", "rendement_%"]], width="stretch")
+
+
+def _evening_routine(demo: bool) -> None:
+    """Bouton « routine du soir » : collecte, paper trading, rapport et présentation, sans terminal."""
+    from src import routine as R
+
+    st.subheader("Routine du soir")
+    stt = R.routine_status()
+    c = st.columns(3)
+    c[0].metric("Séance attendue", stt.expected_session.strftime("%d/%m/%Y"))
+    c[1].metric("Données collectées jusqu'au",
+                stt.latest_snapshot_last_date.strftime("%d/%m/%Y") if stt.latest_snapshot_last_date is not None else "aucune")
+    if stt.latest_snapshot:
+        c[1].caption(f"`{stt.latest_snapshot}`")
+    c[2].metric("Dernière séance journalisée",
+                stt.last_journal_session.strftime("%d/%m/%Y") if stt.last_journal_session is not None else "aucune")
+    (st.success if stt.can_run else st.info)(stt.message)
+    st.caption("La routine enchaîne : collecte (nouveau snapshot daté) → paper trading D08 → rapport final D10 → "
+               "présentation D10. Elle s'arrête à la première erreur et ne modifie aucun résultat gelé.")
+    if demo:
+        st.info("Mode DEMO : aucune connexion réseau. Passez en mode « Snapshot le plus récent » dans la barre latérale "
+                "pour lancer la routine.")
+        return
+    if st.button("Lancer la routine du soir", type="primary", disabled=not stt.can_run):
+        box = st.status("Routine en cours…", expanded=True)
+
+        def show(r) -> None:
+            icon = "⏭️" if r.skipped else ("✅" if r.ok else "❌")
+            box.write(f"{icon} **{r.name}** ({r.seconds:.0f} s)")
+            if r.output:
+                box.code(r.output[-3000:], language="text")
+
+        res = R.run_routine(show)
+        box.update(label="Routine terminée" if res.ok else "Routine interrompue",
+                   state="complete" if res.ok else "error", expanded=not res.ok)
+        st.cache_data.clear()
+        if res.ok:
+            st.success("Journal, rapport et présentation à jour. Rechargez la page pour voir la nouvelle séance.")
