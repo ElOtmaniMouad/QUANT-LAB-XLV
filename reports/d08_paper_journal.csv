@@ -1,3 +1,4 @@
 date_seance,decide_le,r_prevu_%,sigma_prevue_%,exposition_max,poids_cible,signal,ordre,quantite,prix,frais_usd,dividendes_usd,liquidites_usd,parts,valeur_usd,raison,snapshot
 2026-12-02,2026-12-01,0.001724,1.301704,0.629561,0.000000,liquidités,aucun,0.000000,182.009995,0.000000,0.000000,100015.564986,0.000000,100015.564986,reste à plat : r̂ = +0.002 % ≤ θ,XLV_SPY_1d_20261204.csv
 2026-12-03,2026-12-02,0.042021,1.329218,0.616479,0.000000,liquidités,aucun,0.000000,182.940002,0.000000,0.000000,100031.132395,0.000000,100031.132395,reste à plat : r̂ = +0.042 % ≤ θ,XLV_SPY_1d_20261204.csv
+2026-12-04,2026-12-03,0.042021,1.273824,0.643407,0.000000,liquidités,aucun,0.000000,184.869995,0.000000,0.000000,100046.702227,0.000000,100046.702227,reste à plat : r̂ = +0.042 % ≤ θ,XLV_SPY_1d_20261205.csv
