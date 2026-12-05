@@ -30,6 +30,13 @@ Rapport généré par `python -m src.paper`. Binôme B05. Argent fictif uniqueme
 - **Poids cible : 0.0 %** — reste à plat : r̂ = +0.042 % ≤ θ.
 - Modèles estimés sur les données antérieures au 2026-12-02.
 
+### Pourquoi r̂ se répète d'une séance à l'autre
+
+- **Le modèle ne change pas entre deux ré-estimations.** Il est ré-estimé toutes les 21 séances ; celui en vigueur l'a été sur les données antérieures au 2026-12-02, et il sert à toutes les séances du bloc.
+- **Ses prévisions sont constantes par morceaux.** Le gradient boosting additionne 50 arbres de profondeur 2 : chaque arbre range la séance dans une de ses feuilles, et r̂ est la somme des valeurs de ces feuilles. Tant que les variables restent du même côté des seuils de découpe, r̂ est identique.
+- **Une configuration domine.** Sur les 250 dernières séances, ce modèle ne donne que 64 valeurs distinctes ; la plus fréquente, r̂ = +0.042 %, revient 140 fois (56%). Variables les plus utilisées : `tendance_ma50`, `tendance_ma200`, `xlv_r_lag1`.
+- **Conséquence.** Sur ces séances, r̂ dépasse θ = 0.10 % dans 3.2% des cas et passe sous −θ dans 8.0% des cas : la règle gelée est sélective, et une suite de séances sans ordre est son fonctionnement normal, pas une panne. Le seuil θ n'est pas modifié pour autant (ce serait une nouvelle version de la stratégie).
+
 ## 4. Rejeu des séances antérieures au gel (non comptées)
 
 Les séances de la période « paper » (après la fin du test, le 30/10/2026) mais antérieures au gel de la stratégie n'ont servi à aucun choix ; elles sont rejouées avec exactement le même moteur pour vérifier son fonctionnement. Elles ne comptent pas dans les cinq séances.

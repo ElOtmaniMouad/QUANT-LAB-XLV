@@ -142,6 +142,31 @@ def forecast(df: pd.DataFrame, targets: pd.DatetimeIndex, anchor: pd.Timestamp, 
     return pd.DataFrame(rows).set_index("date")
 
 
+def rhat_profile(df: pd.DataFrame, fit_date: pd.Timestamp, theta: float, window: int = 250) -> dict:
+    """Valeurs de r̂ que donne le modèle en vigueur (estimé avant ``fit_date``) sur les ``window`` dernières séances.
+
+    Explique pourquoi r̂ se répète : un ensemble d'arbres ne prend qu'un nombre fini de valeurs, et une
+    même combinaison de feuilles revient tant que les variables restent du même côté des seuils.
+    """
+    ml_cfg, sel05, sel06 = _yaml("ml.yaml"), _json(REPORTS / "d05_selection.json"), _json(REPORTS / "d06_selection.json")
+    spec = M.spec_from_dict(sel05["models"][sel06["principal"]["model"]])
+    Xs, ys = make_xy(modelling_sample(build_dataset(df)), build_features(df, ml_cfg))
+    raw = build_features(df, ml_cfg, lag=0).dropna().iloc[-window:]
+    est = M.make_estimator(spec, int(sel05["seed"]))
+    mask = Xs.index < fit_date
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        est.fit(Xs[mask].to_numpy(float), ys[mask].to_numpy(float) * M.SCALE)
+    pred = pd.Series(est.predict(raw.to_numpy(float)) / M.SCALE, index=raw.index).round(8)
+    counts = pred.value_counts()
+    gb = est[-1] if hasattr(est, "steps") else est
+    top = pd.Series(gb.feature_importances_, index=raw.columns).sort_values(ascending=False).index[:3]
+    return {"window": len(pred), "distinct": int(pred.nunique()), "mode": float(counts.index[0]),
+            "mode_count": int(counts.iloc[0]), "above_theta": float((pred > theta).mean()),
+            "below_minus_theta": float((pred < -theta).mean()), "top_features": list(top),
+            "n_estimators": int(gb.n_estimators), "max_depth": int(gb.max_depth)}
+
+
 # --------------------------------------------------------------------------- #
 # Exécution séance par séance (prix bruts, dividendes en liquidités)
 # --------------------------------------------------------------------------- #
@@ -264,6 +289,7 @@ def run(snapshot_path: Optional[Path] = None, verbose: bool = True) -> dict:
     c = {"snapshot": path.name, "sha": manifest["sha256"], "last": bars.index.max(), "freeze": frz, "anchor": anchor,
          "journal": journal, "next": nxt, "replay": replay, "min": int(pcfg["min_sessions"]), "cfg": scfg,
          "sel": _json(REPORTS / "d06_selection.json")["principal"], "fingerprint": fingerprint}
+    c["profile"] = rhat_profile(df, pd.Timestamp(nxt["modele_estime_le"]), float(c["sel"]["theta"]))
     FIGURES.mkdir(parents=True, exist_ok=True)
     plot(c, FIGURES / "d08_paper_capital.png")
     write_report(c, REPORT)
@@ -349,6 +375,27 @@ def write_report(c: dict, path: Path) -> Path:
         f"- **Poids cible : {100 * n['poids_cible']:.1f} %** — {n['raison']}.",
         f"- Modèles estimés sur les données antérieures au {n['modele_estime_le']}.",
         "",
+    ]
+    p = c.get("profile")
+    if p:
+        th = 100 * sel["theta"]
+        L += [
+            "### Pourquoi r̂ se répète d'une séance à l'autre",
+            "",
+            f"- **Le modèle ne change pas entre deux ré-estimations.** Il est ré-estimé toutes les 21 séances ; "
+            f"celui en vigueur l'a été sur les données antérieures au {n['modele_estime_le']}, et il sert à toutes les séances du bloc.",
+            f"- **Ses prévisions sont constantes par morceaux.** Le gradient boosting additionne {p['n_estimators']} arbres de "
+            f"profondeur {p['max_depth']} : chaque arbre range la séance dans une de ses feuilles, et r̂ est la somme des valeurs de ces feuilles. "
+            "Tant que les variables restent du même côté des seuils de découpe, r̂ est identique.",
+            f"- **Une configuration domine.** Sur les {p['window']} dernières séances, ce modèle ne donne que {p['distinct']} valeurs distinctes ; "
+            f"la plus fréquente, r̂ = {100 * p['mode']:+.3f} %, revient {p['mode_count']} fois ({p['mode_count'] / p['window']:.0%}). "
+            f"Variables les plus utilisées : {', '.join(f'`{v}`' for v in p['top_features'])}.",
+            f"- **Conséquence.** Sur ces séances, r̂ dépasse θ = {th:.2f} % dans {p['above_theta']:.1%} des cas et passe sous −θ dans "
+            f"{p['below_minus_theta']:.1%} des cas : la règle gelée est sélective, et une suite de séances sans ordre est son fonctionnement "
+            "normal, pas une panne. Le seuil θ n'est pas modifié pour autant (ce serait une nouvelle version de la stratégie).",
+            "",
+        ]
+    L += [
         "## 4. Rejeu des séances antérieures au gel (non comptées)",
         "",
         "Les séances de la période « paper » (après la fin du test, le 30/10/2026) mais antérieures au gel de la stratégie n'ont servi "
