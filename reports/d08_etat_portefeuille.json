@@ -1,9 +1,9 @@
 {
   "premiere_seance_officielle": "2026-12-02",
   "gel_strategie": "2026-12-01",
-  "mis_a_jour_utc": "2026-12-04T17:02:21Z",
-  "snapshot": "XLV_SPY_1d_20261204.csv",
-  "snapshot_sha256": "b0f748e659f0a5785b0b6227e9ee8fcf29866bbf2d54e5a1ba09aac6d32d97c3",
+  "mis_a_jour_utc": "2026-12-05T02:44:29Z",
+  "snapshot": "XLV_SPY_1d_20261205.csv",
+  "snapshot_sha256": "132e92cbba685d7b7e9dd88f84cbec1082dc0e3ac61fbedce2232b87b19071e3",
   "empreintes": {
     "configs/strategy.yaml": "54ba9b902c8982b7224a303eb35f860ddc7756ca7751c674a4970249116c55bc",
     "reports/d06_selection.json": "6ee332ff80fc7ece450dc30c1cfa9dc8c4b1394aff3c4e7e98f701b82cd154e4",
@@ -12,17 +12,17 @@
     "configs/paper.yaml": "47e62b5eab24d0b5dbb79d40bdc9db462f7d35cf9951826689a99c8a51a4fea0"
   },
   "etat": {
-    "liquidites": 100031.13239524624,
+    "liquidites": 100046.70222727841,
     "parts": 0.0,
     "investi": false,
-    "derniere_seance": "2026-12-03",
+    "derniere_seance": "2026-12-04",
     "ordre_en_attente": {
-      "seance": "2026-12-04",
-      "decide_le": "2026-12-03",
-      "r_hat": 0.0004202146698896516,
-      "sigma": 1.2738235780332445,
-      "var99": 3.157792103962814,
-      "cap": 0.6434065465901971,
+      "seance": "2026-12-07",
+      "decide_le": "2026-12-04",
+      "r_hat": 0.0004202144633824729,
+      "sigma": 1.2909772131782618,
+      "var99": 3.201217140560831,
+      "cap": 0.6348157203269851,
       "poids_cible": 0.0,
       "raison": "reste à plat : r̂ = +0.042 % ≤ θ",
       "modele_estime_le": "2026-12-02"
