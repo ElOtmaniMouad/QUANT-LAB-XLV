@@ -8,25 +8,26 @@ Rapport généré par `python -m src.paper`. Binôme B05. Argent fictif uniqueme
 - **Règle** : à plat, achat si r̂ > θ ; investi, vente totale si r̂ < −θ ; taille = exposition max de D04 (VaR99 ≤ 2 % du capital).
 - **Prévisions** : gradient boosting de D05 et GARCH(1,1)-t de D04, mêmes hyperparamètres et même graine, ré-estimés toutes les 21 séances sur les seules données antérieures.
 - **Exécution** : décision après la clôture, ordre à l'ouverture suivante au prix brut ; frais 0,05 % + glissement 0,05 % ; dividendes versés en liquidités ; liquidités rémunérées 4 %/an (hypothèse).
-- **Données** : `data/snapshots/XLV_SPY_1d_20261205.csv` (SHA-256 `132e92cbba685d7b…`), dernière séance 2026-12-04.
+- **Données** : `data/snapshots/XLV_SPY_1d_20261207.csv` (SHA-256 `fbd98d428c37f60a…`), dernière séance 2026-12-07.
 - **Capital initial** : 100 000 USD fictifs.
 
 ## 2. Journal officiel (séances après le gel)
 
-**3 séance(s) documentée(s) sur 5 exigées** — il en manque 2 : relancer chaque soir après la clôture.
+**4 séance(s) documentée(s) sur 5 exigées** — il en manque 1 : relancer chaque soir après la clôture.
 
 | date_seance | decide_le | r_prevu_% | exposition_max | poids_cible | ordre | quantite | prix | frais_usd | dividendes_usd | valeur_usd | raison |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-02 | 2026-12-01 | 0.00 | 0.63 | 0.00 | aucun | 0.00 | 182.01 | 0.00 | 0.00 | 100 015.56 | reste à plat : r̂ = +0.002 % ≤ θ |
 | 2026-12-03 | 2026-12-02 | 0.04 | 0.62 | 0.00 | aucun | 0.00 | 182.94 | 0.00 | 0.00 | 100 031.13 | reste à plat : r̂ = +0.042 % ≤ θ |
 | 2026-12-04 | 2026-12-03 | 0.04 | 0.64 | 0.00 | aucun | 0.00 | 184.87 | 0.00 | 0.00 | 100 046.70 | reste à plat : r̂ = +0.042 % ≤ θ |
+| 2026-12-07 | 2026-12-04 | 0.04 | 0.63 | 0.00 | aucun | 0.00 | 186.40 | 0.00 | 0.00 | 100 062.27 | reste à plat : r̂ = +0.042 % ≤ θ |
 
-**État du portefeuille après la séance du 2026-12-04** : valeur 100 046.70 USD (+0.05 %)  liquidités 100 046.70 USD  0.0000 parts XLV.
+**État du portefeuille après la séance du 2026-12-07** : valeur 100 062.27 USD (+0.06 %)  liquidités 100 062.27 USD  0.0000 parts XLV.
 
 ## 3. Prochain ordre (décidé à la dernière clôture)
 
-- Séance d'exécution : **2026-12-07** (ouverture), décidé après la clôture du 2026-12-04.
-- Rendement prévu r̂ = +0.042 % ; σ prévue = 1.29 % ; VaR99 = 3.20 % ; exposition max = 63.5 %.
+- Séance d'exécution : **2026-12-08** (ouverture), décidé après la clôture du 2026-12-07.
+- Rendement prévu r̂ = +0.042 % ; σ prévue = 1.21 % ; VaR99 = 3.00 % ; exposition max = 67.6 %.
 - **Poids cible : 0.0 %** — reste à plat : r̂ = +0.042 % ≤ θ.
 - Modèles estimés sur les données antérieures au 2026-12-02.
 
