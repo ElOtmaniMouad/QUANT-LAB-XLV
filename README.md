@@ -30,7 +30,7 @@ Le détail, avec tous les chiffres, est dans le **[rapport final](reports/d10_ra
 | D04 | ARCH-LM, GARCH, volatilité prévue, VaR/ES et backtests | [README_D04.md](README_D04.md) | [d04_risque.md](reports/d04_risque.md) | [#1](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/1) |
 | D05 | Ridge, forêt aléatoire, gradient boosting, MLP | [README_D05.md](README_D05.md) | [d05_ml_dl.md](reports/d05_ml_dl.md) | [#2](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/2), [#3](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/3) |
 | D06 | Règles de trading, moteur d'ordres, backtest net de coûts | [README_D06.md](README_D06.md) | [d06_strategie.md](reports/d06_strategie.md) | [#4](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/4) |
-| D07 | Application Streamlit (six espaces, mode DEMO hors ligne) | [README_D07.md](README_D07.md) | — | [#5](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/5) |
+| D07 | Application Streamlit (synthèse et six espaces, mode DEMO hors ligne) | [README_D07.md](README_D07.md) | — | [#5](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/5), [#16](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/16) |
 | D08 | Paper trading de la stratégie gelée sur des séances nouvelles | [README_D08.md](README_D08.md) | [d08_paper_trading.md](reports/d08_paper_trading.md) | [#6](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/6) |
 | D09 | Tests, environnement figé, vérification de la reproductibilité | [README_D09.md](README_D09.md) | [d09_reproductibilite.md](reports/d09_reproductibilite.md) | [#7](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/7) |
 | D10 | Rapport final, présentation de soutenance, démonstration | [README_D10.md](README_D10.md) | [d10_rapport_final.md](reports/d10_rapport_final.md) | [#8](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/8) |
@@ -58,7 +58,8 @@ python -m pytest
 streamlit run app.py
 ```
 
-L'application s'ouvre en **mode DEMO** : elle fonctionne sans réseau, à partir du snapshot figé et des résultats gelés.
+L'application s'ouvre en **mode DEMO** sur la page **Synthèse** : elle fonctionne sans réseau, à partir du snapshot figé et
+des résultats gelés. Si `streamlit` est introuvable, l'environnement n'est pas activé : `.venv/bin/streamlit run app.py`.
 
 | Pour… | Commande | Réseau |
 |---|---|---|
@@ -71,7 +72,7 @@ L'application s'ouvre en **mode DEMO** : elle fonctionne sans réseau, à partir
 
 ```text
 QUANT-LAB-XLV/
-├── app.py                    application Streamlit (D07)
+├── app.py                    application Streamlit (D07) ; une page par espace dans views/
 ├── configs/                  paramètres de chaque livrable (snapshot figé, découpage, coûts…)
 ├── data/snapshots/           snapshots datés XLV/SPY et leur manifeste (SHA-256)
 ├── src/

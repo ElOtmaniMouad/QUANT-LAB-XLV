@@ -27,7 +27,7 @@ Sur ce secteur défensif, la complexité ne se justifie pas pour prévoir le ren
 | D04 | ARCH-LM, GARCH(1,1), volatilité, VaR, ES, backtests | `reports/d04_risque.md` |
 | D05 | Ridge, forêt aléatoire, gradient boosting, MLP | `reports/d05_ml_dl.md` |
 | D06 | Règles de trading, moteur d'ordres, résultats nets de coûts | `reports/d06_strategie.md` |
-| D07 | Application Streamlit (six espaces, mode DEMO hors ligne) | `README_D07.md` |
+| D07 | Application Streamlit (synthèse et six espaces, mode DEMO hors ligne) | `README_D07.md` |
 | D08 | Paper trading de la stratégie gelée sur des séances nouvelles | `reports/d08_paper_trading.md` |
 | D09 | Tests, environnement figé, vérification de la reproductibilité | `reports/d09_reproductibilite.md` |
 
@@ -111,15 +111,15 @@ Capital fictif 100 000 USD, positions longues ou liquidités, ni levier ni vente
 
 ## 6. Application (D07)
 
-L'application Streamlit (`streamlit run app.py`) réunit les livrables dans six espaces : Market Data, Model Laboratory, Risk Management, Trading Strategy, Backtesting et Paper Trading. Elle fonctionne hors ligne en mode DEMO sur le snapshot figé, affiche la provenance de chaque résultat (snapshot, SHA-256) et ne modifie jamais les résultats officiels : l'entraînement en direct (ARIMA, SARIMAX, Ridge) et les backtests exploratoires restent en mémoire. Le scénario de démonstration est dans `README_D10.md`.
+L'application Streamlit (`streamlit run app.py`) s'ouvre sur une page de synthèse (la question, les chiffres clés de D02 à D09 et l'état du paper trading), puis réunit les livrables dans six espaces : Market Data, Model Laboratory, Risk Management, Trading Strategy, Backtesting et Paper Trading, chacun à sa propre adresse. Elle fonctionne hors ligne en mode DEMO sur le snapshot figé, affiche la provenance de chaque résultat (snapshot, SHA-256) et ne modifie jamais les résultats officiels : l'entraînement en direct (ARIMA, SARIMAX, Ridge) et les backtests exploratoires restent en mémoire. L'espace Paper Trading compare, séance par séance, le portefeuille fictif au buy-and-hold XLV, et la routine du soir s'y lance d'un clic. Les tableaux affichent unités et explications des indicateurs. Le scénario de démonstration est dans `README_D10.md`.
 
 ## 7. Paper trading (D08)
 
 La stratégie principale a été gelée le 2026-12-01 (empreintes SHA-256 de la règle et des sélections). Les séances officielles commencent le 2026-12-02 ; chaque soir, le moteur exécute l'ordre décidé la veille au prix d'ouverture brut, verse les dividendes, valorise à la clôture puis décide l'ordre suivant. Le journal est en ajout seul.
 
-- **2 séance(s) officielle(s)** journalisée(s), jusqu'au 2026-12-03 : 0 ordre(s) exécuté(s), valeur du portefeuille 100 031 USD.
-- Objectif non encore atteint : au moins 5 séances (2/5). Lancer chaque soir `python -m src.data collect` puis `python -m src.paper`, puis relancer `python -m src.final_report`.
-- Prochain ordre (séance du 2026-12-04) : poids cible 0 % — reste à plat : r̂ = +0.042 % ≤ θ.
+- **4 séance(s) officielle(s)** journalisée(s), jusqu'au 2026-12-07 : 0 ordre(s) exécuté(s), valeur du portefeuille 100 062 USD.
+- Objectif non encore atteint : au moins 5 séances (4/5). Lancer chaque soir `python -m src.data collect` puis `python -m src.paper`, puis relancer `python -m src.final_report`.
+- Prochain ordre (séance du 2026-12-08) : poids cible 0 % — reste à plat : r̂ = +0.042 % ≤ θ.
 - Rejeu, non compté, des 21 séances du 2026-11-02 au 2026-12-01 (après le test, avant le gel) : 0 ordre(s), portefeuille +0,33 % contre −2,21 % pour le buy-and-hold. La règle reste à plat tant que la prévision ne dépasse pas θ.
 
 ## 8. Tests et reproductibilité (D09)
@@ -152,4 +152,4 @@ python -m src.reproducibility
 python -m src.final_report
 ```
 
-_Généré le 2026-12-04 à partir du commit `01cd5dd65f` (vérification D09)._
+_Généré le 2026-12-08 à partir du commit `01cd5dd65f` (vérification D09)._
