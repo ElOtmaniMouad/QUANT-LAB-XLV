@@ -2,20 +2,20 @@ livrable,fichier,statut,detail,secondes_pipeline
 D02,reports/d02_data_audit.md,identique,,1.5
 D02,reports/d02_quality_checks.csv,identique,,1.5
 D02,reports/figures/d02_coherence.png,identique,,1.5
-D03,reports/d03_coefficients.csv,identique,,35.5
-D03,reports/d03_diagnostics.csv,identique,,35.5
-D03,reports/d03_econometrie.md,équivalent,1 ligne(s) de temps de calcul ignorée(s),35.5
-D03,reports/d03_order_grid.csv,identique,,35.5
-D03,reports/d03_predictions.csv,identique,,35.5
-D03,reports/d03_robustesse_covid.csv,identique,,35.5
-D03,reports/d03_selection.json,identique,,35.5
-D03,reports/d03_test_metrics.csv,identique,,35.5
-D03,reports/d03_test_subperiods.csv,identique,,35.5
-D03,reports/d03_validation_metrics.csv,identique,,35.5
-D03,reports/figures/d03_identification.png,identique,,35.5
-D03,reports/figures/d03_residus.png,identique,,35.5
-D03,reports/figures/d03_stabilite.png,identique,,35.5
-D03,reports/figures/d03_test_erreurs_cumulees.png,identique,,35.5
+D03,reports/d03_coefficients.csv,identique,,34.6
+D03,reports/d03_diagnostics.csv,identique,,34.6
+D03,reports/d03_econometrie.md,équivalent,1 ligne(s) de temps de calcul ignorée(s),34.6
+D03,reports/d03_order_grid.csv,identique,,34.6
+D03,reports/d03_predictions.csv,identique,,34.6
+D03,reports/d03_robustesse_covid.csv,identique,,34.6
+D03,reports/d03_selection.json,identique,,34.6
+D03,reports/d03_test_metrics.csv,identique,,34.6
+D03,reports/d03_test_subperiods.csv,identique,,34.6
+D03,reports/d03_validation_metrics.csv,identique,,34.6
+D03,reports/figures/d03_identification.png,identique,,34.6
+D03,reports/figures/d03_residus.png,identique,,34.6
+D03,reports/figures/d03_stabilite.png,identique,,34.6
+D03,reports/figures/d03_test_erreurs_cumulees.png,identique,,34.6
 D04,reports/d04_arch_tests.csv,identique,,3.3
 D04,reports/d04_coefficients.csv,identique,,3.3
 D04,reports/d04_diagnostics.csv,identique,,3.3
@@ -35,20 +35,20 @@ D04,reports/figures/d04_garch_train.png,identique,,3.3
 D04,reports/figures/d04_stabilite.png,identique,,3.3
 D04,reports/figures/d04_var_backtest.png,identique,,3.3
 D04,reports/figures/d04_volatilite_prevue.png,identique,,3.3
-D05,reports/d05_importances.csv,identique,,118.4
-D05,reports/d05_ml_dl.md,équivalent,21 ligne(s) de temps de calcul ignorée(s),118.4
-D05,reports/d05_parcimonie.csv,équivalent,"temps ignorés : secondes_test, ms_par_refit",118.4
-D05,reports/d05_predictions.csv,identique,,118.4
-D05,reports/d05_selection.json,identique,,118.4
-D05,reports/d05_test_metrics.csv,identique,,118.4
-D05,reports/d05_test_subperiods.csv,identique,,118.4
-D05,reports/d05_validation_grille.csv,équivalent,temps ignorés : secondes,118.4
-D05,reports/d05_validation_metrics.csv,identique,,118.4
-D05,reports/figures/d05_importances.png,identique,,118.4
-D05,reports/figures/d05_prevision_vs_reel.png,identique,,118.4
-D05,reports/figures/d05_stabilite.png,identique,,118.4
-D05,reports/figures/d05_test_rmse.png,identique,,118.4
-D05,reports/figures/d05_validation_grille.png,identique,,118.4
+D05,reports/d05_importances.csv,identique,,117.6
+D05,reports/d05_ml_dl.md,équivalent,20 ligne(s) de temps de calcul ignorée(s),117.6
+D05,reports/d05_parcimonie.csv,équivalent,"temps ignorés : secondes_test, ms_par_refit",117.6
+D05,reports/d05_predictions.csv,identique,,117.6
+D05,reports/d05_selection.json,identique,,117.6
+D05,reports/d05_test_metrics.csv,identique,,117.6
+D05,reports/d05_test_subperiods.csv,identique,,117.6
+D05,reports/d05_validation_grille.csv,équivalent,temps ignorés : secondes,117.6
+D05,reports/d05_validation_metrics.csv,identique,,117.6
+D05,reports/figures/d05_importances.png,identique,,117.6
+D05,reports/figures/d05_prevision_vs_reel.png,identique,,117.6
+D05,reports/figures/d05_stabilite.png,identique,,117.6
+D05,reports/figures/d05_test_rmse.png,identique,,117.6
+D05,reports/figures/d05_validation_grille.png,identique,,117.6
 D06,reports/d06_capital_test.csv,identique,,1.4
 D06,reports/d06_decisions_principale.csv,identique,,1.4
 D06,reports/d06_journal_trades.csv,identique,,1.4
@@ -63,9 +63,9 @@ D06,reports/figures/d06_capital_test.png,identique,,1.4
 D06,reports/figures/d06_couts.png,identique,,1.4
 D06,reports/figures/d06_drawdown_test.png,identique,,1.4
 D06,reports/figures/d06_sous_periodes.png,identique,,1.4
-D08,reports/d08_etat_portefeuille.json,équivalent,seuls les horodatages ou temps de calcul diffèrent,2.2
-D08,reports/d08_paper_journal.csv,identique,,2.2
-D08,reports/d08_paper_trading.md,identique,,2.2
-D08,reports/d08_prochain_ordre.json,identique,,2.2
-D08,reports/d08_rejeu_journal.csv,identique,,2.2
-D08,reports/figures/d08_paper_capital.png,identique,,2.2
+D08,reports/d08_etat_portefeuille.json,équivalent,seuls les horodatages ou temps de calcul diffèrent,2.4
+D08,reports/d08_paper_journal.csv,identique,,2.4
+D08,reports/d08_paper_trading.md,identique,,2.4
+D08,reports/d08_prochain_ordre.json,identique,,2.4
+D08,reports/d08_rejeu_journal.csv,identique,,2.4
+D08,reports/figures/d08_paper_capital.png,identique,,2.4
