@@ -68,6 +68,7 @@ des résultats gelés. Si `streamlit` est introuvable, l'environnement n'est pas
 | Régénérer la présentation de soutenance | `cd soutenance && npm install && npm run build` | non |
 | Jouer une séance de paper trading (après la clôture de New York) | `python -m src.data collect` puis `python -m src.paper` | oui |
 | Nettoyer un snapshot dont l'audit qualité échoue (aperçu, puis `--apply`) | `python -m src.clean` | non |
+| Vérifier que tout est prêt pour la soutenance (`--rapide` sans tests, `--complet` avec D09) | `python -m src.preflight` (~30 s) | non |
 
 ## Organisation du dépôt
 
@@ -79,6 +80,7 @@ QUANT-LAB-XLV/
 ├── src/
 │   ├── data.py, quality.py   collecte, snapshots, audit qualité (D02)
 │   ├── clean.py              nettoyage d'un snapshot en échec d'audit (nouveau snapshot .nettoye)
+│   ├── preflight.py          vérification d'avant soutenance (verdict PRÊT / PAS PRÊT)
 │   ├── econometrics.py       pipeline D03
 │   ├── risk_management.py    pipeline D04 (avec risk.py)
 │   ├── ml_pipeline.py        pipeline D05 (avec features.py, ml_features.py)
