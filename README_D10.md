@@ -40,11 +40,11 @@ Ouvrir la présentation avec **PowerPoint**. Keynote n'importe pas les graphique
 
 1. **Paper trading** : au moins 5 séances officielles. Chaque soir de bourse, après la clôture de New York :
    bouton **« Lancer la routine du soir »** de l'espace « 06 — Paper Trading » de l'application (mode « Snapshot le plus
-   récent »), ou `python -m src.routine` ; la routine collecte, joue la séance, puis régénère le rapport et la présentation. Au 4 décembre 2026, le journal compte **2 séances**
-   (2 et 3 décembre, aucun ordre : la règle reste en liquidités) ; la 5e sera celle du mardi 8 décembre (routine du 4, du 7 et du 8 au soir).
+   récent »), ou `python -m src.routine` ; la routine collecte, joue la séance, puis régénère le rapport et la présentation. Au 8 décembre 2026, le journal compte **4 séances**
+   (2, 3, 4 et 7 décembre, aucun ordre : la règle reste en liquidités) ; la 5e sera celle du mardi 8 décembre (routine du 8 au soir).
 2. `python -m src.final_report`, puis `cd soutenance && npm run build` : chiffres à jour.
 3. `python -m pytest` et `python -m src.reproducibility` : tout vert, verdict « reproductible ».
-4. `streamlit run app.py` **sans réseau** (mode DEMO) : les six espaces s'ouvrent.
+4. `streamlit run app.py` **sans réseau** (mode DEMO) : la synthèse et les six espaces s'ouvrent.
 5. Commiter le journal D08, le rapport et la présentation régénérés.
 
 ## Plan de la soutenance (~20 min + questions)
@@ -66,13 +66,14 @@ Lancer `streamlit run app.py` avant la soutenance ; garder la barre latérale su
 
 | # | Espace | Action | Ce qu'il faut dire |
 |---|---|---|---|
+| 0 | Synthèse (page d'accueil) | Lire la question puis les cinq blocs, de haut en bas | La réponse en un écran : aucun modèle significatif (0/8), VaR fiable (3 dépassements), stratégie moins risquée mais moins rentable que le buy-and-hold. |
 | 1 | 01 — Market Data | Montrer « Provenance » puis « Qualité des données (D02) » | Snapshot figé, empreinte SHA-256 vérifiée, 36 contrôles, aucun échec. |
 | 2 | 02 — Model Laboratory | Onglet « Comparaison des modèles gelés », échantillon **test** | Tous les ratios sont autour de 1 : personne ne bat la marche aléatoire. |
 | 3 | 02 — Model Laboratory | Onglet « Entraîner un modèle en direct », ARIMA / SARIMAX, « Entraîner et évaluer » | Le modèle est ré-estimé sur le train et évalué sur la validation, sans toucher aux résultats officiels. |
 | 4 | 03 — Risk Management | Échantillon test, « Backtests de la VaR sur le test » | GARCH(1,1)-t : 3 dépassements à 99 % pour 4,6 attendus. |
 | 5 | 04 — Trading Strategy | « Dernier signal daté » | La règle, le poids cible et le motif ; rester en liquidités est une décision. |
 | 6 | 05 — Backtesting | « Résultats gelés (D06) », courbe de capital et « Journal des opérations » | Après coûts, le buy-and-hold reste devant ; la stratégie gelée a le plus petit drawdown. |
-| 7 | 06 — Paper Trading | « État du portefeuille », « Prochain ordre », journal | Stratégie gelée par empreinte, journal en ajout seul, séances postérieures au gel. |
+| 7 | 06 — Paper Trading | « État du portefeuille » et sa courbe, « Prochain ordre », journal | Stratégie gelée par empreinte, journal en ajout seul, séances postérieures au gel ; la courbe compare au buy-and-hold sur les mêmes séances. |
 
 Plan B si l'application ne démarre pas : la diapositive 12 et la figure `reports/figures/d10_synthese.png`.
 

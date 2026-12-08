@@ -332,7 +332,7 @@ def write_report(k: dict, figure: Path, path: Path) -> Path:
               ["D04", "ARCH-LM, GARCH(1,1), volatilité, VaR, ES, backtests", "`reports/d04_risque.md`"],
               ["D05", "Ridge, forêt aléatoire, gradient boosting, MLP", "`reports/d05_ml_dl.md`"],
               ["D06", "Règles de trading, moteur d'ordres, résultats nets de coûts", "`reports/d06_strategie.md`"],
-              ["D07", "Application Streamlit (six espaces, mode DEMO hors ligne)", "`README_D07.md`"],
+              ["D07", "Application Streamlit (synthèse et six espaces, mode DEMO hors ligne)", "`README_D07.md`"],
               ["D08", "Paper trading de la stratégie gelée sur des séances nouvelles", "`reports/d08_paper_trading.md`"],
               ["D09", "Tests, environnement figé, vérification de la reproductibilité", "`reports/d09_reproductibilite.md`"]],
              ["Livrable", "Contenu", "Détail"]), "",
@@ -418,11 +418,14 @@ def write_report(k: dict, figure: Path, path: Path) -> Path:
          f"- **« Risque seul » est la meilleure idée simple** : Sharpe {fr(ro['sharpe'])}, drawdown {pct(ro['drawdown_pct'])}, "
          "sans prévoir le rendement.", "",
          "## 6. Application (D07)", "",
-         "L'application Streamlit (`streamlit run app.py`) réunit les livrables dans six espaces : Market Data, Model "
-         "Laboratory, Risk Management, Trading Strategy, Backtesting et Paper Trading. Elle fonctionne hors ligne en mode "
-         "DEMO sur le snapshot figé, affiche la provenance de chaque résultat (snapshot, SHA-256) et ne modifie jamais les "
-         "résultats officiels : l'entraînement en direct (ARIMA, SARIMAX, Ridge) et les backtests exploratoires restent en "
-         "mémoire. Le scénario de démonstration est dans `README_D10.md`.", "",
+         "L'application Streamlit (`streamlit run app.py`) s'ouvre sur une page de synthèse (la question, les chiffres "
+         "clés de D02 à D09 et l'état du paper trading), puis réunit les livrables dans six espaces : Market Data, Model "
+         "Laboratory, Risk Management, Trading Strategy, Backtesting et Paper Trading, chacun à sa propre adresse. Elle "
+         "fonctionne hors ligne en mode DEMO sur le snapshot figé, affiche la provenance de chaque résultat (snapshot, "
+         "SHA-256) et ne modifie jamais les résultats officiels : l'entraînement en direct (ARIMA, SARIMAX, Ridge) et les "
+         "backtests exploratoires restent en mémoire. L'espace Paper Trading compare, séance par séance, le portefeuille "
+         "fictif au buy-and-hold XLV, et la routine du soir s'y lance d'un clic. Les tableaux affichent unités et "
+         "explications des indicateurs. Le scénario de démonstration est dans `README_D10.md`.", "",
          "## 7. Paper trading (D08)", "",
          f"La stratégie principale a été gelée le {d08['gel']} (empreintes SHA-256 de la règle et des sélections). Les "
          f"séances officielles commencent le {d08['premiere_seance']} ; chaque soir, le moteur exécute l'ordre décidé la "

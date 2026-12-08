@@ -192,7 +192,7 @@ const axis = {
   const steps = [
     ["D02", "Données", "Snapshot figé, 36 contrôles"], ["D03", "Économétrie", "ARIMA, SARIMA, SARIMAX"],
     ["D04", "Risque", "GARCH, VaR, ES"], ["D05", "ML / DL", "Ridge, forêt, boosting, MLP"],
-    ["D06", "Stratégie", "Règles, coûts, backtest"], ["D07", "Application", "Streamlit, six espaces"],
+    ["D06", "Stratégie", "Règles, coûts, backtest"], ["D07", "Application", "Streamlit, synthèse + 6 espaces"],
     ["D08", "Paper trading", "Séances réelles, fictives"], ["D09", "Reproductibilité", "Tests, relance complète"],
   ];
   steps.forEach(([k, t, d], i) => {
@@ -457,7 +457,7 @@ const axis = {
   const s = slide("QL_CONTENU", "D07 · L'application et la démonstration", "Mise en œuvre");
   const spaces = [["01", "Market Data", "provenance, SHA-256, contrôles qualité"], ["02", "Model Laboratory", "comparaison, ARIMA entraîné en direct"],
     ["03", "Risk Management", "volatilité, VaR, dépassements"], ["04", "Trading Strategy", "dernier signal daté et son motif"],
-    ["05", "Backtesting", "capital, drawdown, journal des ordres"], ["06", "Paper Trading", "état, journal, prochain ordre"]];
+    ["05", "Backtesting", "capital, drawdown, journal des ordres"], ["06", "Paper Trading", "courbe vs buy-and-hold, prochain ordre"]];
   spaces.forEach(([n, t, d], i) => {
     const col = i % 3, row = Math.floor(i / 3);
     const x = 0.5 + col * 3.08, y = 1.25 + row * 1.5;
@@ -467,12 +467,12 @@ const axis = {
     text(s, d, { x: x + 0.18, y: y + 0.8, w: 2.55, h: 0.4, fontSize: 11, color: P.slate });
   });
   text(s, [{ text: "Démonstration : ", options: { bold: true, color: P.orange } },
-    { text: "streamlit run app.py, mode DEMO hors ligne, environ 5 minutes. Les résultats officiels ne sont jamais modifiés.", options: {} }],
+    { text: "streamlit run app.py, mode DEMO hors ligne, environ 5 minutes. Ouverture sur la page Synthèse ; les résultats officiels ne sont jamais modifiés.", options: {} }],
   { x: 0.5, y: 4.4, w: 9.0, h: 0.55, fontSize: 14, valign: "middle" });
-  s.addNotes("Basculer sur l'application. Parcours : 1) Market Data, provenance et SHA-256 vérifié ; 2) Model Laboratory, " +
+  s.addNotes("Basculer sur l'application. Parcours : 0) Synthèse, la réponse et les chiffres clés en un écran ; 1) Market Data, provenance et SHA-256 vérifié ; 2) Model Laboratory, " +
     "ratio face à la marche aléatoire, puis entraîner un ARIMA(3,0,2) en direct ; 3) Risk Management, VaR 99 % et ses " +
     "dépassements ; 4) Trading Strategy, dernier signal et motif ; 5) Backtesting, capital contre buy-and-hold ; " +
-    "6) Paper Trading, état et prochain ordre. Scénario détaillé dans README_D10.md.");
+    "6) Paper Trading, courbe face au buy-and-hold et prochain ordre. Scénario détaillé dans README_D10.md.");
 }
 
 // ================================================================================================
