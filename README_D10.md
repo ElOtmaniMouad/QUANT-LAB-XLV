@@ -40,7 +40,7 @@ Ouvrir la présentation avec **PowerPoint**. Keynote n'importe pas les graphique
 
 1. **Paper trading** : au moins 5 séances officielles. Chaque soir de bourse, après la clôture de New York :
    bouton **« Lancer la routine du soir »** de l'espace « 06 — Paper Trading » de l'application (mode « Snapshot le plus
-   récent »), ou `python -m src.routine` ; la routine collecte, joue la séance, puis régénère le rapport et la présentation. Au 8 décembre 2026, le journal compte **4 séances**
+   récent »), ou `python -m src.routine` ; la routine collecte, audite le nouveau snapshot, joue la séance, puis régénère le rapport et la présentation. Si l'audit signale une anomalie bloquante, la séance n'est pas jouée : `python -m src.clean --apply` (ou une nouvelle collecte), puis `python -m src.routine --sans-collecte`. Au 8 décembre 2026, le journal compte **4 séances**
    (2, 3, 4 et 7 décembre, aucun ordre : la règle reste en liquidités) ; la 5e sera celle du mardi 8 décembre (routine du 8 au soir).
 2. `python -m src.final_report`, puis `cd soutenance && npm run build` : chiffres à jour.
 3. `python -m pytest` et `python -m src.reproducibility` : tout vert, verdict « reproductible ».

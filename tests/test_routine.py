@@ -74,7 +74,8 @@ def test_blocked_run_launches_nothing(snapdir, monkeypatch):
 
 def test_steps_order_and_stop_on_failure(monkeypatch):
     names = [s[0] for s in R.steps()]
-    assert names == ["Collecte (nouveau snapshot)", "Paper trading D08", "Rapport final D10", "Présentation D10"]
+    assert names == ["Collecte (nouveau snapshot)", "Audit qualité du snapshot", "Paper trading D08",
+                     "Rapport final D10", "Présentation D10"]
     monkeypatch.setattr(R, "routine_status", lambda: SimpleNamespace(can_run=True, message="ok"))
     calls = []
 
@@ -85,5 +86,35 @@ def test_steps_order_and_stop_on_failure(monkeypatch):
     monkeypatch.setattr(R.subprocess, "run", fake_run)
     res = R.run_routine()
     assert not res.ok
-    assert [s.name for s in res.steps] == ["Collecte (nouveau snapshot)", "Paper trading D08"]
-    assert len(calls) == 2
+    assert [s.name for s in res.steps] == ["Collecte (nouveau snapshot)", "Audit qualité du snapshot", "Paper trading D08"]
+    assert len(calls) == 3
+
+
+def test_failed_audit_stops_before_paper_trading(monkeypatch):
+    """Snapshot en échec d'audit : la séance n'est pas jouée (le journal est en ajout seul)."""
+    monkeypatch.setattr(R, "routine_status", lambda: SimpleNamespace(can_run=True, message="ok"))
+    calls = []
+
+    def fake_run(cmd, **kw):
+        calls.append(cmd)
+        return SimpleNamespace(returncode=1 if "--check" in cmd else 0, stdout="2 contrôle(s) bloquant(s)", stderr="")
+
+    monkeypatch.setattr(R.subprocess, "run", fake_run)
+    res = R.run_routine()
+    assert not res.ok
+    assert [s.name for s in res.steps] == ["Collecte (nouveau snapshot)", "Audit qualité du snapshot"]
+    assert not any("src.paper" in c for c in calls)
+
+
+def test_resume_without_collect_ignores_schedule(monkeypatch):
+    """--sans-collecte : reprend à l'audit, même si le snapshot du jour existe déjà (status bloquant)."""
+    monkeypatch.setattr(R, "routine_status", lambda: SimpleNamespace(can_run=False, message="Rien à faire",
+                                                                     latest_snapshot="X.nettoye.csv"))
+    calls = []
+    monkeypatch.setattr(R.subprocess, "run",
+                        lambda cmd, **kw: calls.append(cmd) or SimpleNamespace(returncode=0, stdout="", stderr=""))
+    res = R.run_routine(collect=False)
+    assert res.ok
+    assert res.steps[0].name == "Audit qualité du snapshot"
+    assert not any("collect" in c for c in calls)
+    assert R.main(["--sans-collecte"]) == 0

@@ -18,6 +18,9 @@ Principes :
 - **Rien n'est écrit dans reports/** : les audits D02 gelés restent ceux du snapshot figé. Les contrôles sont
   relancés en mémoire, avant et après le nettoyage.
 
+``--check`` (utilisé par la routine du soir) audite seulement : code 1 dès qu'un contrôle bloquant existe, avec
+les corrections possibles et la marche à suivre ; rien n'est écrit.
+
 Code de sortie : 0 si plus aucun contrôle bloquant (FAIL) ne reste, 1 sinon.
 """
 from __future__ import annotations
@@ -195,6 +198,9 @@ def save_cleaned(res: CleanResult, original: Path, before: pd.DataFrame, after: 
 # --------------------------------------------------------------------------- #
 # CLI
 # --------------------------------------------------------------------------- #
+RESUME_HINT = ("  → python -m src.data collect (après 00 h 00 UTC), puis python -m src.routine --sans-collecte")
+
+
 def _fails(checks: pd.DataFrame) -> pd.DataFrame:
     return checks[checks["statut"] == FAIL]
 
@@ -203,7 +209,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Nettoyer un snapshot dont l'audit qualité (D02) échoue")
     ap.add_argument("--snapshot", help="CSV à nettoyer (défaut : le snapshot le plus récent)")
     ap.add_argument("--apply", action="store_true", help="écrire le snapshot nettoyé (sinon : simple aperçu)")
+    ap.add_argument("--check", action="store_true",
+                    help="contrôle seul (routine du soir) : code 1 dès qu'un contrôle bloquant existe, rien n'est écrit")
     args = ap.parse_args(argv)
+    if args.check and args.apply:
+        ap.error("--check et --apply sont incompatibles")
 
     config = load_config()
     path = Path(args.snapshot) if args.snapshot else latest_snapshot(config.snapshot_dir)
@@ -218,6 +228,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     print(fails[["controle", "ticker", "n", "detail"]].to_string(index=False, max_colwidth=80))
     if path.stem.endswith(SUFFIX):
         print("\nCe snapshot est déjà un snapshot nettoyé : re-télécharger plutôt que nettoyer encore.")
+        if args.check:
+            print(RESUME_HINT)
         return 1
 
     res = clean(df, config)
@@ -238,6 +250,14 @@ def main(argv: Optional[list[str]] = None) -> int:
             print(f"  - {r['controle']} [{r['ticker']}] : {ADVICE.get(r['controle'], r['detail'])}")
         print("  → relancer la collecte : python -m src.data collect")
 
+    if args.check:
+        print("\nSéance NON jouée : le paper trading n'utilise pas un snapshot en échec d'audit.")
+        if left.empty:
+            print(f"  1. python -m src.clean --apply      (écrit {cleaned_path(path).name}, l'original reste intact)")
+        else:
+            print("  1. re-télécharger : python -m src.data collect  (après 00 h 00 UTC : un snapshot n'est jamais écrasé)")
+        print("  2. python -m src.routine --sans-collecte  (audit, paper trading, rapport et présentation)")
+        return 1
     if not args.apply:
         print(f"\nAperçu seulement. Pour écrire {cleaned_path(path).name} : python -m src.clean --snapshot {path} --apply")
         return 0 if left.empty else 1
