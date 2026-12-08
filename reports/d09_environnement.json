@@ -1,10 +1,10 @@
 {
-  "genere_utc": "2026-12-04T16:40:49Z",
+  "genere_utc": "2026-12-08T23:29:47Z",
   "python": "3.9.6",
   "implementation": "CPython",
   "systeme": "Darwin 27.2.0 (arm64)",
-  "commit": "01cd5dd65facf5ddedb53aca08a4dc2c700a7e6a",
-  "branche": "d08-paper-trading",
+  "commit": "acaa172f45c75b82b32d3a2403df1a0297cb7c22",
+  "branche": "main",
   "modifications_locales": true,
   "paquets": {
     "pandas": "2.3.3",

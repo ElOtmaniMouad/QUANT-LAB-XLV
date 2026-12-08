@@ -5,7 +5,7 @@
 ## 1. Environnement
 
 - Python 3.9.6 (CPython), Darwin 27.2.0 (arm64)
-- Code : commit `01cd5dd65f` sur la branche `d08-paper-trading` — **modifications locales non commitées**
+- Code : commit `acaa172f45` sur la branche `main` — **modifications locales non commitées**
 - Versions exactes : `requirements-lock.txt` ; versions des dépendances directes : `reports/d09_environnement.json`.
 
 | paquet | version |
@@ -33,6 +33,10 @@ Sans ré-exécution : empreintes des snapshots, snapshot unique, provenance des 
 | snapshot XLV_SPY_1d_20261116.csv | OK | SHA-256 d80d6249f3dcebd0… |
 | snapshot XLV_SPY_1d_20261120.csv | OK | SHA-256 fafbdeb67699b6be… |
 | snapshot XLV_SPY_1d_20261201.csv | OK | SHA-256 0f7153bf2c646522… |
+| snapshot XLV_SPY_1d_20261204.csv | OK | SHA-256 b0f748e659f0a578… |
+| snapshot XLV_SPY_1d_20261205.csv | OK | SHA-256 132e92cbba685d7b… |
+| snapshot XLV_SPY_1d_20261207.csv | OK | SHA-256 fbd98d428c37f60a… |
+| snapshot XLV_SPY_1d_20261208.csv | OK | SHA-256 04411a07a436a319… |
 | snapshot fixé dans chaque configuration | OK | data.yaml=XLV_SPY_1d_20261116.csv, models.yaml=XLV_SPY_1d_20261116.csv, risk.yaml=XLV_SPY_1d_20261116.csv, ml.yaml=XLV_SPY_1d_20261116.csv, strategy.yaml=XLV_SPY_1d_20261116.csv |
 | D02 : audit réalisé sur le snapshot figé | OK | rapport d02_data_audit.md contient l'empreinte du snapshot figé |
 | D03 : sélection produite sur le snapshot figé | OK | XLV_SPY_1d_20261116.csv (gel 2026-11-18T14:50:10Z) |
@@ -40,7 +44,7 @@ Sans ré-exécution : empreintes des snapshots, snapshot unique, provenance des 
 | D05 : sélection produite sur le snapshot figé | OK | XLV_SPY_1d_20261116.csv (gel 2026-11-25T15:18:28Z) |
 | D06 : sélection produite sur le snapshot figé | OK | XLV_SPY_1d_20261116.csv (gel 2026-12-01T22:44:54Z) |
 | D08 : empreintes de la stratégie gelée | OK | fichiers identiques à ceux enregistrés au début du paper trading |
-| reports/ identique au dernier commit | AVERTISSEMENT | 2 fichier(s) modifié(s) localement, ex. reports/d08_etat_portefeuille.json |
+| reports/ identique au dernier commit | OK | aucun fichier officiel modifié localement |
 
 ## 3. Ré-exécution complète
 
@@ -54,11 +58,11 @@ Le projet est copié dans un dossier temporaire ; les pipelines y sont relancés
 | livrable | secondes | identique | équivalent |
 |---|---|---|---|
 | D02 | 1.5 | 3 | 0 |
-| D03 | 35.5 | 13 | 1 |
+| D03 | 34.6 | 13 | 1 |
 | D04 | 3.3 | 18 | 1 |
-| D05 | 118.4 | 11 | 3 |
+| D05 | 117.6 | 11 | 3 |
 | D06 | 1.4 | 14 | 0 |
-| D08 | 2.2 | 5 | 1 |
+| D08 | 2.4 | 5 | 1 |
 
 Détail fichier par fichier : `reports/d09_verification.csv`.
 
