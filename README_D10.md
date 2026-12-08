@@ -38,6 +38,11 @@ Ouvrir la présentation avec **PowerPoint**. Keynote n'importe pas les graphique
 
 ## Avant la soutenance (liste de contrôle)
 
+`python -m src.preflight` vérifie toute cette liste en une commande (~30 s) et répond **PRÊT** ou **PAS PRÊT**, avec la
+commande qui corrige chaque échec : modifications commitées, snapshots cités tous commités, empreintes SHA-256,
+nombre de séances de paper trading, rapport et présentation au niveau du journal, application hors ligne, tests.
+`--rapide` saute les tests ; `--complet` ajoute la reproductibilité complète (~4 min). Le script ne modifie rien.
+
 1. **Paper trading** : au moins 5 séances officielles. Chaque soir de bourse, après la clôture de New York :
    bouton **« Lancer la routine du soir »** de l'espace « 06 — Paper Trading » de l'application (mode « Snapshot le plus
    récent »), ou `python -m src.routine` ; la routine collecte, audite le nouveau snapshot, joue la séance, puis régénère le rapport et la présentation. Si l'audit signale une anomalie bloquante, la séance n'est pas jouée : `python -m src.clean --apply` (ou une nouvelle collecte), puis `python -m src.routine --sans-collecte`. Au 8 décembre 2026, le journal compte **4 séances**
