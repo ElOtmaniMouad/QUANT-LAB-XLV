@@ -1,5 +1,5 @@
 {
-  "genere_utc": "2026-12-08T16:14:22Z",
+  "genere_utc": "2026-12-08T23:24:46Z",
   "question": "Les modèles complexes apportent-ils quelque chose face à des références simples sur un secteur relativement défensif ?",
   "d02": {
     "snapshot": "XLV_SPY_1d_20261116.csv",
@@ -651,18 +651,18 @@
     "n_strategies_modeles": 7
   },
   "d08": {
-    "seances": 4,
+    "seances": 5,
     "minimum": 5,
     "gel": "2026-12-01",
     "premiere_seance": "2026-12-02",
-    "snapshot": "XLV_SPY_1d_20261207.csv",
-    "valeur_usd": 100062.274483,
+    "snapshot": "XLV_SPY_1d_20261208.csv",
+    "valeur_usd": 100077.849162,
     "ordres": 0,
-    "derniere_seance": "2026-12-07",
+    "derniere_seance": "2026-12-08",
     "prochain_ordre": {
-      "seance": "2026-12-08",
+      "seance": "2026-12-09",
       "poids_cible": 0.0,
-      "raison": "reste à plat : r̂ = +0.042 % ≤ θ"
+      "raison": "reste à plat : r̂ = -0.048 % ≤ θ"
     },
     "rejeu": {
       "seances": 21,

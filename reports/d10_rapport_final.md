@@ -117,9 +117,9 @@ L'application Streamlit (`streamlit run app.py`) s'ouvre sur une page de synthè
 
 La stratégie principale a été gelée le 2026-12-01 (empreintes SHA-256 de la règle et des sélections). Les séances officielles commencent le 2026-12-02 ; chaque soir, le moteur exécute l'ordre décidé la veille au prix d'ouverture brut, verse les dividendes, valorise à la clôture puis décide l'ordre suivant. Le journal est en ajout seul.
 
-- **4 séance(s) officielle(s)** journalisée(s), jusqu'au 2026-12-07 : 0 ordre(s) exécuté(s), valeur du portefeuille 100 062 USD.
-- Objectif non encore atteint : au moins 5 séances (4/5). Lancer chaque soir `python -m src.data collect` puis `python -m src.paper`, puis relancer `python -m src.final_report`.
-- Prochain ordre (séance du 2026-12-08) : poids cible 0 % — reste à plat : r̂ = +0.042 % ≤ θ.
+- **5 séance(s) officielle(s)** journalisée(s), jusqu'au 2026-12-08 : 0 ordre(s) exécuté(s), valeur du portefeuille 100 078 USD.
+- Objectif atteint : au moins 5 séances (5/5).
+- Prochain ordre (séance du 2026-12-09) : poids cible 0 % — reste à plat : r̂ = -0.048 % ≤ θ.
 - Rejeu, non compté, des 21 séances du 2026-11-02 au 2026-12-01 (après le test, avant le gel) : 0 ordre(s), portefeuille +0,33 % contre −2,21 % pour le buy-and-hold. La règle reste à plat tant que la prévision ne dépasse pas θ.
 
 ## 8. Tests et reproductibilité (D09)
