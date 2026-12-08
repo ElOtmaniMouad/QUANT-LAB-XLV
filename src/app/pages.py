@@ -595,7 +595,7 @@ def paper_trading(info: L.SnapshotInfo, demo: bool = True) -> None:
 
 
 def _evening_routine(demo: bool) -> None:
-    """Bouton « routine du soir » : collecte, paper trading, rapport et présentation, sans terminal."""
+    """Bouton « routine du soir » : collecte, audit qualité, paper trading, rapport et présentation, sans terminal."""
     from src import routine as R
 
     st.subheader("Routine du soir")
@@ -609,8 +609,9 @@ def _evening_routine(demo: bool) -> None:
     c[2].metric("Dernière séance journalisée",
                 stt.last_journal_session.strftime("%d/%m/%Y") if stt.last_journal_session is not None else "aucune")
     (st.success if stt.can_run else st.info)(stt.message)
-    st.caption("La routine enchaîne : collecte (nouveau snapshot daté) → paper trading D08 → rapport final D10 → "
-               "présentation D10. Elle s'arrête à la première erreur et ne modifie aucun résultat gelé.")
+    st.caption("La routine enchaîne : collecte (nouveau snapshot daté) → audit qualité D02 → paper trading D08 → "
+               "rapport final D10 → présentation D10. Elle s'arrête à la première erreur et ne modifie aucun résultat "
+               "gelé ; si l'audit échoue, la séance n'est pas jouée.")
     if demo:
         st.info("Mode DEMO : aucune connexion réseau. Passez en mode « Snapshot le plus récent » dans la barre latérale "
                 "pour lancer la routine.")
@@ -630,3 +631,7 @@ def _evening_routine(demo: bool) -> None:
         st.cache_data.clear()
         if res.ok:
             st.success("Journal, rapport et présentation à jour. Rechargez la page pour voir la nouvelle séance.")
+        elif res.steps and res.steps[-1].name == "Audit qualité du snapshot":
+            st.warning("Le nouveau snapshot échoue à l'audit qualité : la séance n'a pas été jouée. Dans un terminal : "
+                       "`python -m src.clean --apply` (ou une nouvelle collecte), puis "
+                       "`python -m src.routine --sans-collecte`.")

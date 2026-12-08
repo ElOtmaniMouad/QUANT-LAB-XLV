@@ -44,6 +44,10 @@ python -m src.clean            # audite le snapshot le plus récent et MONTRE le
 python -m src.clean --apply    # écrit le snapshot nettoyé
 ```
 
+La routine du soir (`python -m src.routine`) lance ce contrôle automatiquement après chaque collecte
+(`python -m src.clean --check`) et s'arrête avant le paper trading si un contrôle est bloquant. Une fois le
+snapshot nettoyé ou re-collecté, `python -m src.routine --sans-collecte` reprend la routine à l'audit.
+
 `src/clean.py` relance les contrôles qualité en mémoire, corrige ce qui se déduit des données elles-mêmes, puis
 relance les contrôles pour vérifier le résultat :
 

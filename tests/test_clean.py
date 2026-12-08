@@ -126,3 +126,15 @@ def test_clean_snapshot_needs_nothing(clean_df, config):
     res = K.clean(clean_df, config)
     assert res.corrections == []
     assert res.data.reset_index(drop=True).equals(clean_df.sort_values(["ticker", "date"]).reset_index(drop=True))
+
+
+def test_check_mode_flags_failures_without_writing(clean_df, config, tmp_path, capsys):
+    path = write(damage(clean_df), config, tmp_path)
+    assert K.main(["--snapshot", str(path), "--check"]) == 1
+    out = capsys.readouterr().out
+    assert "Séance NON jouée" in out and "python -m src.clean --apply" in out and "--sans-collecte" in out
+    assert not K.cleaned_path(path).exists()
+
+
+def test_check_mode_passes_on_frozen_snapshot():
+    assert K.main(["--snapshot", str(frozen_snapshot()), "--check"]) == 0

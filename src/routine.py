@@ -5,9 +5,14 @@ Lancement :  ``python -m src.routine``  (ou le bouton « Lancer la routine du so
 La routine enchaîne, en s'arrêtant à la première erreur :
 
 1. ``python -m src.data collect``   — nouveau snapshot daté (réseau) ;
-2. ``python -m src.paper``          — séance(s) officielle(s) ajoutée(s) au journal D08 ;
-3. ``python -m src.final_report``   — rapport final D10 à jour ;
-4. ``npm run build`` (soutenance/)  — présentation D10 à jour (étape ignorée si Node.js ou pptxgenjs manque).
+2. ``python -m src.clean --check``  — audit qualité D02 du nouveau snapshot, en mémoire : au moindre contrôle
+   bloquant (FAIL), la routine s'arrête AVANT le paper trading, puisque le journal est en ajout seul ;
+3. ``python -m src.paper``          — séance(s) officielle(s) ajoutée(s) au journal D08 ;
+4. ``python -m src.final_report``   — rapport final D10 à jour ;
+5. ``npm run build`` (soutenance/)  — présentation D10 à jour (étape ignorée si Node.js ou pptxgenjs manque).
+
+Après un arrêt à l'audit : ``python -m src.clean --apply`` (ou une nouvelle collecte), puis
+``python -m src.routine --sans-collecte``, qui reprend à l'étape 2 sur le snapshot le plus récent.
 
 ``routine_status`` dit avant le lancement si la routine peut tourner : la séance du jour doit être clôturée
 (18 h 00 à New York, comme dans ``src.data``) et le nom du nouveau snapshot (date UTC de la collecte) ne doit pas
@@ -125,10 +130,11 @@ def _deck_command() -> Optional[tuple[list[str], dict]]:
     return None
 
 
-def steps() -> list[tuple[str, list[str], Path, Optional[dict]]]:
+def steps(collect: bool = True) -> list[tuple[str, list[str], Path, Optional[dict]]]:
     py = sys.executable
-    out = [
-        ("Collecte (nouveau snapshot)", [py, "-m", "src.data", "collect"], ROOT, None),
+    out = [("Collecte (nouveau snapshot)", [py, "-m", "src.data", "collect"], ROOT, None)] if collect else []
+    out += [
+        ("Audit qualité du snapshot", [py, "-m", "src.clean", "--check"], ROOT, None),
         ("Paper trading D08", [py, "-m", "src.paper"], ROOT, None),
         ("Rapport final D10", [py, "-m", "src.final_report"], ROOT, None),
     ]
@@ -137,16 +143,20 @@ def steps() -> list[tuple[str, list[str], Path, Optional[dict]]]:
     return out
 
 
-def run_routine(on_step: Optional[Callable[[StepResult], None]] = None, force: bool = False) -> RoutineResult:
-    """Lance la routine ; ``on_step`` est appelé après chaque étape (affichage en direct)."""
+def run_routine(on_step: Optional[Callable[[StepResult], None]] = None, force: bool = False,
+                collect: bool = True) -> RoutineResult:
+    """Lance la routine ; ``on_step`` est appelé après chaque étape (affichage en direct).
+
+    ``collect=False`` reprend après un arrêt à l'audit : pas de collecte, donc pas de condition d'horaire.
+    """
     status = routine_status()
-    if not status.can_run and not force:
+    if collect and not status.can_run and not force:
         r = StepResult("Vérification", "", ok=False, output=status.message)
         if on_step:
             on_step(r)
         return RoutineResult(False, [r])
     result = RoutineResult(True)
-    for name, cmd, cwd, env in steps():
+    for name, cmd, cwd, env in steps(collect):
         if not cmd:
             r = StepResult(name, "npm run build", ok=True, skipped=True,
                            output="Node.js ou pptxgenjs absent : lancer `cd soutenance && npm install` une fois.")
@@ -169,19 +179,21 @@ def main(argv: Optional[list[str]] = None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description="Routine du soir du paper trading D08")
     ap.add_argument("--status", action="store_true", help="affiche seulement si la routine peut tourner")
+    ap.add_argument("--sans-collecte", dest="collect", action="store_false",
+                    help="reprendre après un arrêt à l'audit : audit, paper trading, rapport, présentation")
     args = ap.parse_args(argv)
     st = routine_status()
-    print(st.message)
+    print(st.message if args.collect else f"Reprise sans collecte, sur le snapshot {st.latest_snapshot}.")
     if args.status:
         return 0
-    if not st.can_run:
+    if args.collect and not st.can_run:
         return 1
 
     def show(r: StepResult) -> None:
         mark = "ignorée" if r.skipped else ("OK" if r.ok else "ÉCHEC")
         print(f"\n=== {r.name} — {mark} ({r.seconds:.0f} s)\n{r.output}")
 
-    return 0 if run_routine(show).ok else 1
+    return 0 if run_routine(show, collect=args.collect).ok else 1
 
 
 if __name__ == "__main__":
