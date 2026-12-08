@@ -37,6 +37,31 @@ r = log_returns(xlv["adj_close"])    # rendement de la séance t, connu après l
 `collect` ne remplace jamais un snapshot existant : chaque photographie reste intacte et
 l'application lit toujours un fichier local. Le travail ne dépend donc d'aucune requête future.
 
+### Si l'audit signale une anomalie bloquante (FAIL)
+
+```bash
+python -m src.clean            # audite le snapshot le plus récent et MONTRE les corrections (rien n'est écrit)
+python -m src.clean --apply    # écrit le snapshot nettoyé
+```
+
+`src/clean.py` relance les contrôles qualité en mémoire, corrige ce qui se déduit des données elles-mêmes, puis
+relance les contrôles pour vérifier le résultat :
+
+| Anomalie (contrôle) | Correction |
+|---|---|
+| Dates dupliquées (`dates_dupliquees`) | la dernière ligne reçue est gardée |
+| Dates dans le désordre (`dates_triees`) | lignes remises dans l'ordre chronologique |
+| Ligne un week-end ou un jour férié (`seances_inattendues`) | ligne supprimée |
+| high < open/close ou low > open/close (`coherence_ohlc`) | high et low élargis pour contenir open et close |
+| Prix nul ou négatif (`prix_positifs`) | mis à « manquant », puis signalé |
+| `dividends` / `stock_splits` vides | mis à 0 (aucun événement) |
+
+Le script **n'invente aucun prix** : une séance absente, une clôture manquante, un volume négatif ou un ajustement
+incohérent restent signalés, avec le conseil de relancer `python -m src.data collect`. L'original n'est jamais
+modifié : le résultat est un nouveau snapshot `<nom>.nettoye.csv` avec son manifeste (empreinte SHA-256, snapshot
+d'origine, liste des corrections, audit avant et après). Il se range juste après l'original : le paper trading et
+l'application le prennent automatiquement. Rien n'est écrit dans `reports/`.
+
 ## 2. Provenance
 
 | Élément | Valeur |
