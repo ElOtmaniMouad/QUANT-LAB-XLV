@@ -130,18 +130,51 @@ def test_charts_have_titles(market):
 # --------------------------------------------------------------------------- #
 # Application complète (AppTest) : chaque espace s'exécute sans erreur et sans écrire dans reports/
 # --------------------------------------------------------------------------- #
-SPACES = ["01 — Market Data", "02 — Model Laboratory", "03 — Risk Management",
-          "04 — Trading Strategy", "05 — Backtesting", "06 — Paper Trading"]
+SPACES = {"views/00_synthese.py": "Synthèse du projet", "views/01_market_data.py": "01 — Market Data",
+          "views/02_model_lab.py": "02 — Model Laboratory", "views/03_risk.py": "03 — Risk Management",
+          "views/04_strategy.py": "04 — Trading Strategy", "views/05_backtesting.py": "05 — Backtesting",
+          "views/06_paper_trading.py": "06 — Paper Trading"}
 
 
-@pytest.mark.parametrize("space", SPACES)
-def test_every_space_runs_without_exception(space):
+@pytest.mark.parametrize("page,space", SPACES.items())
+def test_every_space_runs_without_exception(page, space):
     from streamlit.testing.v1 import AppTest
     before = {p.name: _digest(p) for p in L.REPORTS.glob("*.*")}
     at = AppTest.from_file(str(L.ROOT / "app.py"), default_timeout=120)
     at.run()
-    at.sidebar.radio[0].set_value(space).run()
+    at.switch_page(page).run()
     assert not at.exception, [e.message for e in at.exception]
     assert at.header[0].value == space
     after = {p.name: _digest(p) for p in L.REPORTS.glob("*.*")}
     assert before == after, "l'application ne doit pas modifier les rapports gelés"
+
+
+def test_live_training_survives_other_interactions():
+    """Le résultat de l'entraînement en direct reste affiché quand on touche à un autre réglage."""
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(L.ROOT / "app.py"), default_timeout=120)
+    at.run()
+    at.switch_page("views/02_model_lab.py").run()
+    at.button[0].click().run()                                  # « Entraîner et évaluer » (ARIMA(3,0,2) par défaut)
+    assert not at.exception, [e.message for e in at.exception]
+    assert any(m.label == "RMSE validation" for m in at.metric)
+    at.radio[0].set_value("validation").run()                   # autre réglage de la page
+    assert not at.exception, [e.message for e in at.exception]
+    assert any(m.label == "RMSE validation" for m in at.metric), "le résultat ne doit pas disparaître"
+
+
+def test_default_page_is_the_summary():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(L.ROOT / "app.py"), default_timeout=120).run()
+    assert not at.exception, [e.message for e in at.exception]
+    assert at.header[0].value == "Synthèse du projet"
+
+
+def test_paper_curves_start_at_capital_and_cover_journal():
+    j = L.paper_journal()
+    if j.empty:
+        pytest.skip("journal D08 vide")
+    curves = L.paper_curves(j, 100_000)
+    assert curves.iloc[0].tolist() == [100_000, 100_000]
+    assert curves.index[0] == pd.Timestamp(j["decide_le"].iloc[0])
+    assert len(curves) == len(j) + 1 and curves.notna().all().all()

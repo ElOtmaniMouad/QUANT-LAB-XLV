@@ -147,3 +147,15 @@ def signal_chart(sig: pd.DataFrame, theta: float) -> go.Figure:
                              line=dict(color=NAVY, width=1), line_shape="hv"), 2, 1)
     fig.update_yaxes(range=[0, 105], row=2, col=1)
     return _layout(fig, "Signaux datés : prévision, seuil et position décidée", 520)
+
+
+def paper_equity(curves: pd.DataFrame, capital: float = 100_000) -> go.Figure:
+    """Portefeuille fictif face au buy-and-hold, séance par séance (marqueurs : peu de points)."""
+    fig = go.Figure()
+    for i, k in enumerate(curves.columns):
+        fig.add_trace(go.Scatter(x=curves.index, y=curves[k], name=k, mode="lines+markers",
+                                 line=dict(color=[NAVY, TEAL][i % 2], width=2.4 if i == 0 else 1.4)))
+    fig.add_hline(y=capital, line_dash="dot", line_color="black", line_width=0.7)
+    fig.update_xaxes(tickformat="%d/%m", dtick=86_400_000, rangebreaks=[dict(bounds=["sat", "mon"])])  # sans week-ends
+    return _layout(fig, "Paper trading : valeur du portefeuille fictif et buy-and-hold XLV (avant frais)", 380,
+                   "Valeur (USD)")

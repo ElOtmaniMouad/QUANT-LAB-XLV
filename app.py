@@ -11,23 +11,26 @@ from __future__ import annotations
 import streamlit as st
 
 from src.app import loaders as L
-from src.app import pages as P
 
 st.set_page_config(page_title="QUANT-LAB-XLV", page_icon="📈", layout="wide")
 
-SPACES = {
-    "01 — Market Data": lambda info, demo: P.market_data(info, demo),
-    "02 — Model Laboratory": lambda info, demo: P.model_lab(info),
-    "03 — Risk Management": lambda info, demo: P.risk_management(),
-    "04 — Trading Strategy": lambda info, demo: P.trading_strategy(info),
-    "05 — Backtesting": lambda info, demo: P.backtesting(info),
-    "06 — Paper Trading": lambda info, demo: P.paper_trading(info, demo),
+# Navigation native : une adresse par espace, le bouton « retour » du navigateur fonctionne.
+PAGES = {
+    "Projet": [st.Page("views/00_synthese.py", title="Synthèse", icon=":material/dashboard:", default=True)],
+    "Espaces": [
+        st.Page("views/01_market_data.py", title="01 — Market Data"),
+        st.Page("views/02_model_lab.py", title="02 — Model Laboratory"),
+        st.Page("views/03_risk.py", title="03 — Risk Management"),
+        st.Page("views/04_strategy.py", title="04 — Trading Strategy"),
+        st.Page("views/05_backtesting.py", title="05 — Backtesting"),
+        st.Page("views/06_paper_trading.py", title="06 — Paper Trading"),
+    ],
 }
+pg = st.navigation(PAGES)
 
 with st.sidebar:
     st.title("QUANT-LAB-XLV")
     st.caption("ETF santé XLV · benchmark SPY · binôme B05")
-    space = st.radio("Espace", list(SPACES), label_visibility="collapsed")
     st.divider()
     mode = st.radio("Données", ["demo", "recent"],
                     format_func=lambda m: {"demo": "Mode DEMO (snapshot gelé, sans réseau)",
@@ -52,4 +55,5 @@ if not info.verified:
     st.error(f"Le snapshot {info.name} ne correspond pas à son empreinte SHA-256 : il a été modifié.")
     st.stop()
 
-SPACES[space](info, mode == "demo")
+st.session_state["info"], st.session_state["demo"] = info, mode == "demo"
+pg.run()

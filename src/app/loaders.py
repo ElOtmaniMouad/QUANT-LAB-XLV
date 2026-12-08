@@ -295,6 +295,26 @@ def paper_replay() -> pd.DataFrame:
     return pd.read_csv(path) if path.exists() else pd.DataFrame(columns=PAPER_COLUMNS)
 
 
+def paper_curves(journal: pd.DataFrame, capital: float) -> pd.DataFrame:
+    """Valeur du portefeuille fictif et d'un buy-and-hold XLV sur les mêmes séances (USD).
+
+    Le point de départ est la clôture de la veille de la première séance (décision), à la valeur du capital initial.
+    Le buy-and-hold suit la clôture ajustée (dividendes réinvestis), avant frais ; il est lu dans le snapshot
+    utilisé pour la dernière séance du journal, que ce soit en mode DEMO ou non (lecture seule, SHA-256 vérifié).
+    """
+    if journal.empty:
+        return pd.DataFrame(columns=["Paper trading", "Buy-and-hold XLV"])
+    j = journal.assign(date_seance=pd.to_datetime(journal["date_seance"]))
+    start = pd.Timestamp(j["decide_le"].iloc[0])
+    path = load_config().snapshot_dir / j["snapshot"].iloc[-1]
+    px = get_ticker(load_snapshot(path, verify=True), "XLV")["adj_close"]
+    px = px[(px.index >= start) & (px.index <= j["date_seance"].max())]
+    out = pd.DataFrame({"Buy-and-hold XLV": capital * px / px.iloc[0]})
+    out["Paper trading"] = j.set_index("date_seance")["valeur_usd"]
+    out.loc[start, "Paper trading"] = capital
+    return out[["Paper trading", "Buy-and-hold XLV"]]
+
+
 def paper_sessions_available(df: pd.DataFrame) -> pd.DatetimeIndex:
     """Séances réelles postérieures au test (période « paper » de configs/data.yaml) présentes dans le snapshot."""
     start = split_bounds()["paper"][0]
