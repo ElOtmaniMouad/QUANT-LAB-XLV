@@ -113,3 +113,5 @@ Selon le cadrage D01 :
 | EL OTMANI Mouad | Seyid Ahmed SALEM | En commun |
 |---|---|---|
 | Données (D02), économétrie (D03), Machine Learning et Deep Learning (D05) | Risque (D04), stratégie et backtest (D06), paper trading (D08) | Application (D07), tests et reproductibilité (D09), rapport et soutenance (D10) |
+
+Comptes GitHub : [ElOtmaniMouad](https://github.com/ElOtmaniMouad) et [seyidmedsalem](https://github.com/seyidmedsalem).
