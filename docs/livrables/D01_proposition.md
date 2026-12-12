@@ -1,6 +1,6 @@
 > **Document de cadrage du livrable D01** (novembre 2026), déplacé ici depuis l'ancien README. Il est écrit au futur : il décrit
-> ce qui était prévu avant la réalisation. Pour l'état actuel du projet, voir le [README](../README.md) et le
-> [rapport final](../reports/d10_rapport_final.md).
+> ce qui était prévu avant la réalisation. Pour l'état actuel du projet, voir le [README](../../README.md) et le
+> [rapport final](../../reports/d10_rapport_final.md).
 
 # QUANT LAB — Analyse et Trading Quantitatif de l'ETF XLV
 
@@ -65,11 +65,11 @@ Les deux instruments étudiés seront :
 
 La période d'étude commence en janvier 2018 et se termine à la dernière séance clôturée au moment de la collecte. La collecte démarre un an plus tôt (3 janvier 2017) uniquement pour amorcer les variables retardées et les fenêtres glissantes ; l'année 2017 n'est jamais utilisée pour l'apprentissage ni l'évaluation.
 
-Le livrable D02 (script de collecte, snapshot daté, dictionnaire, contrôles qualité, graphique de cohérence) est décrit dans [`README_D02.md`](../README_D02.md) et [`data/README.md`](../data/README.md).
+Le livrable D02 (script de collecte, snapshot daté, dictionnaire, contrôles qualité, graphique de cohérence) est décrit dans [`D02_donnees.md`](D02_donnees.md) et [`data/README.md`](../../data/README.md).
 
-Le livrable D03 (références simples, ARIMA, SARIMA, SARIMAX et diagnostics) est décrit dans [`README_D03.md`](../README_D03.md). Son rapport généré est [`reports/d03_econometrie.md`](../reports/d03_econometrie.md).
+Le livrable D03 (références simples, ARIMA, SARIMA, SARIMAX et diagnostics) est décrit dans [`D03_econometrie.md`](D03_econometrie.md). Son rapport généré est [`reports/d03_econometrie.md`](../../reports/d03_econometrie.md).
 
-Le livrable D04 (effet ARCH, GARCH(1,1), volatilité prévue, VaR, ES et backtests) est décrit dans [`README_D04.md`](../README_D04.md). Son rapport généré est [`reports/d04_risque.md`](../reports/d04_risque.md).
+Le livrable D04 (effet ARCH, GARCH(1,1), volatilité prévue, VaR, ES et backtests) est décrit dans [`D04_risque.md`](D04_risque.md). Son rapport généré est [`reports/d04_risque.md`](../../reports/d04_risque.md).
 
 ### 5.2. Données récupérées
 
@@ -445,12 +445,12 @@ Le projet sera réalisé progressivement selon les tâches et les dates prévisi
 - D02 : données récupérées, nettoyées et documentées.
 - D03 : résultats des modèles économétriques.
 - D04 : rapport d'analyse du risque et de la volatilité.
-- D05 : résultats des modèles de Machine Learning et Deep Learning. Voir [`README_D05.md`](../README_D05.md) et le rapport généré [`reports/d05_ml_dl.md`](../reports/d05_ml_dl.md).
+- D05 : résultats des modèles de Machine Learning et Deep Learning. Voir [`D05_ml_dl.md`](D05_ml_dl.md) et le rapport généré [`reports/d05_ml_dl.md`](../../reports/d05_ml_dl.md).
 - D06 : stratégie de trading et résultats du Backtesting.
 - D07 : application Streamlit fonctionnelle.
 - D08 : preuves des séances de Paper Trading.
-- D09 : environnement reproductible et tests. Voir [`README_D09.md`](../README_D09.md) et le rapport généré [`reports/d09_reproductibilite.md`](../reports/d09_reproductibilite.md).
-- D10 : rapport final et présentation du projet. Voir [`README_D10.md`](../README_D10.md), le rapport généré [`reports/d10_rapport_final.md`](../reports/d10_rapport_final.md) et la présentation `soutenance/QUANT-LAB-XLV_soutenance_D10.pptx`.
+- D09 : environnement reproductible et tests. Voir [`D09_reproductibilite.md`](D09_reproductibilite.md) et le rapport généré [`reports/d09_reproductibilite.md`](../../reports/d09_reproductibilite.md).
+- D10 : rapport final et présentation du projet. Voir [`D10_soutenance.md`](D10_soutenance.md), le rapport généré [`reports/d10_rapport_final.md`](../../reports/d10_rapport_final.md) et la présentation `soutenance/QUANT-LAB-XLV_soutenance_D10.pptx`.
 
 ## 11. Répartition des tâches
 

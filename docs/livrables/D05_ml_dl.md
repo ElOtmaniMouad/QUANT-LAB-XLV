@@ -1,7 +1,7 @@
 # D05 — Machine Learning et Deep Learning
 
 Binôme B05 · XLV (benchmark SPY). Le rapport complet est généré par le code :
-[`reports/d05_ml_dl.md`](reports/d05_ml_dl.md). Il contient le protocole, les variables, la sélection des hyperparamètres,
+[`reports/d05_ml_dl.md`](../../reports/d05_ml_dl.md). Il contient le protocole, les variables, la sélection des hyperparamètres,
 les résultats sur la validation et sur le test, les tests statistiques, la stabilité dans les sous-périodes, la parcimonie
 et les conclusions.
 
@@ -12,20 +12,20 @@ comparatifs avec les mêmes références.
 
 | Pièce | Fichier |
 |---|---|
-| Paramètres gelés (snapshot, variables, grilles d'hyperparamètres, protocole, graine) | [`configs/ml.yaml`](configs/ml.yaml) |
-| Variables explicatives (information connue à la clôture de t-1) | [`src/ml_features.py`](src/ml_features.py) |
-| Ridge, forêt aléatoire, gradient boosting, moteur walk-forward, grilles | [`src/models/machine_learning.py`](src/models/machine_learning.py) |
-| MLP compact en PyTorch | [`src/models/deep_learning.py`](src/models/deep_learning.py) |
-| Pipeline complet (variables → validation → gel → test → rapport) | [`src/ml_pipeline.py`](src/ml_pipeline.py) |
-| Hyperparamètres évalués et retenus | [`reports/d05_validation_grille.csv`](reports/d05_validation_grille.csv) |
-| Sélection gelée avant le test | [`reports/d05_selection.json`](reports/d05_selection.json) |
+| Paramètres gelés (snapshot, variables, grilles d'hyperparamètres, protocole, graine) | [`configs/ml.yaml`](../../configs/ml.yaml) |
+| Variables explicatives (information connue à la clôture de t-1) | [`src/ml_features.py`](../../src/ml_features.py) |
+| Ridge, forêt aléatoire, gradient boosting, moteur walk-forward, grilles | [`src/models/machine_learning.py`](../../src/models/machine_learning.py) |
+| MLP compact en PyTorch | [`src/models/deep_learning.py`](../../src/models/deep_learning.py) |
+| Pipeline complet (variables → validation → gel → test → rapport) | [`src/ml_pipeline.py`](../../src/ml_pipeline.py) |
+| Hyperparamètres évalués et retenus | [`reports/d05_validation_grille.csv`](../../reports/d05_validation_grille.csv) |
+| Sélection gelée avant le test | [`reports/d05_selection.json`](../../reports/d05_selection.json) |
 | Métriques validation et test, tests de Diebold-Mariano, Holm, Pesaran-Timmermann | `reports/d05_validation_metrics.csv`, `reports/d05_test_metrics.csv` |
-| Stabilité dans les sous-périodes T1–T4 | [`reports/d05_test_subperiods.csv`](reports/d05_test_subperiods.csv) |
-| Temps de calcul et nombre de paramètres | [`reports/d05_parcimonie.csv`](reports/d05_parcimonie.csv) |
-| Importance des variables | [`reports/d05_importances.csv`](reports/d05_importances.csv) |
-| Prévisions datées de tous les modèles (validation + test), entrée de D06/D07 | [`reports/d05_predictions.csv`](reports/d05_predictions.csv) |
+| Stabilité dans les sous-périodes T1–T4 | [`reports/d05_test_subperiods.csv`](../../reports/d05_test_subperiods.csv) |
+| Temps de calcul et nombre de paramètres | [`reports/d05_parcimonie.csv`](../../reports/d05_parcimonie.csv) |
+| Importance des variables | [`reports/d05_importances.csv`](../../reports/d05_importances.csv) |
+| Prévisions datées de tous les modèles (validation + test), entrée de D06/D07 | [`reports/d05_predictions.csv`](../../reports/d05_predictions.csv) |
 | Figures | `reports/figures/d05_validation_grille.png`, `d05_test_rmse.png`, `d05_prevision_vs_reel.png`, `d05_stabilite.png`, `d05_importances.png` |
-| Tests | [`tests/test_ml.py`](tests/test_ml.py) |
+| Tests | [`tests/test_ml.py`](../../tests/test_ml.py) |
 
 ## Commandes
 

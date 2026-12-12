@@ -25,13 +25,13 @@ python -m pytest tests/test_app.py   # résultat attendu : 22 passed, ~4 s
 
 | Pièce | Fichier |
 |---|---|
-| Point d'entrée (barre latérale, mode DEMO, provenance, navigation `st.navigation`) | [`app.py`](app.py) |
-| Une page par espace (une adresse par espace, ex. `/backtesting`) | [`views/`](views/) |
-| La synthèse et les six espaces | [`src/app/pages.py`](src/app/pages.py) |
-| Couche de données (lectures, provenance, entraînement en direct, signaux, backtest exploratoire) | [`src/app/loaders.py`](src/app/loaders.py) |
-| Graphiques Plotly (titres et unités) | [`src/app/charts.py`](src/app/charts.py) |
-| Thème (mêmes couleurs que les graphiques) | [`.streamlit/config.toml`](.streamlit/config.toml) |
-| Tests (données, graphiques, exécution de chaque espace avec `AppTest`) | [`tests/test_app.py`](tests/test_app.py) |
+| Point d'entrée (barre latérale, mode DEMO, provenance, navigation `st.navigation`) | [`app.py`](../../app.py) |
+| Une page par espace (une adresse par espace, ex. `/backtesting`) | [`views/`](../../views/) |
+| La synthèse et les six espaces | [`src/app/pages.py`](../../src/app/pages.py) |
+| Couche de données (lectures, provenance, entraînement en direct, signaux, backtest exploratoire) | [`src/app/loaders.py`](../../src/app/loaders.py) |
+| Graphiques Plotly (titres et unités) | [`src/app/charts.py`](../../src/app/charts.py) |
+| Thème (mêmes couleurs que les graphiques) | [`.streamlit/config.toml`](../../.streamlit/config.toml) |
+| Tests (données, graphiques, exécution de chaque espace avec `AppTest`) | [`tests/test_app.py`](../../tests/test_app.py) |
 
 ## Les six espaces
 

@@ -22,12 +22,12 @@ Sur ce secteur défensif, la complexité ne se justifie pas pour prévoir le ren
 
 | Livrable | Contenu | Détail |
 |---|---|---|
-| D02 | Collecte, snapshot daté et figé (SHA-256), 36 contrôles qualité | `README_D02.md` |
+| D02 | Collecte, snapshot daté et figé (SHA-256), 36 contrôles qualité | `docs/livrables/D02_donnees.md` |
 | D03 | Références simples, ARIMA, SARIMA, SARIMAX, diagnostics | `reports/d03_econometrie.md` |
 | D04 | ARCH-LM, GARCH(1,1), volatilité, VaR, ES, backtests | `reports/d04_risque.md` |
 | D05 | Ridge, forêt aléatoire, gradient boosting, MLP | `reports/d05_ml_dl.md` |
 | D06 | Règles de trading, moteur d'ordres, résultats nets de coûts | `reports/d06_strategie.md` |
-| D07 | Application Streamlit (synthèse et six espaces, mode DEMO hors ligne) | `README_D07.md` |
+| D07 | Application Streamlit (synthèse et six espaces, mode DEMO hors ligne) | `docs/livrables/D07_application.md` |
 | D08 | Paper trading de la stratégie gelée sur des séances nouvelles | `reports/d08_paper_trading.md` |
 | D09 | Tests, environnement figé, vérification de la reproductibilité | `reports/d09_reproductibilite.md` |
 
@@ -111,7 +111,7 @@ Capital fictif 100 000 USD, positions longues ou liquidités, ni levier ni vente
 
 ## 6. Application (D07)
 
-L'application Streamlit (`streamlit run app.py`) s'ouvre sur une page de synthèse (la question, les chiffres clés de D02 à D09 et l'état du paper trading), puis réunit les livrables dans six espaces : Market Data, Model Laboratory, Risk Management, Trading Strategy, Backtesting et Paper Trading, chacun à sa propre adresse. Elle fonctionne hors ligne en mode DEMO sur le snapshot figé, affiche la provenance de chaque résultat (snapshot, SHA-256) et ne modifie jamais les résultats officiels : l'entraînement en direct (ARIMA, SARIMAX, Ridge) et les backtests exploratoires restent en mémoire. L'espace Paper Trading compare, séance par séance, le portefeuille fictif au buy-and-hold XLV, et la routine du soir s'y lance d'un clic. Les tableaux affichent unités et explications des indicateurs. Le scénario de démonstration est dans `README_D10.md`.
+L'application Streamlit (`streamlit run app.py`) s'ouvre sur une page de synthèse (la question, les chiffres clés de D02 à D09 et l'état du paper trading), puis réunit les livrables dans six espaces : Market Data, Model Laboratory, Risk Management, Trading Strategy, Backtesting et Paper Trading, chacun à sa propre adresse. Elle fonctionne hors ligne en mode DEMO sur le snapshot figé, affiche la provenance de chaque résultat (snapshot, SHA-256) et ne modifie jamais les résultats officiels : l'entraînement en direct (ARIMA, SARIMAX, Ridge) et les backtests exploratoires restent en mémoire. L'espace Paper Trading compare, séance par séance, le portefeuille fictif au buy-and-hold XLV, et la routine du soir s'y lance d'un clic. Les tableaux affichent unités et explications des indicateurs. Le scénario de démonstration est dans `docs/livrables/D10_soutenance.md`.
 
 ## 7. Paper trading (D08)
 
@@ -126,7 +126,7 @@ La stratégie principale a été gelée le 2026-12-01 (empreintes SHA-256 de la 
 
 - Environnement figé (`requirements-lock.txt`, Python 3.9.6) ; graines fixées pour les forêts, le boosting, le réseau de neurones et le bootstrap.
 - `python -m pytest` : suite de tests automatiques (données, absence de fuite d'information, modèles, moteur d'ordres, application, paper trading, reproductibilité).
-- `python -m src.reproducibility` relance toute la chaîne D02 → D08 dans une copie du projet : 70 fichiers comparés, 64 identiques octet pour octet, 6 équivalents (temps de calcul, horodatages), 0 écart. Contrôles d'intégrité : 11/11 OK.
+- `python -m src.reproducibility` relance toute la chaîne D02 → D08 dans une copie du projet : 70 fichiers comparés, 64 identiques octet pour octet, 6 équivalents (temps de calcul, horodatages), 0 écart. Contrôles d'intégrité : 15/15 OK.
 - D09 a corrigé deux défauts : D02/D03 lisaient le snapshot le plus récent au lieu du snapshot figé, et une relance « regelait » les sélections (date de gel modifiée).
 
 ## 9. Limites
@@ -152,4 +152,4 @@ python -m src.reproducibility
 python -m src.final_report
 ```
 
-_Généré le 2026-12-08 à partir du commit `01cd5dd65f` (vérification D09)._
+_Généré le 2026-12-12 à partir du commit `acaa172f45` (vérification D09)._

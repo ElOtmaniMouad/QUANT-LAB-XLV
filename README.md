@@ -1,5 +1,7 @@
 # QUANT LAB — Analyse et trading quantitatif de l'ETF XLV
 
+[![Tests](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/actions/workflows/tests.yml/badge.svg)](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/actions/workflows/tests.yml)
+
 Projet du module **Trading Intelligent** (Faculté des Sciences de Rabat, Université Mohammed V, 2026–2027,
 encadrant : M. Tawfik Masrour). Binôme **B05** : EL OTMANI Mouad · Seyid Ahmed SALEM.
 
@@ -24,16 +26,16 @@ Le détail, avec tous les chiffres, est dans le **[rapport final](reports/d10_ra
 
 | Livrable | Contenu | Documentation | Rapport généré | PR |
 |---|---|---|---|---|
-| D01 | Cadrage : question, actif, protocole, répartition | [D01_proposition.md](docs/D01_proposition.md) | — | — |
-| D02 | Collecte XLV/SPY, snapshot figé (SHA-256), 36 contrôles qualité | [README_D02.md](README_D02.md) | [d02_data_audit.md](reports/d02_data_audit.md) | — |
-| D03 | Références simples, ARIMA, SARIMA, SARIMAX, diagnostics | [README_D03.md](README_D03.md) | [d03_econometrie.md](reports/d03_econometrie.md) | — |
-| D04 | ARCH-LM, GARCH, volatilité prévue, VaR/ES et backtests | [README_D04.md](README_D04.md) | [d04_risque.md](reports/d04_risque.md) | [#1](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/1) |
-| D05 | Ridge, forêt aléatoire, gradient boosting, MLP | [README_D05.md](README_D05.md) | [d05_ml_dl.md](reports/d05_ml_dl.md) | [#2](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/2), [#3](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/3) |
-| D06 | Règles de trading, moteur d'ordres, backtest net de coûts | [README_D06.md](README_D06.md) | [d06_strategie.md](reports/d06_strategie.md) | [#4](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/4) |
-| D07 | Application Streamlit (synthèse et six espaces, mode DEMO hors ligne) | [README_D07.md](README_D07.md) | — | [#5](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/5), [#16](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/16) |
-| D08 | Paper trading de la stratégie gelée sur des séances nouvelles | [README_D08.md](README_D08.md) | [d08_paper_trading.md](reports/d08_paper_trading.md) | [#6](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/6) |
-| D09 | Tests, environnement figé, vérification de la reproductibilité | [README_D09.md](README_D09.md) | [d09_reproductibilite.md](reports/d09_reproductibilite.md) | [#7](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/7) |
-| D10 | Rapport final, présentation de soutenance, démonstration | [README_D10.md](README_D10.md) | [d10_rapport_final.md](reports/d10_rapport_final.md) | [#8](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/8) |
+| D01 | Cadrage : question, actif, protocole, répartition | [D01_proposition.md](docs/livrables/D01_proposition.md) | — | — |
+| D02 | Collecte XLV/SPY, snapshot figé (SHA-256), 36 contrôles qualité | [D02_donnees.md](docs/livrables/D02_donnees.md) | [d02_data_audit.md](reports/d02_data_audit.md) | — |
+| D03 | Références simples, ARIMA, SARIMA, SARIMAX, diagnostics | [D03_econometrie.md](docs/livrables/D03_econometrie.md) | [d03_econometrie.md](reports/d03_econometrie.md) | — |
+| D04 | ARCH-LM, GARCH, volatilité prévue, VaR/ES et backtests | [D04_risque.md](docs/livrables/D04_risque.md) | [d04_risque.md](reports/d04_risque.md) | [#1](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/1) |
+| D05 | Ridge, forêt aléatoire, gradient boosting, MLP | [D05_ml_dl.md](docs/livrables/D05_ml_dl.md) | [d05_ml_dl.md](reports/d05_ml_dl.md) | [#2](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/2), [#3](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/3) |
+| D06 | Règles de trading, moteur d'ordres, backtest net de coûts | [D06_strategie.md](docs/livrables/D06_strategie.md) | [d06_strategie.md](reports/d06_strategie.md) | [#4](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/4) |
+| D07 | Application Streamlit (synthèse et six espaces, mode DEMO hors ligne) | [D07_application.md](docs/livrables/D07_application.md) | — | [#5](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/5), [#16](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/16) |
+| D08 | Paper trading de la stratégie gelée sur des séances nouvelles | [D08_paper_trading.md](docs/livrables/D08_paper_trading.md) | [d08_paper_trading.md](reports/d08_paper_trading.md) | [#6](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/6) |
+| D09 | Tests, environnement figé, vérification de la reproductibilité | [D09_reproductibilite.md](docs/livrables/D09_reproductibilite.md) | [d09_reproductibilite.md](reports/d09_reproductibilite.md) | [#7](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/7) |
+| D10 | Rapport final, présentation de soutenance, démonstration | [D10_soutenance.md](docs/livrables/D10_soutenance.md) | [d10_rapport_final.md](reports/d10_rapport_final.md) | [#8](https://github.com/ElOtmaniMouad/QUANT-LAB-XLV/pull/8) |
 
 Chaque livrable a un tag Git (`d01` … `d10`) qui pointe sur l'état du dépôt au moment où il a été fusionné.
 Les rapports de `reports/` sont **générés par le code** à partir du snapshot figé : ne pas les modifier à la main.
@@ -74,6 +76,7 @@ des résultats gelés. Si `streamlit` est introuvable, l'environnement n'est pas
 
 ```text
 QUANT-LAB-XLV/
+├── .github/workflows/        intégration continue : les tests tournent à chaque push et pull request
 ├── app.py                    application Streamlit (D07) ; une page par espace dans views/
 ├── configs/                  paramètres de chaque livrable (snapshot figé, découpage, coûts…)
 ├── data/snapshots/           snapshots datés XLV/SPY et leur manifeste (SHA-256)
@@ -93,7 +96,9 @@ QUANT-LAB-XLV/
 ├── reports/                  résultats générés : rapports .md, tableaux .csv, sélections gelées .json, figures/
 ├── soutenance/               générateur et fichier de la présentation (D10)
 ├── tests/                    tests pytest
-└── docs/                     document de cadrage D01
+└── docs/
+    ├── livrables/            documentation de chaque livrable (D01 cadrage → D10 soutenance)
+    └── presentations/        présentation bilan D02–D05
 ```
 
 ## Principes suivis

@@ -327,12 +327,12 @@ def write_report(k: dict, figure: Path, path: Path) -> Path:
          "Sur ce secteur défensif, la complexité ne se justifie pas pour prévoir le rendement ; elle se justifie, "
          "modestement, pour mesurer et limiter le risque.", "",
          "## 1. Cadre et démarche", "",
-         _md([["D02", "Collecte, snapshot daté et figé (SHA-256), 36 contrôles qualité", "`README_D02.md`"],
+         _md([["D02", "Collecte, snapshot daté et figé (SHA-256), 36 contrôles qualité", "`docs/livrables/D02_donnees.md`"],
               ["D03", "Références simples, ARIMA, SARIMA, SARIMAX, diagnostics", "`reports/d03_econometrie.md`"],
               ["D04", "ARCH-LM, GARCH(1,1), volatilité, VaR, ES, backtests", "`reports/d04_risque.md`"],
               ["D05", "Ridge, forêt aléatoire, gradient boosting, MLP", "`reports/d05_ml_dl.md`"],
               ["D06", "Règles de trading, moteur d'ordres, résultats nets de coûts", "`reports/d06_strategie.md`"],
-              ["D07", "Application Streamlit (synthèse et six espaces, mode DEMO hors ligne)", "`README_D07.md`"],
+              ["D07", "Application Streamlit (synthèse et six espaces, mode DEMO hors ligne)", "`docs/livrables/D07_application.md`"],
               ["D08", "Paper trading de la stratégie gelée sur des séances nouvelles", "`reports/d08_paper_trading.md`"],
               ["D09", "Tests, environnement figé, vérification de la reproductibilité", "`reports/d09_reproductibilite.md`"]],
              ["Livrable", "Contenu", "Détail"]), "",
@@ -425,7 +425,7 @@ def write_report(k: dict, figure: Path, path: Path) -> Path:
          "SHA-256) et ne modifie jamais les résultats officiels : l'entraînement en direct (ARIMA, SARIMAX, Ridge) et les "
          "backtests exploratoires restent en mémoire. L'espace Paper Trading compare, séance par séance, le portefeuille "
          "fictif au buy-and-hold XLV, et la routine du soir s'y lance d'un clic. Les tableaux affichent unités et "
-         "explications des indicateurs. Le scénario de démonstration est dans `README_D10.md`.", "",
+         "explications des indicateurs. Le scénario de démonstration est dans `docs/livrables/D10_soutenance.md`.", "",
          "## 7. Paper trading (D08)", "",
          f"La stratégie principale a été gelée le {d08['gel']} (empreintes SHA-256 de la règle et des sélections). Les "
          f"séances officielles commencent le {d08['premiere_seance']} ; chaque soir, le moteur exécute l'ordre décidé la "

@@ -1,25 +1,25 @@
 # D03 — Références simples et modèles économétriques
 
 Binôme B05 · XLV (benchmark SPY). Le rapport complet est généré par le code :
-[`reports/d03_econometrie.md`](reports/d03_econometrie.md). Il contient l'identification, la sélection, les
+[`reports/d03_econometrie.md`](../../reports/d03_econometrie.md). Il contient l'identification, la sélection, les
 résultats du test, la stabilité et les diagnostics.
 
 ## Pièces du livrable
 
 | Pièce | Fichier |
 |---|---|
-| Paramètres gelés (cible, grilles, walk-forward, sous-périodes) | [`configs/models.yaml`](configs/models.yaml) |
-| Jeu de modélisation (cible r_t, variable externe r^SPY_{t-1}) | [`src/features.py`](src/features.py) |
-| Références : marche aléatoire, naïf, moyenne historique, moyenne mobile | [`src/models/baseline.py`](src/models/baseline.py) |
-| ARIMA, SARIMA, SARIMAX, walk-forward, diagnostics | [`src/models/arima.py`](src/models/arima.py) |
-| Métriques (MAE, RMSE, DA, R²_oos, Diebold-Mariano) | [`src/evaluation.py`](src/evaluation.py) |
-| Pipeline complet (identification → validation → gel → test) | [`src/econometrics.py`](src/econometrics.py) |
-| Rapport | [`reports/d03_econometrie.md`](reports/d03_econometrie.md) |
-| Sélection gelée avant le test | [`reports/d03_selection.json`](reports/d03_selection.json) |
-| Prévisions validation + test (entrée de D05/D06) | [`reports/d03_predictions.csv`](reports/d03_predictions.csv) |
+| Paramètres gelés (cible, grilles, walk-forward, sous-périodes) | [`configs/models.yaml`](../../configs/models.yaml) |
+| Jeu de modélisation (cible r_t, variable externe r^SPY_{t-1}) | [`src/features.py`](../../src/features.py) |
+| Références : marche aléatoire, naïf, moyenne historique, moyenne mobile | [`src/models/baseline.py`](../../src/models/baseline.py) |
+| ARIMA, SARIMA, SARIMAX, walk-forward, diagnostics | [`src/models/arima.py`](../../src/models/arima.py) |
+| Métriques (MAE, RMSE, DA, R²_oos, Diebold-Mariano) | [`src/evaluation.py`](../../src/evaluation.py) |
+| Pipeline complet (identification → validation → gel → test) | [`src/econometrics.py`](../../src/econometrics.py) |
+| Rapport | [`reports/d03_econometrie.md`](../../reports/d03_econometrie.md) |
+| Sélection gelée avant le test | [`reports/d03_selection.json`](../../reports/d03_selection.json) |
+| Prévisions validation + test (entrée de D05/D06) | [`reports/d03_predictions.csv`](../../reports/d03_predictions.csv) |
 | Tableaux | `reports/d03_order_grid.csv`, `d03_validation_metrics.csv`, `d03_test_metrics.csv`, `d03_test_subperiods.csv`, `d03_coefficients.csv`, `d03_diagnostics.csv`, `d03_robustesse_covid.csv` |
 | Figures | `reports/figures/d03_identification.png`, `d03_residus.png`, `d03_test_erreurs_cumulees.png`, `d03_stabilite.png` |
-| Tests | [`tests/test_models.py`](tests/test_models.py) |
+| Tests | [`tests/test_models.py`](../../tests/test_models.py) |
 
 ## Commandes pour reproduire et vérifier le livrable
 

@@ -1,7 +1,7 @@
 # D04 — Module de risque
 
 Binôme B05 · XLV (benchmark SPY). Le rapport complet est généré par le code :
-[`reports/d04_risque.md`](reports/d04_risque.md). Il contient le cadre et les unités, l'effet ARCH, les GARCH estimés,
+[`reports/d04_risque.md`](../../reports/d04_risque.md). Il contient le cadre et les unités, l'effet ARCH, les GARCH estimés,
 leurs diagnostics, la sélection, les backtests de la VaR et de l'ES, la stabilité et les conclusions.
 
 ## Pièces du livrable
@@ -10,17 +10,17 @@ Le cahier demande : ARCH-LM, GARCH(1,1), volatilité prévue, diagnostics, VaR/E
 
 | Pièce | Fichier |
 |---|---|
-| Paramètres gelés (snapshot, modèles, références, niveaux de VaR, walk-forward) | [`configs/risk.yaml`](configs/risk.yaml) |
-| Test ARCH-LM (rendements et résidus de l'ARIMA D03) | [`reports/d04_arch_tests.csv`](reports/d04_arch_tests.csv) |
-| GARCH(1,1)-N, GARCH(1,1)-t, GJR-GARCH(1,1)-t | [`src/models/garch.py`](src/models/garch.py) → [`reports/d04_garch_train.csv`](reports/d04_garch_train.csv), [`reports/d04_coefficients.csv`](reports/d04_coefficients.csv) |
-| Diagnostics des résidus standardisés | [`reports/d04_diagnostics.csv`](reports/d04_diagnostics.csv), [`reports/d04_tests_lr.csv`](reports/d04_tests_lr.csv) |
-| VaR, ES, références simples, backtests | [`src/risk.py`](src/risk.py) |
-| Pipeline complet (effet ARCH → estimation → validation → gel → test) | [`src/risk_management.py`](src/risk_management.py) |
-| Sélection gelée avant le test | [`reports/d04_selection.json`](reports/d04_selection.json) |
-| Volatilité prévue, VaR et ES datées (validation + test, entrée de D06/D07) | [`reports/d04_risk_forecasts.csv`](reports/d04_risk_forecasts.csv) |
+| Paramètres gelés (snapshot, modèles, références, niveaux de VaR, walk-forward) | [`configs/risk.yaml`](../../configs/risk.yaml) |
+| Test ARCH-LM (rendements et résidus de l'ARIMA D03) | [`reports/d04_arch_tests.csv`](../../reports/d04_arch_tests.csv) |
+| GARCH(1,1)-N, GARCH(1,1)-t, GJR-GARCH(1,1)-t | [`src/models/garch.py`](../../src/models/garch.py) → [`reports/d04_garch_train.csv`](../../reports/d04_garch_train.csv), [`reports/d04_coefficients.csv`](../../reports/d04_coefficients.csv) |
+| Diagnostics des résidus standardisés | [`reports/d04_diagnostics.csv`](../../reports/d04_diagnostics.csv), [`reports/d04_tests_lr.csv`](../../reports/d04_tests_lr.csv) |
+| VaR, ES, références simples, backtests | [`src/risk.py`](../../src/risk.py) |
+| Pipeline complet (effet ARCH → estimation → validation → gel → test) | [`src/risk_management.py`](../../src/risk_management.py) |
+| Sélection gelée avant le test | [`reports/d04_selection.json`](../../reports/d04_selection.json) |
+| Volatilité prévue, VaR et ES datées (validation + test, entrée de D06/D07) | [`reports/d04_risk_forecasts.csv`](../../reports/d04_risk_forecasts.csv) |
 | Tableaux de vérification | `reports/d04_test_volatilite.csv`, `d04_test_var.csv`, `d04_test_es.csv`, `d04_test_subperiodes.csv`, `d04_validation_*.csv` |
 | Figures | `reports/figures/d04_effet_arch.png`, `d04_garch_train.png`, `d04_volatilite_prevue.png`, `d04_var_backtest.png`, `d04_stabilite.png` |
-| Tests | [`tests/test_risk.py`](tests/test_risk.py) |
+| Tests | [`tests/test_risk.py`](../../tests/test_risk.py) |
 
 ## Commandes
 

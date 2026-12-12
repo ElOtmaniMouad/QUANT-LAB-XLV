@@ -1,7 +1,7 @@
 # D06 — Stratégie et backtest
 
 Binôme B05 · XLV (benchmark SPY). Le rapport complet est généré par le code :
-[`reports/d06_strategie.md`](reports/d06_strategie.md). Il contient le cadre, la règle écrite, le choix du seuil sur la
+[`reports/d06_strategie.md`](../../reports/d06_strategie.md). Il contient le cadre, la règle écrite, le choix du seuil sur la
 validation, les résultats nets du test, la sensibilité aux coûts, la significativité face au buy-and-hold, la stabilité
 par sous-période, le journal des transactions et les conclusions.
 
@@ -11,20 +11,20 @@ Le cahier demande : moteur d'ordres simulés, règles écrites, résultats nets,
 
 | Pièce | Fichier |
 |---|---|
-| Paramètres gelés (snapshot, coûts, calendrier, taux sans risque, règle, grille de seuils) | [`configs/strategy.yaml`](configs/strategy.yaml) |
-| Règles de décision écrites (prévision + risque + coûts + état du portefeuille) | [`src/strategy.py`](src/strategy.py) |
-| Moteur d'ordres simulés et statistiques nettes | [`src/backtest.py`](src/backtest.py) |
-| Pipeline complet (entrées → validation → gel → test → rapport) | [`src/strategy_pipeline.py`](src/strategy_pipeline.py) |
-| Seuils évalués et retenus sur la validation | [`reports/d06_validation_grille.csv`](reports/d06_validation_grille.csv) |
-| Sélection gelée avant le test | [`reports/d06_selection.json`](reports/d06_selection.json) |
+| Paramètres gelés (snapshot, coûts, calendrier, taux sans risque, règle, grille de seuils) | [`configs/strategy.yaml`](../../configs/strategy.yaml) |
+| Règles de décision écrites (prévision + risque + coûts + état du portefeuille) | [`src/strategy.py`](../../src/strategy.py) |
+| Moteur d'ordres simulés et statistiques nettes | [`src/backtest.py`](../../src/backtest.py) |
+| Pipeline complet (entrées → validation → gel → test → rapport) | [`src/strategy_pipeline.py`](../../src/strategy_pipeline.py) |
+| Seuils évalués et retenus sur la validation | [`reports/d06_validation_grille.csv`](../../reports/d06_validation_grille.csv) |
+| Sélection gelée avant le test | [`reports/d06_selection.json`](../../reports/d06_selection.json) |
 | Résultats nets du test, coûts doublés | `reports/d06_test_metrics.csv`, `reports/d06_test_metrics_couts_doubles.csv` |
-| Significativité face au buy-and-hold (bootstrap par blocs, Holm) | [`reports/d06_significativite.csv`](reports/d06_significativite.csv) |
-| Stabilité dans les sous-périodes T1–T4 (variante B05) | [`reports/d06_test_subperiods.csv`](reports/d06_test_subperiods.csv) |
-| Journal des transactions (toutes les stratégies) | [`reports/d06_journal_trades.csv`](reports/d06_journal_trades.csv) |
-| Décisions quotidiennes de la stratégie principale (signal, taille, raison) | [`reports/d06_decisions_principale.csv`](reports/d06_decisions_principale.csv) |
-| Courbes de capital | [`reports/d06_capital_test.csv`](reports/d06_capital_test.csv) |
+| Significativité face au buy-and-hold (bootstrap par blocs, Holm) | [`reports/d06_significativite.csv`](../../reports/d06_significativite.csv) |
+| Stabilité dans les sous-périodes T1–T4 (variante B05) | [`reports/d06_test_subperiods.csv`](../../reports/d06_test_subperiods.csv) |
+| Journal des transactions (toutes les stratégies) | [`reports/d06_journal_trades.csv`](../../reports/d06_journal_trades.csv) |
+| Décisions quotidiennes de la stratégie principale (signal, taille, raison) | [`reports/d06_decisions_principale.csv`](../../reports/d06_decisions_principale.csv) |
+| Courbes de capital | [`reports/d06_capital_test.csv`](../../reports/d06_capital_test.csv) |
 | Figures | `reports/figures/d06_capital_test.png`, `d06_drawdown_test.png`, `d06_couts.png`, `d06_sous_periodes.png` |
-| Tests | [`tests/test_backtest.py`](tests/test_backtest.py) |
+| Tests | [`tests/test_backtest.py`](../../tests/test_backtest.py) |
 
 ## Commandes
 
