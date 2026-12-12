@@ -2,7 +2,7 @@
 
 Binôme B05 · XLV (benchmark SPY). D09 vérifie qu'un tiers peut reconstruire l'environnement, relancer toute la chaîne
 D02 → D08 sans réseau et retrouver les résultats livrés. Le rapport est généré par le code :
-[`reports/d09_reproductibilite.md`](reports/d09_reproductibilite.md).
+[`reports/d09_reproductibilite.md`](../../reports/d09_reproductibilite.md).
 
 ## Reproduire le projet depuis zéro
 
@@ -38,14 +38,14 @@ du paper trading utilisent le réseau.
 
 | Pièce | Fichier |
 |---|---|
-| Environnement exact (80 paquets, Python 3.9.6) | [`requirements-lock.txt`](requirements-lock.txt) |
-| Dépendances directes (bornes minimales) | [`requirements.txt`](requirements.txt) |
-| Vérification de la reproductibilité (intégrité + ré-exécution complète) | [`src/reproducibility.py`](src/reproducibility.py) |
-| Tests de D09 (snapshot unique, sélections idempotentes, comparateur, environnement) | [`tests/test_reproducibility.py`](tests/test_reproducibility.py) |
-| Rapport généré | [`reports/d09_reproductibilite.md`](reports/d09_reproductibilite.md) |
-| Comparaison fichier par fichier | [`reports/d09_verification.csv`](reports/d09_verification.csv) |
-| Contrôles d'intégrité | [`reports/d09_integrite.csv`](reports/d09_integrite.csv) |
-| Environnement de l'exécution (Python, système, commit, versions) | [`reports/d09_environnement.json`](reports/d09_environnement.json) |
+| Environnement exact (80 paquets, Python 3.9.6) | [`requirements-lock.txt`](../../requirements-lock.txt) |
+| Dépendances directes (bornes minimales) | [`requirements.txt`](../../requirements.txt) |
+| Vérification de la reproductibilité (intégrité + ré-exécution complète) | [`src/reproducibility.py`](../../src/reproducibility.py) |
+| Tests de D09 (snapshot unique, sélections idempotentes, comparateur, environnement) | [`tests/test_reproducibility.py`](../../tests/test_reproducibility.py) |
+| Rapport généré | [`reports/d09_reproductibilite.md`](../../reports/d09_reproductibilite.md) |
+| Comparaison fichier par fichier | [`reports/d09_verification.csv`](../../reports/d09_verification.csv) |
+| Contrôles d'intégrité | [`reports/d09_integrite.csv`](../../reports/d09_integrite.csv) |
+| Environnement de l'exécution (Python, système, commit, versions) | [`reports/d09_environnement.json`](../../reports/d09_environnement.json) |
 
 ## Ce que vérifie `python -m src.reproducibility`
 

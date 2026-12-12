@@ -2,7 +2,7 @@
 
 Binôme B05 · XLV (benchmark SPY). Simulation de la stratégie gelée en D06 sur de **nouvelles séances réelles**,
 avec de l'argent fictif : aucun courtier, aucune clé d'API, aucun versement. Le rapport est généré par le code :
-[`reports/d08_paper_trading.md`](reports/d08_paper_trading.md).
+[`reports/d08_paper_trading.md`](../../reports/d08_paper_trading.md).
 
 ## Routine quotidienne (au moins 5 séances)
 
@@ -24,15 +24,15 @@ a été jouée : l'objectif est atteint (5 séances, aucun ordre, la règle rest
 
 | Pièce | Fichier |
 |---|---|
-| Paramètres (snapshot, séances officielles, prix bruts, dividendes, ré-estimation) | [`configs/paper.yaml`](configs/paper.yaml) |
-| Moteur de paper trading | [`src/paper.py`](src/paper.py) |
-| Journal officiel (une ligne par séance : signal daté, ordre fictif, quantité, prix, frais, dividendes, état, raison) | [`reports/d08_paper_journal.csv`](reports/d08_paper_journal.csv) |
-| Prochain ordre, décidé à la dernière clôture | [`reports/d08_prochain_ordre.json`](reports/d08_prochain_ordre.json) |
-| État du portefeuille et empreintes de la stratégie gelée | [`reports/d08_etat_portefeuille.json`](reports/d08_etat_portefeuille.json) |
-| Rejeu des séances antérieures au gel (non comptées) | [`reports/d08_rejeu_journal.csv`](reports/d08_rejeu_journal.csv) |
+| Paramètres (snapshot, séances officielles, prix bruts, dividendes, ré-estimation) | [`configs/paper.yaml`](../../configs/paper.yaml) |
+| Moteur de paper trading | [`src/paper.py`](../../src/paper.py) |
+| Journal officiel (une ligne par séance : signal daté, ordre fictif, quantité, prix, frais, dividendes, état, raison) | [`reports/d08_paper_journal.csv`](../../reports/d08_paper_journal.csv) |
+| Prochain ordre, décidé à la dernière clôture | [`reports/d08_prochain_ordre.json`](../../reports/d08_prochain_ordre.json) |
+| État du portefeuille et empreintes de la stratégie gelée | [`reports/d08_etat_portefeuille.json`](../../reports/d08_etat_portefeuille.json) |
+| Rejeu des séances antérieures au gel (non comptées) | [`reports/d08_rejeu_journal.csv`](../../reports/d08_rejeu_journal.csv) |
 | Rapport et figure | `reports/d08_paper_trading.md`, `reports/figures/d08_paper_capital.png` |
 | Snapshot utilisé | `data/snapshots/XLV_SPY_1d_20261201.csv` (+ manifeste) |
-| Tests | [`tests/test_paper.py`](tests/test_paper.py) |
+| Tests | [`tests/test_paper.py`](../../tests/test_paper.py) |
 
 ```bash
 python -m pytest tests/test_paper.py   # résultat attendu : 13 passed, ~5 s

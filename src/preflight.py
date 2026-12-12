@@ -6,7 +6,7 @@ Usage :
     python -m src.preflight --rapide    # sans la suite de tests (~5 s)
     python -m src.preflight --complet   # + python -m src.reproducibility (~4 min)
 
-Chaque contrôle reprend un point de la liste de README_D10.md et répond OK, AVERTISSEMENT ou ÉCHEC, avec la raison
+Chaque contrôle reprend un point de la liste de docs/livrables/D10_soutenance.md et répond OK, AVERTISSEMENT ou ÉCHEC, avec la raison
 et la commande qui corrige. Le script ne modifie rien : il lit le dépôt, lance les tests et l'application en mode
 DEMO (hors ligne) dans le même processus de test que pytest.
 
@@ -228,7 +228,7 @@ def run(quick: bool = False, full: bool = False,
 
 
 def main(argv: Optional[list[str]] = None) -> int:
-    ap = argparse.ArgumentParser(description="Vérification d'avant soutenance (liste de contrôle de README_D10.md)")
+    ap = argparse.ArgumentParser(description="Vérification d'avant soutenance (liste de contrôle de docs/livrables/D10_soutenance.md)")
     ap.add_argument("--rapide", action="store_true", help="sans la suite de tests")
     ap.add_argument("--complet", action="store_true", help="avec la reproductibilité complète (~4 min)")
     args = ap.parse_args(argv)

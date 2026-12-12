@@ -9,13 +9,13 @@ Réponse courte : **pas pour prévoir le rendement, oui pour gérer le risque.**
 
 | Pièce | Fichier |
 |---|---|
-| Rapport final (généré à partir des résultats gelés) | [`reports/d10_rapport_final.md`](reports/d10_rapport_final.md) |
+| Rapport final (généré à partir des résultats gelés) | [`reports/d10_rapport_final.md`](../../reports/d10_rapport_final.md) |
 | Figure de synthèse (stabilité de la prévision, stratégies) | `reports/figures/d10_synthese.png` |
-| Chiffres clés, source unique du rapport et de la présentation | [`reports/d10_chiffres_cles.json`](reports/d10_chiffres_cles.json) |
-| Générateur du rapport | [`src/final_report.py`](src/final_report.py) |
+| Chiffres clés, source unique du rapport et de la présentation | [`reports/d10_chiffres_cles.json`](../../reports/d10_chiffres_cles.json) |
+| Générateur du rapport | [`src/final_report.py`](../../src/final_report.py) |
 | Présentation de soutenance (15 diapositives, notes de l'orateur) | `soutenance/QUANT-LAB-XLV_soutenance_D10.pptx` |
-| Générateur de la présentation | [`soutenance/build_deck.js`](soutenance/build_deck.js) |
-| Tests (chiffres identiques aux résultats gelés, sections, présentation) | [`tests/test_final_report.py`](tests/test_final_report.py) |
+| Générateur de la présentation | [`soutenance/build_deck.js`](../../soutenance/build_deck.js) |
+| Tests (chiffres identiques aux résultats gelés, sections, présentation) | [`tests/test_final_report.py`](../../tests/test_final_report.py) |
 
 Le rapport et la présentation ne contiennent **aucun chiffre recopié à la main** : `src/final_report.py` lit les fichiers
 gelés de `reports/` (D02 à D09) et écrit `reports/d10_chiffres_cles.json`, que lit `soutenance/build_deck.js`. Un test

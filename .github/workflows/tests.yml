@@ -1,0 +1,34 @@
+# Lance les tests du projet à chaque push et pull request vers main.
+# macOS arm64 et Python 3.9 : le même environnement que celui qui a produit reports/ (voir requirements-lock.txt).
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.9"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+
+      - name: Installer l'environnement figé
+        run: python -m pip install -r requirements-lock.txt
+
+      - name: Configurer Git (tests de la vérification d'avant soutenance)
+        run: |
+          git config --global user.name "CI"
+          git config --global user.email "ci@example.invalid"
+
+      - name: Tests (sans réseau)
+        run: python -m pytest -q

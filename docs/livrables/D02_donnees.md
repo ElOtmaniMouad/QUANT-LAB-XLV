@@ -1,19 +1,19 @@
 # D02 — Données et audit
 
 Binôme B05 · XLV (benchmark SPY). La documentation complète du livrable — provenance, dictionnaire,
-conventions d'ajustement, périodes figées, contrôles et résultats — est dans [`data/README.md`](data/README.md).
+conventions d'ajustement, périodes figées, contrôles et résultats — est dans [`data/README.md`](../../data/README.md).
 
 ## Pièces du livrable
 
 | Pièce demandée | Fichier |
 |---|---|
-| Script de collecte / mode import | [`src/data.py`](src/data.py) |
-| Snapshot daté | [`data/snapshots/XLV_SPY_1d_20261116.csv`](data/snapshots/XLV_SPY_1d_20261116.csv) + manifeste [`.json`](data/snapshots/XLV_SPY_1d_20261116.json) |
-| Dictionnaire | [`data/README.md`](data/README.md), section 3 |
-| Contrôles qualité | [`src/quality.py`](src/quality.py) → [`reports/d02_data_audit.md`](reports/d02_data_audit.md), [`reports/d02_quality_checks.csv`](reports/d02_quality_checks.csv) |
-| Graphique de cohérence | [`reports/figures/d02_coherence.png`](reports/figures/d02_coherence.png) |
-| Paramètres gelés | [`configs/data.yaml`](configs/data.yaml) |
-| Tests | [`tests/test_data.py`](tests/test_data.py) |
+| Script de collecte / mode import | [`src/data.py`](../../src/data.py) |
+| Snapshot daté | [`data/snapshots/XLV_SPY_1d_20261116.csv`](../../data/snapshots/XLV_SPY_1d_20261116.csv) + manifeste [`.json`](../../data/snapshots/XLV_SPY_1d_20261116.json) |
+| Dictionnaire | [`data/README.md`](../../data/README.md), section 3 |
+| Contrôles qualité | [`src/quality.py`](../../src/quality.py) → [`reports/d02_data_audit.md`](../../reports/d02_data_audit.md), [`reports/d02_quality_checks.csv`](../../reports/d02_quality_checks.csv) |
+| Graphique de cohérence | [`reports/figures/d02_coherence.png`](../../reports/figures/d02_coherence.png) |
+| Paramètres gelés | [`configs/data.yaml`](../../configs/data.yaml) |
+| Tests | [`tests/test_data.py`](../../tests/test_data.py) |
 
 ## Installation
 

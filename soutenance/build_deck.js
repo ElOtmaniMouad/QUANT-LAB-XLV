@@ -472,7 +472,7 @@ const axis = {
   s.addNotes("Basculer sur l'application. Parcours : 0) Synthèse, la réponse et les chiffres clés en un écran ; 1) Market Data, provenance et SHA-256 vérifié ; 2) Model Laboratory, " +
     "ratio face à la marche aléatoire, puis entraîner un ARIMA(3,0,2) en direct ; 3) Risk Management, VaR 99 % et ses " +
     "dépassements ; 4) Trading Strategy, dernier signal et motif ; 5) Backtesting, capital contre buy-and-hold ; " +
-    "6) Paper Trading, courbe face au buy-and-hold et prochain ordre. Scénario détaillé dans README_D10.md.");
+    "6) Paper Trading, courbe face au buy-and-hold et prochain ordre. Scénario détaillé dans docs/livrables/D10_soutenance.md.");
 }
 
 // ================================================================================================
