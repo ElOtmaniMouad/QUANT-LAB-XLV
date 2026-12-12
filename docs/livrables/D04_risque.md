@@ -32,7 +32,7 @@ pip install -r requirements.txt     # D04 ajoute la bibliothèque arch
 ```
 
 ```bash
-python -m pytest                    # résultat attendu : 91 passed (46 D02 + 22 D03 + 23 D04), ~4 s
+python -m pytest tests/test_risk.py     # résultat attendu : 23 passed, ~2 s
 ```
 
 ```bash
