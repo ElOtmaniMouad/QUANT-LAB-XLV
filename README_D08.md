@@ -17,8 +17,8 @@ python -m src.paper            # exécute l'ordre de la veille, journalise la s�
 ```
 
 Le cahier demande au moins cinq séances documentées **après le gel de la stratégie** (`reports/d06_selection.json`,
-gelé le 01/12/2026). La première séance officielle est le **mercredi 2 décembre 2026** : cinq séances seront atteintes
-le **mardi 8 décembre** si la routine est lancée chaque soir. Une absence d'ordre n'est pas un échec si la règle l'impose.
+gelé le 01/12/2026). La première séance officielle est le **mercredi 2 décembre 2026** ; la cinquième, le **mardi 8 décembre**,
+a été jouée : l'objectif est atteint (5 séances, aucun ordre, la règle reste en liquidités). Une absence d'ordre n'est pas un échec si la règle l'impose.
 
 ## Pièces du livrable
 
