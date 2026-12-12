@@ -19,7 +19,7 @@ pip install -r requirements-lock.txt     # versions exactes ; requirements.txt g
 ```
 
 ```bash
-python -m pytest                          # résultat attendu : 215 passed, ~20 s
+python -m pytest                          # résultat attendu : 240 passed, ~25 s
 ```
 
 ```bash

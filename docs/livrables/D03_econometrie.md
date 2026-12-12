@@ -66,7 +66,7 @@ pip install -r requirements.txt
 ### 3. Vérifier que tout fonctionne
 
 ```bash
-python -m pytest                   # résultat attendu : 68 passed (46 D02 + 22 D03), ~3 s
+python -m pytest tests/test_models.py   # résultat attendu : 22 passed, ~2 s
 ```
 
 ### 4. Relancer l'analyse D03
