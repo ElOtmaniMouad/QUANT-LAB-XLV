@@ -75,11 +75,11 @@ Lancer `streamlit run app.py` avant la soutenance ; garder la barre latérale su
 
 | # | Espace | Action | Ce qu'il faut dire |
 |---|---|---|---|
-| 0 | Synthèse (page d'accueil) | Lire la question puis les cinq blocs, de haut en bas | La réponse en un écran : aucun modèle significatif (0/8), VaR fiable (3 dépassements), stratégie moins risquée mais moins rentable que le buy-and-hold. |
+| 0 | Synthèse (page d'accueil) | Lire la question, la réponse, puis les cinq blocs, de haut en bas | La réponse en un écran : aucun modèle significatif (0/8), VaR fiable (3 dépassements), stratégie moins risquée mais moins rentable que le buy-and-hold. |
 | 1 | 01 — Market Data | Montrer « Provenance » puis « Qualité des données (D02) » | Snapshot figé, empreinte SHA-256 vérifiée, 36 contrôles, aucun échec. |
-| 2 | 02 — Model Laboratory | Onglet « Comparaison des modèles gelés », échantillon **test** | Tous les ratios sont autour de 1 : personne ne bat la marche aléatoire. |
+| 2 | 02 — Model Laboratory | Onglet « Comparaison des modèles gelés », échantillon **test**, puis « Stabilité par sous-période » | Tous les ratios sont autour de 1 : aucun écart significatif, et aucun modèle ne bat la marche aléatoire dans les quatre sous-périodes. |
 | 3 | 02 — Model Laboratory | Onglet « Entraîner un modèle en direct », ARIMA / SARIMAX, « Entraîner et évaluer » | Le modèle est ré-estimé sur le train et évalué sur la validation, sans toucher aux résultats officiels. |
-| 4 | 03 — Risk Management | Échantillon test, « Backtests de la VaR sur le test » | GARCH(1,1)-t : 3 dépassements à 99 % pour 4,6 attendus. |
+| 4 | 03 — Risk Management | Échantillon test, niveau 99, « Backtests de la VaR 99 % sur le test » (ligne bleue) | GARCH(1,1)-t : 3 dépassements à 99 % pour 4,6 attendus. |
 | 5 | 04 — Trading Strategy | « Dernier signal daté » | La règle, le poids cible et le motif ; rester en liquidités est une décision. |
 | 6 | 05 — Backtesting | « Résultats gelés (D06) », courbe de capital et « Journal des opérations » | Après coûts, le buy-and-hold reste devant ; la stratégie gelée a le plus petit drawdown. |
 | 7 | 06 — Paper Trading | « État du portefeuille » et sa courbe, « Prochain ordre », journal | Stratégie gelée par empreinte, journal en ajout seul, séances postérieures au gel ; la courbe compare au buy-and-hold sur les mêmes séances. |

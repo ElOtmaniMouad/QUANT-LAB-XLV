@@ -140,6 +140,14 @@ def model_metrics(split: str = "test") -> pd.DataFrame:
     return report_csv(f"d05_{split}_metrics.csv").set_index("modele")
 
 
+def stability() -> pd.DataFrame:
+    """Ratio RMSE / marche aléatoire par sous-période du test (variante B05), une ligne par modèle, sans la référence."""
+    rows = {m["modele"]: {**m["sous_periodes"], "test_complet": m["ratio_rw"],
+                          "periodes_gagnees": f"{m['victoires_sous_periodes']}/{len(m['sous_periodes'])}"}
+            for m in report_json("d10_chiffres_cles.json")["prevision"]["modeles"] if m["modele"] != "zero"}
+    return pd.DataFrame.from_dict(rows, orient="index").rename_axis("modele")
+
+
 def live_split(df: pd.DataFrame):
     """Jeu de modélisation (cible r_t, variable SPY retardée) partagé par les entraînements en direct."""
     from src.features import build_dataset, modelling_sample

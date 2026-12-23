@@ -89,6 +89,10 @@ COLUMNS: dict[str, tuple] = {
     "p_Holm": ("p Holm", "%.3f", "p-value corrigée des comparaisons multiples (méthode de Holm)."),
     "RMSE_val_%": ("RMSE validation", PCT4), "secondes": ("Temps (s)", "%.2f"), "secondes_test": ("Temps sur le test (s)", "%.2f"),
     "refits": ("Ré-estimations", "%d"), "ms_par_refit": ("ms par ré-estimation", "%.1f"), "parametres": ("Paramètres", "%d"),
+    **{f"T{i}": (f"T{i}", "%.4f", f"Ratio vs marche aléatoire : {lib}.") for i, lib in
+       enumerate(["1er semestre 2025", "2e semestre 2025", "1er semestre 2026", "juillet à octobre 2026"], start=1)},
+    "test_complet": ("Test complet", "%.4f", "Ratio vs marche aléatoire sur les 459 séances de test."),
+    "periodes_gagnees": ("Périodes gagnées", None, "Sous-périodes où le ratio est inférieur à 1."),
     # Risque (D04)
     "niveau": ("Niveau", FRAC), "exceptions": ("Dépassements", "%d"), "attendues": ("Attendus", "%.1f"),
     "taux_%": ("Taux de dépassement", PCT2), "Kupiec_p": ("p Kupiec", "%.3f", "H0 : le nombre de dépassements est celui attendu."),
@@ -132,6 +136,7 @@ COLUMNS: dict[str, tuple] = {
 }
 
 
+MIEUX, MOINS_BIEN = "background-color: #cfe6ea; color: #1b2a33", "background-color: #fbe0cc; color: #1b2a33"
 HELP_SHARPE, HELP_DD = COLUMNS["sharpe"][2], COLUMNS["drawdown_max_%"][2]
 
 
@@ -144,15 +149,18 @@ def _column(name: str):
     return st.column_config.NumberColumn(label, format="%.2f %%" if fmt == FRAC else fmt, help=helptext)
 
 
-def _table(df: pd.DataFrame, **kw) -> None:
-    """``st.dataframe`` avec libellés français, unités et info-bulles ; les colonnes inconnues restent telles quelles."""
+def _table(df: pd.DataFrame, style=None, **kw) -> None:
+    """``st.dataframe`` avec libellés français, unités et info-bulles ; les colonnes inconnues restent telles quelles.
+
+    ``style`` : fonction qui reçoit un ``Styler`` et le renvoie avec ses couleurs.
+    """
     cfg = {c: _column(c) for c in df.columns if c in COLUMNS}
     frac = [c for c in df.columns if c in COLUMNS and COLUMNS[c][1:2] == (FRAC,)]
     if frac:
         df = df.assign(**{c: 100 * pd.to_numeric(df[c], errors="coerce") for c in frac})
     if df.index.name in COLUMNS:
         cfg["_index"] = st.column_config.Column(COLUMNS[df.index.name][0])
-    st.dataframe(df, column_config=cfg, width="stretch", **kw)
+    st.dataframe(style(df.style) if style else df, column_config=cfg, width="stretch", **kw)
 
 
 def _download(df: pd.DataFrame, name: str, label: str = "Exporter en CSV") -> None:
@@ -185,6 +193,9 @@ def synthese(info: L.SnapshotInfo) -> None:
     strat = {r["strategie"]: r for r in d06["strategies"]}
     main, bh = strat[d06["principale"]], strat["Buy-and-hold"]
     var99 = next(v for v in d04["var"] if v["modele"] == d04["modele_retenu"] and v["niveau"] == 0.99)
+
+    if n_sig == 0:                                              # la réponse n'est affichée que si les résultats la soutiennent
+        st.info("**Réponse** : non pour prévoir le rendement ; une aide modeste pour gérer le risque.")
 
     c1, c2 = st.columns(2)
     with c1, st.container(border=True):
@@ -322,6 +333,19 @@ def market_data(info: L.SnapshotInfo, demo: bool) -> None:
 # --------------------------------------------------------------------------- #
 # 02 — Model Laboratory
 # --------------------------------------------------------------------------- #
+def _stability() -> None:
+    """Variante B05 : ratio de chaque modèle dans les quatre sous-périodes du test (chiffres gelés de D10)."""
+    st.subheader("Stabilité par sous-période (variante B05)")
+    tab = L.stability()
+    periods = [c for c in tab.columns if c != "periodes_gagnees"]
+    _table(tab.rename(index=MODEL_LABELS),
+           style=lambda s: s.map(lambda v: MIEUX if v < 1 else MOINS_BIEN, subset=periods))
+    n = len(tab)
+    always = int((tab[[c for c in periods if c != "test_complet"]] < 1).all(axis=1).sum())
+    st.caption("Ratio RMSE / marche aléatoire. Bleu : mieux que la marche aléatoire (< 1) ; orange : moins bien.")
+    st.markdown(f"**{always} modèle(s) sur {n}** battent la marche aléatoire dans les quatre sous-périodes.")
+
+
 def model_lab(info: L.SnapshotInfo) -> None:
     st.header("02 — Model Laboratory")
     st.caption("Références simples, économétrie (D03), machine learning et deep learning (D05) : même cible (rendement log de la "
@@ -339,6 +363,8 @@ def model_lab(info: L.SnapshotInfo) -> None:
             _table(met[cols])
             st.caption("DA = part des séances où le signe est bien prévu ; DM_p = test de Diebold-Mariano contre la marche "
                        "aléatoire ; p_Holm = p-value corrigée des comparaisons multiples.")
+        if split == "test":
+            _stability()
         p = preds()
         p = p[p["split"] == split]
         avail = [c for c in MODEL_LABELS if c in p.columns and c != "zero"]
@@ -404,8 +430,13 @@ def risk_management() -> None:
     lvl = c2.radio("Niveau", ["95", "99"], index=1, horizontal=True)
     st.plotly_chart(C.var_backtest(rs, m, lvl, RISK_MODELS[m]))
     if split == "test":
-        st.subheader("Backtests de la VaR sur le test")
-        _table(csv("d04_test_var.csv"), hide_index=True)
+        st.subheader(f"Backtests de la VaR {lvl} % sur le test")
+        bt = csv("d04_test_var.csv")
+        bt = bt[(bt["niveau"] * 100).round() == int(lvl)].reset_index(drop=True)
+        kept = L.report_json("d10_chiffres_cles.json")["d04"]["modele_retenu"]
+        _table(bt, hide_index=True,
+               style=lambda s: s.apply(lambda row: [MIEUX if row["modele"] == kept else ""] * len(row), axis=1))
+        st.caption(f"Ligne bleue : modèle retenu sur la validation ({kept}). Le niveau se choisit au-dessus du graphique.")
         st.caption("Kupiec : nombre de dépassements ; indépendance : dépassements non groupés ; zones de Bâle à 99 %.")
     st.subheader("Paramètres estimés sur le train")
     _table(csv("d04_garch_train.csv")[["modele", "omega", "alpha", "gamma", "beta", "nu", "persistance",
