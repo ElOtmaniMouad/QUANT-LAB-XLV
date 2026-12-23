@@ -178,3 +178,36 @@ def test_paper_curves_start_at_capital_and_cover_journal():
     assert curves.iloc[0].tolist() == [100_000, 100_000]
     assert curves.index[0] == pd.Timestamp(j["decide_le"].iloc[0])
     assert len(curves) == len(j) + 1 and curves.notna().all().all()
+
+
+# --------------------------------------------------------------------------- #
+# Ajouts pour la démonstration : réponse, stabilité, VaR au niveau choisi
+# --------------------------------------------------------------------------- #
+def test_stability_matches_frozen_subperiods():
+    """Le tableau de stabilité reprend exactement les sous-périodes gelées de D05."""
+    tab = L.stability()
+    assert list(tab.columns) == ["T1", "T2", "T3", "T4", "test_complet", "periodes_gagnees"]
+    frozen = L.report_csv("d05_test_subperiods.csv").pivot(index="modele", columns="periode", values="ratio_RMSE_zero")
+    for m in tab.index:
+        np.testing.assert_allclose(tab.loc[m, ["T1", "T2", "T3", "T4"]].astype(float), frozen.loc[m, ["T1", "T2", "T3", "T4"]], atol=1e-6)
+        assert tab.loc[m, "periodes_gagnees"] == f"{int((frozen.loc[m, ['T1', 'T2', 'T3', 'T4']] < 1).sum())}/4"
+
+
+def test_summary_shows_the_answer():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(L.ROOT / "app.py"), default_timeout=120).run()
+    assert any("non pour prévoir le rendement" in i.value for i in at.info)
+
+
+def test_var_table_follows_selected_level():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(L.ROOT / "app.py"), default_timeout=120).run()
+    at.switch_page("views/03_risk.py").run()
+
+    def table():
+        return next(d.value for d in at.dataframe if "exceptions" in d.value.columns).set_index("modele")
+
+    assert table()["niveau"].unique().tolist() == [99.0] and table().loc["GARCH(1,1)-t", "exceptions"] == 3
+    next(r for r in at.radio if r.label == "Niveau").set_value("95").run()
+    assert not at.exception, [e.message for e in at.exception]
+    assert table()["niveau"].unique().tolist() == [95.0] and table().loc["GARCH(1,1)-t", "exceptions"] == 21

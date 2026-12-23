@@ -18,7 +18,7 @@ streamlit run app.py
 L'application s'ouvre sur http://localhost:8501. Pour vérifier qu'elle fonctionne sans navigateur :
 
 ```bash
-python -m pytest tests/test_app.py   # résultat attendu : 22 passed, ~4 s
+python -m pytest tests/test_app.py   # résultat attendu : 25 passed, ~4 s
 ```
 
 ## Pièces du livrable
@@ -37,10 +37,10 @@ python -m pytest tests/test_app.py   # résultat attendu : 22 passed, ~4 s
 
 | Espace | Ce qu'on peut faire |
 |---|---|
-| **Synthèse** (page d'accueil) | Question de recherche et chiffres clés de D02 à D09 (lus dans `reports/d10_chiffres_cles.json`, paper trading lu en direct dans le journal D08), avec un lien vers l'espace qui détaille chaque bloc. |
+| **Synthèse** (page d'accueil) | Question de recherche, réponse et chiffres clés de D02 à D09 (lus dans `reports/d10_chiffres_cles.json`, paper trading lu en direct dans le journal D08), avec un lien vers l'espace qui détaille chaque bloc. |
 | **01 — Market Data** | Choisir XLV et/ou SPY et une période ; prix, volume, rendements, performance cumulée ; périodes train/validation/test/paper ; provenance du snapshot (source, date, SHA-256 vérifié) ; 36 contrôles qualité de D02 ; **mise à jour contrôlée** : téléchargement d'un nouveau snapshot daté, seulement hors mode DEMO et après confirmation. |
-| **02 — Model Laboratory** | Comparer les références, ARIMA/SARIMAX (D03), Ridge, forêt, boosting et MLP (D05) sur la validation ou le test ; prévisions datées, gain cumulé d'erreur, résidus ; grille d'hyperparamètres et parcimonie. **Entraîner en direct** un ARIMA(p,0,q), un SARIMAX ou un Ridge sur le train et l'évaluer sur la validation. |
-| **03 — Risk Management** | Volatilité conditionnelle (3 GARCH et 3 références), VaR et ES à 95/99 % avec les dépassements, backtests de la VaR, paramètres estimés, contrainte d'exposition (VaR99 ≤ 2 % du capital), calculateur de VaR/ES en USD. |
+| **02 — Model Laboratory** | Comparer les références, ARIMA/SARIMAX (D03), Ridge, forêt, boosting et MLP (D05) sur la validation ou le test ; stabilité par sous-période T1 à T4 (variante B05) ; prévisions datées, gain cumulé d'erreur, résidus ; grille d'hyperparamètres et parcimonie. **Entraîner en direct** un ARIMA(p,0,q), un SARIMAX ou un Ridge sur le train et l'évaluer sur la validation. |
+| **03 — Risk Management** | Volatilité conditionnelle (3 GARCH et 3 références), VaR et ES à 95/99 % avec les dépassements, backtests de la VaR au niveau choisi, paramètres estimés, contrainte d'exposition (VaR99 ≤ 2 % du capital), calculateur de VaR/ES en USD. |
 | **04 — Trading Strategy** | Règle écrite de D06 ; choix du modèle et du seuil θ (par défaut : la stratégie gelée) ; dernier signal daté avec décision, poids cible, **quantité cible** et **motif** ; historique des signaux exportable. Rester en liquidités est toujours possible. |
 | **05 — Backtesting** | Résultats gelés de D06 : courbes de capital, drawdown, statistiques nettes, coûts doublés, significativité face au buy-and-hold, **journal des opérations** exportable. Onglet d'exploration : rejouer une variante (modèle, θ, filtre de risque, coûts, bande) face au buy-and-hold. |
 | **06 — Paper Trading** | État du portefeuille fictif, progression vers les 5 séances, courbe interactive face au buy-and-hold XLV sur les mêmes séances, prochain ordre, routine du soir, journal exportable (`reports/d08_paper_journal.csv`). |
