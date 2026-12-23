@@ -28,7 +28,7 @@ pip install -r requirements.txt
 ```bash
 python -m src.data show      # mode DEMO : recharge le snapshot gelé et vérifie son SHA-256 (sans réseau)
 python -m src.quality        # relance les 36 contrôles, régénère le rapport et le graphique
-python -m pytest             # 46 tests, sans réseau
+python -m pytest tests/test_data.py   # résultat attendu : 46 passed, sans réseau
 python -m src.data collect   # (réseau) télécharge à nouveau et gèle un NOUVEAU snapshot daté du jour
 ```
 
