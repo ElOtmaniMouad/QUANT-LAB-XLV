@@ -13,13 +13,17 @@ Réponse courte : **pas pour prévoir le rendement, oui pour gérer le risque.**
 | Figure de synthèse (stabilité de la prévision, stratégies) | `reports/figures/d10_synthese.png` |
 | Chiffres clés, source unique du rapport et de la présentation | [`reports/d10_chiffres_cles.json`](../../reports/d10_chiffres_cles.json) |
 | Générateur du rapport | [`src/final_report.py`](../../src/final_report.py) |
-| Présentation de soutenance (15 diapositives, notes de l'orateur) | `soutenance/QUANT-LAB-XLV_soutenance_D10.pptx` |
+| **Présentation finale de soutenance** (mise en page Canva, 15 diapositives, notes de l'orateur) | `soutenance/QUANT-LAB-XLV_soutenance_canva.pptx` |
+| Présentation générée à partir des chiffres clés (15 diapositives) | `soutenance/QUANT-LAB-XLV_soutenance_D10.pptx` |
 | Générateur de la présentation | [`soutenance/build_deck.js`](../../soutenance/build_deck.js) |
 | Tests (chiffres identiques aux résultats gelés, sections, présentation) | [`tests/test_final_report.py`](../../tests/test_final_report.py) |
 
-Le rapport et la présentation ne contiennent **aucun chiffre recopié à la main** : `src/final_report.py` lit les fichiers
+Le rapport et la présentation générée ne contiennent **aucun chiffre recopié à la main** : `src/final_report.py` lit les fichiers
 gelés de `reports/` (D02 à D09) et écrit `reports/d10_chiffres_cles.json`, que lit `soutenance/build_deck.js`. Un test
 vérifie que chaque chiffre lu par la présentation existe dans ce fichier.
+
+La présentation finale (Canva), elle, **n'est ni régénérée ni contrôlée automatiquement** par `src.preflight` : ses chiffres
+ont été comparés au rapport final le 23 décembre 2026. Si les résultats changent, la mettre à jour à la main.
 
 ## Régénérer le rapport et la présentation
 
