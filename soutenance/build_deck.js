@@ -428,7 +428,7 @@ const axis = {
     text(s, d, { x: x + 0.18, y: y + 0.8, w: 2.55, h: 0.4, fontSize: 11, color: P.slate });
   });
   text(s, [{ text: "Démonstration : ", options: { bold: true, color: P.orange } },
-    { text: "streamlit run app.py, mode DEMO hors ligne, environ 5 minutes. Ouverture sur la page Synthèse ; les résultats officiels ne sont jamais modifiés.", options: {} }],
+    { text: "streamlit run app.py, mode DEMO hors ligne, environ 3 min 30. Ouverture sur la page Synthèse ; les résultats officiels ne sont jamais modifiés.", options: {} }],
   { x: 0.5, y: 4.4, w: 9.0, h: 0.55, fontSize: 14, valign: "middle" });
 }
 
