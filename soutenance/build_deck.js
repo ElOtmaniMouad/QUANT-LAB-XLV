@@ -147,10 +147,6 @@ const axis = {
     "Module Trading Intelligent · Faculté des Sciences de Rabat · 2026–2027", { placeholder: "body" });
   dot(s, 0.6, 0.55, 0.55, "B05", P.orange, P.white, 12);
   text(s, "QUANT LAB · XLV — secteur santé américain", { x: 1.3, y: 0.6, w: 6, h: 0.45, fontSize: 16, color: P.soft, valign: "middle" });
-  s.addNotes("Présentation du binôme et du sujet. XLV est l'ETF du secteur santé américain, un secteur réputé défensif. " +
-    "Question de la variante B05 : des modèles plus complexes (économétrie, machine learning, deep learning) apportent-ils " +
-    "quelque chose face à des références simples ? Annoncer le plan : la réponse d'abord, puis la méthode, les résultats, " +
-    "la mise en œuvre (application, paper trading, reproductibilité) et les limites.");
 }
 
 // ================================================================================================
@@ -176,12 +172,6 @@ const axis = {
   text(s, [{ text: "Sur ce secteur défensif, la complexité ne paie pas pour prévoir le rendement ; ", options: {} },
     { text: "elle aide, modestement, à gérer le risque.", options: { bold: true, color: P.teal } }],
   { x: 0.5, y: 4.3, w: 9.0, h: 0.6, fontSize: 16, valign: "middle" });
-  s.addNotes(`Message principal, à dire dès le début. 1) Le meilleur modèle de prévision, ${best.libelle}, a une erreur égale à ` +
-    `${fr(best.ratio_rw, 3)} fois celle de la marche aléatoire, écart non significatif (p de Holm ${fr(best.p_holm, 2)}). ` +
-    `2) Le ${K.d04.modele_retenu} donne une VaR 99 % bien calibrée : ${chosen99.exceptions} dépassements pour ${fr(chosen99.attendues, 1)} attendus. ` +
-    `3) Après coûts, aucune stratégie ne bat le buy-and-hold de façon significative ; la stratégie gelée fait ` +
-    `${pct(principal.rendement_pct, 1, true)} contre ${pct(bh.rendement_pct, 1, true)}, mais avec un drawdown de ${pct(principal.drawdown_pct)} ` +
-    `contre ${pct(bh.drawdown_pct)}.`);
 }
 
 // ================================================================================================
@@ -205,9 +195,6 @@ const axis = {
   });
   text(s, "Ligne du haut : modéliser et tester. Ligne du bas : décider, montrer, vérifier.",
     { x: 0.5, y: 4.72, w: 9, h: 0.3, fontSize: 12, italic: true, color: P.slate });
-  s.addNotes("Chaque livrable lit les sorties gelées du précédent. Les modèles de rendement (D03, D05) et de risque (D04) " +
-    "alimentent la règle de trading (D06) ; la même règle tourne dans l'application (D07) et en paper trading (D08) ; " +
-    "D09 relance toute la chaîne pour vérifier qu'on retrouve les mêmes résultats.");
 }
 
 // ================================================================================================
@@ -245,9 +232,6 @@ const axis = {
     text(s, t, { x: x + 0.6, y: 2.85, w: 2.3, h: 0.45, fontSize: 14, bold: true, color: P.deep, valign: "middle" });
     text(s, d, { x, y: 3.42, w: 2.85, h: 1.5, fontSize: 12, color: P.ink });
   });
-  s.addNotes(`Découpage chronologique fixé dès D02. Le test final compte ${K.prevision.n_test} séances, découpées en quatre ` +
-    "sous-périodes T1 à T4 : c'est l'angle de la variante B05, la stabilité de l'avantage. Le paper trading commence après " +
-    "le gel de la stratégie, sur des séances que personne n'avait vues.");
 }
 
 // ================================================================================================
@@ -264,8 +248,6 @@ const axis = {
     `Snapshot figé ${K.d02.snapshot}, empreinte SHA-256 ${K.d02.sha256.slice(0, 12)}… vérifiée à chaque chargement.`,
     "Les rendements extrêmes de mars 2020 sont signalés, jamais supprimés en silence.",
   ], { x: 0.75, y: 3.42, w: 8.5, h: 1.35, fontSize: 13 });
-  s.addNotes("Toutes les expériences partent du même fichier, figé le 16 novembre 2026 et identifié par son empreinte. " +
-    "Une nouvelle collecte crée un nouveau snapshot daté et ne modifie jamais les résultats gelés : c'est ce que D09 vérifie.");
 }
 
 // ================================================================================================
@@ -291,10 +273,6 @@ const axis = {
     `ARIMA et SARIMAX font moins bien (${fr(fm.ARIMA.ratio_rw, 3)}) : la structure du train venait du krach de 2020.`,
     `Jusqu'à ${fr(Math.max(...Object.values(K.prevision.parametres)), 0)} paramètres pour un résultat équivalent à zéro.`,
   ], { x: 6.5, y: 1.75, w: 2.85, h: 3.1, fontSize: 13 });
-  s.addNotes(`Ratio RMSE sur ${K.prevision.n_test} séances de test. Aucun écart n'est significatif au test de Diebold-Mariano ` +
-    `corrigé de Holm. Seul indice : ${best.libelle} prévoit le bon sens ${pct(best.da_pct)} des séances (Pesaran-Timmermann p brute ` +
-    `${fr(best.pt_p, 3)}), mais plus significatif après correction (p ${fr(best.pt_holm, 3)}) et absent en validation : une ` +
-    "hypothèse à confirmer sur des séances nouvelles, pas un résultat.");
 }
 
 // ================================================================================================
@@ -330,9 +308,6 @@ const axis = {
   text(s, "modèle sur " + order.length + " bat la marche aléatoire dans les quatre sous-périodes",
     { x: 7.2, y: 2.35, w: 2.15, h: 0.95, fontSize: 13, color: P.ink });
   text(s, "C'est la signature du bruit, pas d'un signal exploitable.", { x: 7.2, y: 3.45, w: 2.15, h: 0.9, fontSize: 13, bold: true, color: P.deep });
-  s.addNotes("Variante B05 : on ne juge pas un modèle sur son seul score global. Un vrai avantage devrait apparaître dans " +
-    "plusieurs sous-périodes. Ici, les écarts sont minuscules (quelques millièmes) et changent de signe : Ridge gagne en T1, " +
-    "perd en T3 ; l'ARIMA perd partout.");
 }
 
 // ================================================================================================
@@ -354,10 +329,6 @@ const axis = {
     "Loi de Student : queues épaisses, VaR 99 % plus prudente que la loi normale.",
     `Règle de taille : VaR 99 % de la position ≤ ${fr(K.d04.budget_var99_pct_capital, 0)} % du capital.`,
   ], { x: 6.3, y: 2.65, w: 3.2, h: 2.3, fontSize: 13 });
-  s.addNotes(`Backtest de la VaR 99 % sur ${K.prevision.n_test} séances. Le ${K.d04.modele_retenu}, choisi sur la validation, a ` +
-    `${chosen99.exceptions} dépassements pour ${fr(chosen99.attendues, 1)} attendus (zone verte de Bâle). La simulation historique sur 250 jours ` +
-    "réagit trop lentement et passe en zone jaune. Pour la volatilité elle-même, le gain des GARCH sur EWMA est faible et non " +
-    "significatif : la structure existe, mais l'avantage hors échantillon reste modeste.");
 }
 
 // ================================================================================================
@@ -386,10 +357,6 @@ const axis = {
     `Drawdown ${pct(principal.drawdown_pct)} contre ${pct(bh.drawdown_pct)} : elle protège, mais reste souvent à plat (${pct(principal.exposition_pct, 0)} investi en moyenne).`,
     `Aucune stratégie de modèle n'est significative après correction de Holm.`,
   ], { x: 6.75, y: 2.2, w: 2.6, h: 2.7, fontSize: 12 });
-  s.addNotes(`Capital fictif ${fr(K.d06.capital_usd, 0)} USD, coûts ${fr(K.d06.frais_par_cote_pct, 2)} % par côté, décision à la clôture et ` +
-    "exécution à l'ouverture suivante. La stratégie principale a été choisie sur la validation parmi 28 combinaisons, puis gelée. " +
-    `Elle bat le buy-and-hold dans ${principal.sous_periodes_battues} sous-période sur 4. Significativité : bootstrap par blocs ` +
-    "de l'écart de rendement quotidien, corrigé de Holm.");
 }
 
 // ================================================================================================
@@ -412,9 +379,6 @@ const axis = {
     { text: `toujours investi, mais la taille baisse quand la VaR prévue monte. Drawdown ${pct(ro.drawdown_pct)} contre ${pct(bh.drawdown_pct)}, ` +
       `et le Sharpe reste ${fr(ro.sharpe_couts_doubles, 2)} quand on double les coûts.`, options: {} }],
   { x: 0.5, y: 4.0, w: 9.0, h: 0.85, fontSize: 14, valign: "middle" });
-  s.addNotes("Trois leçons. Les modèles qui changent d'avis tous les jours sont détruits par les frais. Le hasard explique " +
-    "les écarts restants : aucune stratégie ne passe la correction de Holm. L'idée qui marche le mieux est la plus simple : " +
-    "utiliser la VaR du GARCH pour dimensionner la position, sans prévoir le rendement.");
 }
 
 // ================================================================================================
@@ -445,9 +409,6 @@ const axis = {
     `${d08.rejeu.achats ? d08.rejeu.achats + " ordre(s)" : "Aucun ordre"} : la prévision ne dépasse jamais θ.`,
     `Portefeuille ${pct(d08.rejeu.rendement_pct, 2, true)} contre ${pct(d08.rejeu.buy_and_hold_pct, 2, true)} pour le buy-and-hold.`,
   ], { x: 5.35, y: 3.38, w: 4.0, h: 1.45, fontSize: 12 });
-  s.addNotes("Le moteur de paper trading utilise les mêmes modèles et la même règle que D06, gelés par empreinte SHA-256 : " +
-    "toute modification arrête le moteur. Le journal est en ajout seul. Quelques séances ne permettent aucune conclusion " +
-    "statistique : le paper trading prouve que la chaîne fonctionne sur des données nouvelles, pas que la stratégie est rentable.");
 }
 
 // ================================================================================================
@@ -469,10 +430,6 @@ const axis = {
   text(s, [{ text: "Démonstration : ", options: { bold: true, color: P.orange } },
     { text: "streamlit run app.py, mode DEMO hors ligne, environ 5 minutes. Ouverture sur la page Synthèse ; les résultats officiels ne sont jamais modifiés.", options: {} }],
   { x: 0.5, y: 4.4, w: 9.0, h: 0.55, fontSize: 14, valign: "middle" });
-  s.addNotes("Basculer sur l'application. Parcours : 0) Synthèse, la réponse et les chiffres clés en un écran ; 1) Market Data, provenance et SHA-256 vérifié ; 2) Model Laboratory, " +
-    "ratio face à la marche aléatoire, puis entraîner un ARIMA(3,0,2) en direct ; 3) Risk Management, VaR 99 % et ses " +
-    "dépassements ; 4) Trading Strategy, dernier signal et motif ; 5) Backtesting, capital contre buy-and-hold ; " +
-    "6) Paper Trading, courbe face au buy-and-hold et prochain ordre. Scénario détaillé dans docs/livrables/D10_soutenance.md.");
 }
 
 // ================================================================================================
@@ -489,9 +446,6 @@ const axis = {
     "Plus de 200 tests automatiques : absence de fuite d'information, moteur d'ordres, application, paper trading.",
     "La vérification a trouvé et corrigé deux défauts : snapshot non figé en D02/D03, date de gel modifiée à chaque relance.",
   ], { x: 0.75, y: 3.38, w: 8.5, h: 1.45, fontSize: 13 });
-  s.addNotes("python -m src.reproducibility copie le projet, relance les pipelines dans l'ordre et compare chaque fichier au " +
-    "fichier officiel, avec une tolérance d'une unité sur le dernier chiffre écrit. La commande se termine en erreur au " +
-    "moindre écart.");
 }
 
 // ================================================================================================
@@ -513,8 +467,6 @@ const axis = {
     text(s, t, { x: x + 0.78, y: y + 0.22, w: 3.4, h: 0.42, fontSize: 15, bold: true, color: P.deep, valign: "middle" });
     text(s, d, { x: x + 0.2, y: y + 0.78, w: 4.0, h: 0.8, fontSize: 12, color: P.ink });
   });
-  s.addNotes("Être honnête sur la portée : l'absence de significativité n'est pas la preuve qu'aucun signal n'existe. " +
-    "Les données Yahoo Finance peuvent être révisées, d'où les snapshots datés.");
 }
 
 // ================================================================================================
@@ -536,10 +488,6 @@ const axis = {
     text(s, d, { x, y: 3.6, w: 2.85, h: 0.8, fontSize: 13, color: P.soft });
   });
   text(s, "Merci. Questions ?", { x: 0.5, y: 4.55, w: 9.0, h: 0.45, fontFace: HEAD, fontSize: 20, bold: true, color: P.sand });
-  s.addNotes("Réponse à la question B05 : la complexité n'apporte rien pour prévoir le rendement de ce secteur défensif ; " +
-    "elle apporte modestement pour le risque. Questions probables : pourquoi Ridge a-t-il un bon sens de direction ? " +
-    "(hypothèse, non significative après Holm) ; pourquoi la stratégie gelée et pas la meilleure du test ? (choisir sur le " +
-    "test serait tricher) ; que se passe-t-il avec des coûts doublés ? (tableau du rapport, section 5).");
 }
 
 pres.writeFile({ fileName: OUT }).then((f) => console.log("Présentation : " + path.relative(ROOT, f)));
