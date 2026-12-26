@@ -425,7 +425,7 @@ def write_report(k: dict, figure: Path, path: Path) -> Path:
          "SHA-256) et ne modifie jamais les résultats officiels : l'entraînement en direct (ARIMA, SARIMAX, Ridge) et les "
          "backtests exploratoires restent en mémoire. L'espace Paper Trading compare, séance par séance, le portefeuille "
          "fictif au buy-and-hold XLV, et la routine du soir s'y lance d'un clic. Les tableaux affichent unités et "
-         "explications des indicateurs. Le scénario de démonstration est dans `docs/livrables/D10_soutenance.md`.", "",
+         "explications des indicateurs.", "",
          "## 7. Paper trading (D08)", "",
          f"La stratégie principale a été gelée le {d08['gel']} (empreintes SHA-256 de la règle et des sélections). Les "
          f"séances officielles commencent le {d08['premiere_seance']} ; chaque soir, le moteur exécute l'ordre décidé la "
