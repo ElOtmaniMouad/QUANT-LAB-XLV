@@ -24,7 +24,7 @@ Le détail, avec tous les chiffres, est dans le **[rapport final](reports/d10_ra
 
 **La présentation et les vidéos :**
 
-- **[README et démonstration de l'application](https://youtu.be/c274tTLCbrM)** (5 min, commentée)
+- **[README et démonstration de l'application](https://youtu.be/jCYXl18INd0)** (5 min, commentée)
 - **[Présentation de soutenance](https://youtu.be/TJTZZIHJL4s)** (7 min, commentée)
 - **[PowerPoint final de la soutenance](soutenance/QUANT-LAB-XLV_soutenance_canva.pptx)** (15 diapositives)
 
