@@ -22,10 +22,11 @@ journalières, 100 000 USD **virtuels** (aucune transaction réelle).
 
 Le détail, avec tous les chiffres, est dans le **[rapport final](reports/d10_rapport_final.md)**.
 
-**Les vidéos du projet :**
+**La présentation et les vidéos :**
 
 - **[README et démonstration de l'application](https://youtu.be/c274tTLCbrM)** (5 min, commentée)
 - **[Présentation de soutenance](https://youtu.be/TJTZZIHJL4s)** (7 min, commentée)
+- **[PowerPoint final de la soutenance](soutenance/QUANT-LAB-XLV_soutenance_canva.pptx)** (15 diapositives)
 
 ## Les livrables
 
@@ -89,17 +90,18 @@ QUANT-LAB-XLV/
 │   ├── data.py, quality.py   collecte, snapshots, audit qualité (D02)
 │   ├── clean.py              nettoyage d'un snapshot en échec d'audit (nouveau snapshot .nettoye)
 │   ├── preflight.py          vérification d'avant soutenance (verdict PRÊT / PAS PRÊT)
-│   ├── econometrics.py       pipeline D03
+│   ├── econometrics.py       pipeline D03 (avec evaluation.py : métriques et comparaison des prévisions)
 │   ├── risk_management.py    pipeline D04 (avec risk.py)
 │   ├── ml_pipeline.py        pipeline D05 (avec features.py, ml_features.py)
 │   ├── strategy_pipeline.py  pipeline D06 (avec strategy.py, backtest.py)
 │   ├── paper.py              paper trading (D08)
+│   ├── routine.py            routine du soir : collecte, audit, paper trading, rapport (D08)
 │   ├── reproducibility.py    vérification de la reproductibilité (D09)
 │   ├── final_report.py       rapport final (D10)
 │   ├── models/               références, ARIMA/SARIMAX, GARCH, ML, MLP
 │   └── app/                  pages et graphiques de l'application
 ├── reports/                  résultats générés : rapports .md, tableaux .csv, sélections gelées .json, figures/
-├── soutenance/               générateur et fichier de la présentation (D10)
+├── soutenance/               présentation finale (…_canva.pptx), version générée (…_D10.pptx) et son générateur
 ├── tests/                    tests pytest
 └── docs/
     ├── livrables/            documentation de chaque livrable (D01 cadrage → D10 soutenance)
