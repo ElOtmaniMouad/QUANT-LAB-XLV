@@ -14,7 +14,7 @@ Réponse courte : **pas pour prévoir le rendement, oui pour gérer le risque.**
 | Chiffres clés, source unique du rapport et de la présentation | [`reports/d10_chiffres_cles.json`](../../reports/d10_chiffres_cles.json) |
 | Générateur du rapport | [`src/final_report.py`](../../src/final_report.py) |
 | **Présentation finale de soutenance** (mise en page Canva, 15 diapositives) | `soutenance/QUANT-LAB-XLV_soutenance_canva.pptx` |
-| Vidéo du README et de la démonstration de l'application (5 min, commentée, non répertoriée sur YouTube) | [youtu.be/c274tTLCbrM](https://youtu.be/c274tTLCbrM) |
+| Vidéo du README et de la démonstration de l'application (5 min, commentée, non répertoriée sur YouTube) | [youtu.be/jCYXl18INd0](https://youtu.be/jCYXl18INd0) |
 | Vidéo de la présentation de soutenance (7 min, commentée, non répertoriée sur YouTube) | [youtu.be/TJTZZIHJL4s](https://youtu.be/TJTZZIHJL4s) |
 | Présentation générée à partir des chiffres clés (15 diapositives) | `soutenance/QUANT-LAB-XLV_soutenance_D10.pptx` |
 | Générateur de la présentation | [`soutenance/build_deck.js`](../../soutenance/build_deck.js) |
