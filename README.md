@@ -22,7 +22,10 @@ journalières, 100 000 USD **virtuels** (aucune transaction réelle).
 
 Le détail, avec tous les chiffres, est dans le **[rapport final](reports/d10_rapport_final.md)**.
 
-**[Voir la vidéo de démonstration de l'application](https://youtu.be/gQryCkGxoro)** (4 min, sous-titrée, sans son).
+**Les vidéos du projet :**
+
+- **[README et démonstration de l'application](https://youtu.be/c274tTLCbrM)** (5 min, commentée)
+- **[Présentation de soutenance](https://youtu.be/TJTZZIHJL4s)** (7 min, commentée)
 
 ## Les livrables
 
